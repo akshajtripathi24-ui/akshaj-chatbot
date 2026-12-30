@@ -23,7 +23,7 @@ import mcpclient
 
 POPULAR = [   # name, address, what it's for. Every address is checked by tests/check_connectors.py
     ("notion", "https://mcp.notion.com/mcp", "Your Notion pages and databases"), ("linear", "https://mcp.linear.app/mcp", "Tasks and projects in Linear"),
-    ("atlassian", "https://mcp.atlassian.com/v1/mcp", "Jira and Confluence"), ("asana", "https://mcp.asana.com/v2/mcp", "Tasks in Asana"),
+    ("atlassian", "https://mcp.atlassian.com/v1/mcp", "Jira and Confluence"),
     ("monday", "https://mcp.monday.com/mcp", "Boards in monday.com"), ("canva", "https://mcp.canva.com/mcp", "Your Canva designs"),
     ("huggingface", "https://huggingface.co/mcp", "AI models, data and papers"), ("deepwiki", "https://mcp.deepwiki.com/mcp", "Questions about any public GitHub project"),
     ("context7", "https://mcp.context7.com/mcp", "Up-to-date guides for code libraries"), ("mslearn", "https://learn.microsoft.com/api/mcp", "Microsoft's guides, including Windows and Azure"),

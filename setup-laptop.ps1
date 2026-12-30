@@ -127,7 +127,10 @@
             New-Item -ItemType Directory -Force "$sd\bin", "$sd\nsfw" | Out-Null
             if (-not (Test-Path "$sd\bin\sd-cli.exe")) {
                 $release = Invoke-RestMethod "https://api.github.com/repos/leejet/stable-diffusion.cpp/releases/latest" -Headers @{ "User-Agent" = "akshaj-chatbot" }
-                $zip = $release.assets | Where-Object { $_.name -match "win.*avx2.*x64\.zip$" } | Select-Object -First 1
+                # The plain processor version for Windows. The others need a special graphics card.
+                $zips = $release.assets | Where-Object { $_.name -match "win.*\.zip$" -and $_.name -notmatch "cuda|cudart|vulkan|rocm|sycl|opencl|arm" }
+                $zip = @($zips | Where-Object { $_.name -match "avx2" }) + @($zips | Where-Object { $_.name -match "cpu" }) + @($zips) | Select-Object -First 1
+                if ($env:AKSHAJ_CHATBOT_TEST) { Write-Host "Release $($release.tag_name): $($release.assets.name -join ', ')`nChosen: $($zip.name)" }
                 if (-not $zip) { throw "The picture program isn't available for Windows right now. Run this again and say N to pictures." }
                 $temp2 = Join-Path ([IO.Path]::GetTempPath()) ("akshaj-sd-" + [guid]::NewGuid().ToString("N"))
                 New-Item -ItemType Directory $temp2 | Out-Null
