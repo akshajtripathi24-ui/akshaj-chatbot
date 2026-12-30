@@ -31,8 +31,9 @@ Run it again to update: your chats and settings are kept. Only that computer can
 - **30 more skills** for school, building and coding, YouTube, planning and everyday things (`pc/more_skills.py`).
 - **Pictures,** if you say yes in the setup. Powered by Stability AI: SD-Turbo is free for personal use under the [Stability AI Community License](https://huggingface.co/stabilityai/sd-turbo/blob/main/LICENSE.md).
 - **Voice,** if you say yes in the setup: Whisper listens and Piper speaks, both on your PC.
+- **3D models,** if you say yes in the setup: STL, 3MF, OBJ and STEP files, and G-code for a 3D printer. Uses OpenSCAD, OCP and PrusaSlicer.
 
-**Not on the PC yet:** circuit boards, 3D models and compiling Arduino code need extra programs that the setup doesn't install yet. The Pi's camera, smart speaker and SD card care need a Pi.
+**Not on the PC yet:** circuit boards and compiling Arduino code need extra programs that the setup doesn't install yet. The Pi's camera, smart speaker and SD card care need a Pi.
 
 GitHub checks the setup and the app on a real Windows computer after every change (`.github/workflows/test.yml`).
 

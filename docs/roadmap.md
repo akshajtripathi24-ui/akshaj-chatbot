@@ -24,10 +24,10 @@ What's being built, in order. Each work session takes the next open item, builds
 - [x] PC: every page checked signed in, in dark, light and phone size. Making an account works, and Settings has tabs
 - [x] PC: all 700 Pi features sorted by what works on a PC ([the list](pi-features.md))
 - [x] PC: dates, PDFs, photos, fonts and memory readings fixed for Windows
+- [x] PC: 3D models, STEP files for CAD programs, and print files (G-code)
 - [x] A full bug check that clicks through everything, on GitHub too
 
 ## Next
-- [ ] PC: 3D models (OpenSCAD)
 - [ ] PC: Arduino compiling (arduino-cli)
 - [ ] PC: document converting (Pandoc)
 - [ ] PC: circuit boards (KiCad)

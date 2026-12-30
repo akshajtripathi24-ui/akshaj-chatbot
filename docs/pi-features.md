@@ -2,9 +2,9 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 25 | A test uses it on a real Windows computer |
-| Should work | 620 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
-| Needs a program | 37 | The setup doesn't install that program yet |
+| Tested on Windows | 32 | A test uses it on a real Windows computer |
+| Should work | 622 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Needs a program | 28 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
 
@@ -629,14 +629,14 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 533 | Fill in a template (your own .docx or .xlsx) with new content | Should work |
 | 534 | Convert files (CSV to Excel, Markdown to Word, Word to PDF) | Needs Pandoc or LibreOffice |
 | 535 | "Make this a file" on any answer | Should work |
-| 536 | 3D models (STL) you can 3D print | Needs OpenSCAD |
-| 537 | OpenSCAD source (.scad) you can download and change yourself | Should work |
-| 538 | More 3D formats | Needs OpenSCAD |
-| 539 | 3D preview in the chat | Needs OpenSCAD |
-| 540 | Size check | Needs OpenSCAD |
-| 541 | Printability check | Needs OpenSCAD |
-| 542 | Ready-made robot parts | Needs OpenSCAD |
-| 543 | Edit a 3D model by asking | Needs OpenSCAD |
+| 536 | 3D models (STL) you can 3D print | Tested on Windows |
+| 537 | OpenSCAD source (.scad) you can download and change yourself | Tested on Windows |
+| 538 | More 3D formats | Tested on Windows |
+| 539 | 3D preview in the chat | Should work |
+| 540 | Size check | Tested on Windows |
+| 541 | Printability check | Tested on Windows |
+| 542 | Ready-made robot parts | Should work |
+| 543 | Edit a 3D model by asking | Should work |
 | 544 | Laser-cutter and CNC files | Should work |
 | 545 | Code files | Should work |
 | 546 | Data files | Should work |
@@ -678,8 +678,8 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 582 | OpenDocument files (ODT, ODS, ODP) for LibreOffice | Needs Pandoc or LibreOffice |
 | 583 | Rich text (RTF) and LaTeX (.tex) | Needs Pandoc or LibreOffice |
 | 584 | More picture formats | Should work |
-| 585 | CAD files (STEP) for real engineering programs, made with CadQuery | Needs CadQuery |
-| 586 | G-code for 3D printers | Needs a 3D printer slicer |
+| 585 | CAD files (STEP) for real engineering programs, made with CadQuery | Tested on Windows |
+| 586 | G-code for 3D printers | Tested on Windows |
 | 587 | Compiled Arduino firmware (.hex) made with arduino-cli, ready to upload | Needs the Arduino compiler |
 | 588 | Databases (SQLite .db) | Should work |
 | 589 | Diagram files | Should work |
