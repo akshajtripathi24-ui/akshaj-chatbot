@@ -69,7 +69,7 @@
         Write-Host "`nIt can check and compile Arduino sketches for the Uno, Nano and Mega, with Arduino's own compiler. That's about 300 MB more."
         $arduino = if ($env:AKSHAJ_CHATBOT_TEST) { $env:AKSHAJ_CHATBOT_TEST -eq "3d" } else { "$(Read-Host "Add Arduino tools? Y or N, then Enter (just Enter = Y)")".Trim() -notmatch "^[nN]" }
 
-        Write-Host "`nIts self-training can also teach a small model of its own (a helper brain) the facts it checked. The tools for that are about 1.5 GB more."
+        Write-Host "`nIts self-training can also teach a small model of its own (a helper brain) the facts it checked. That's about 700 MB more, and 1 GB the first time it trains."
         $trainer = if ($env:AKSHAJ_CHATBOT_TEST) { $env:AKSHAJ_CHATBOT_TEST -eq "ollama" } else { "$(Read-Host "Add helper brain training? Y or N, then Enter (just Enter = Y)")".Trim() -notmatch "^[nN]" }
 
         # Circuit boards need KiCad. It's big, so check that there's room.

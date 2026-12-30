@@ -60,7 +60,7 @@ class Features(unittest.TestCase):
             for _ in range(4): b.run_once("a test")
             self.assertEqual([v["kept"] for v in b.state["versions"]], [True, False, False, True], b.status()); self.assertEqual((b.state["active"], gone), ("akshaj-helper:v4", ["akshaj-helper:v2", "akshaj-helper:v3", "akshaj-helper:v1"])); self.assertFalse(b.due(noon), "nothing new to learn")
             real, quiet = helperbrain.HelperBrain.teach, helper_brain.QUIET; fake = os.path.join(tempfile.mkdtemp(), "stuck.py"); open(fake, "w").write("import time; time.sleep(60)"); popen = helper_brain.subprocess.Popen
-            helper_brain.python, helper_brain.QUIET, helper_brain.subprocess.Popen = lambda: sys.executable, 1, lambda cmd, **k: popen([sys.executable, fake], **k); b.teach = lambda d, o: real(b, d, o); t = time.time(); b.run_once("a stuck one"); helper_brain.subprocess.Popen, helper_brain.QUIET = popen, quiet
+            helper_brain.python, helper_brain.QUIET, helper_brain.subprocess.Popen = lambda: sys.executable, 1, lambda cmd, *a, **k: popen([sys.executable, fake] if any("helper_train" in str(c) for c in cmd) else cmd, *a, **k); b.teach = lambda d, o: real(b, d, o); t = time.time(); b.run_once("a stuck one"); helper_brain.subprocess.Popen, helper_brain.QUIET = popen, quiet
             self.assertIn("got stuck", b.status()["last_error"]["text"]); self.assertLess(time.time() - t, 20)
             def broken(d, o): raise RuntimeError("no memory left")
             b.teach = broken; b.run_once("a test"); self.assertIn("no memory left", b.status()["last_error"]["text"]); self.assertEqual(b.state["active"], "akshaj-helper:v4"); self.assertFalse(b.busy); del Train.state["facts"][10:]; self.assertIn("at least 20", b.now())
