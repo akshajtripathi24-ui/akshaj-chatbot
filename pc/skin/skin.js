@@ -13,7 +13,7 @@
     theme: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>', tool: '<path d="M14.500 5a4 4 0 0 0-3.800 5.300L5 16l3 3 5.700-5.700A4 4 0 0 0 19 9.500l-2.500 1.500-2-2z"/>', dot: '<circle cx="12" cy="12" r="4" fill="currentColor"/>', temp: '<path d="M10 13.500V6a2 2 0 0 1 4 0v7.500a4 4 0 1 1-4 0z"/>', thumb: '<path d="M8 11l3.500-6c1.500 0 2 1 1.700 2.500L12.700 10H18l-1.200 8H8zM5 11h3v7H5z"/>', thumbdown: '<path d="M8 13l3.500 6c1.500 0 2-1 1.700-2.500L12.700 14H18l-1.200-8H8zM5 6h3v7H5z"/>', home: '<path d="M5 11l7-6 7 6v8.500h-5V14h-4v5.500H5z"/>', incog: '<circle cx="8" cy="14.500" r="3"/><circle cx="16" cy="14.500" r="3"/><path d="M11 14.500h2M4.500 10h15M8 10l1.500-4.500h5L16 10"/>', plus: '<path d="M12 5v14M5 12h14"/>', more: '<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.600"/>', right: '<path d="M10 7l5 5-5 5"/>',
   };
   const M = {}; const map = (icon, list) => { for (const e of list.split(" ")) M[e] = icon; };
-  map("chat", "💬 🗣 💭"); map("folder", "📁 📂 🗂 🗄"); map("image", "🎨 🖼 🖌"); map("retry", "🔁 🔄 ♻ 🔀"); map("calc", "🧮 🔢"); map("bot", "🤖"); map("flask", "🔬 🧪 ⚗"); map("gear", "⚙ 🎚"); map("info", "ℹ ❓"); map("book", "📚 📖 📒 📓 📘 📗 📙 📕"); map("search", "🔎 🔍"); map("link", "🔗"); map("print", "🖨"); map("down", "⬇"); map("up", "⬆ ↑"); map("edit", "✏ ✍ 📝 ✎"); map("trash", "🗑 🧹"); map("star", "⭐ ☆ ★ 🏆"); map("clip", "📎"); map("camera", "📷 🎥"); map("screen", "🖥 💻"); map("mic", "🎤 🎙"); map("sound", "🔊 🔈 👂"); map("bulb", "💡 🤔 🧠"); map("spark", "✨"); map("check", "✅ ☑ ✓"); map("cross", "❌ ✕"); map("warn", "⚠"); map("clock", "⏳ ⏰ ⏱ ⏲ 🕰 🕘"); map("pause", "⏸"); map("stop", "⏹ 🛑 ■"); map("play", "▶"); map("plug", "🔌 🪝"); map("chart", "📈 📊"); map("doc", "📄 📑 📜 🧾 📋"); map("person", "👤 👻"); map("people", "👪 👥 👨"); map("target", "🎯"); map("bell", "🔔"); map("flag", "🚩"); map("lock", "🔒 🔐"); map("shield", "🛡"); map("hand", "✋"); map("pin", "📌 📍"); map("puzzle", "🧩"); map("eye", "👁 👀"); map("bolt", "⚡"); map("globe", "🌍 🌐 🗺"); map("phone", "📱"); map("key", "🔑"); map("film", "🎬"); map("theme", "🌓 🌙 ☀"); map("tool", "🧰 🛠 🔧"); map("dot", "🟢 🟡 🔴 🔵"); map("temp", "🌡"); map("thumb", "👍"); map("thumbdown", "👎"); map("home", "🏠"); map("incog", "🕶"); map("plus", "＋ ➕"); map("more", "⋯"); map("train", "🏋");
+  map("chat", "💬 🗣 💭"); map("folder", "📁 📂 🗂 🗄"); map("image", "🎨 🖼 🖌"); map("retry", "🔁 🔄 ♻ 🔀"); map("calc", "🧮 🔢"); map("bot", "🤖"); map("flask", "🔬 🧪 ⚗"); map("gear", "⚙ 🎚"); map("info", "ℹ ❓"); map("book", "📚 📖 📒 📓 📘 📗 📙 📕"); map("search", "🔎 🔍"); map("link", "🔗"); map("print", "🖨"); map("down", "⬇"); map("up", "⬆ ↑"); map("edit", "✏ ✍ 📝 ✎"); map("trash", "🗑 🧹"); map("star", "⭐ ☆ ★ 🏆"); map("clip", "📎"); map("camera", "📷 🎥"); map("screen", "🖥 💻"); map("mic", "🎤 🎙"); map("sound", "🔊 🔈 👂"); map("bulb", "💡 🤔 🧠"); map("spark", "✨"); map("check", "✅ ☑ ✓"); map("cross", "❌ ✕"); map("warn", "⚠"); map("clock", "⏳ ⏰ ⏱ ⏲ 🕰 🕘"); map("pause", "⏸"); map("stop", "⏹ 🛑 ■"); map("play", "▶"); map("plug", "🔌 🪝"); map("chart", "📈 📊"); map("doc", "📄 📑 📜 🧾 📋"); map("person", "👤 👻"); map("people", "👪 👥 👨"); map("target", "🎯"); map("bell", "🔔"); map("flag", "🚩"); map("lock", "🔒 🔐"); map("shield", "🛡"); map("hand", "✋"); map("pin", "📌 📍"); map("puzzle", "🧩"); map("eye", "👁 👀"); map("bolt", "⚡"); map("globe", "🌍 🌐 🗺"); map("phone", "📱"); map("key", "🔑"); map("film", "🎬"); map("theme", "🌓 🌙 ☀"); map("tool", "🧰 🛠 🔧"); map("spark", "🚀 🪐"); map("flask", "🧬"); map("book", "🏛"); map("target", "🪤"); map("dot", "🟢 🟡 🔴 🔵"); map("temp", "🌡"); map("thumb", "👍"); map("thumbdown", "👎"); map("home", "🏠"); map("incog", "🕶"); map("plus", "＋ ➕"); map("more", "⋯"); map("train", "🏋");
   const LABEL = { "✅": "Yes", "❌": "No", "⚠": "Warning", "🟢": "Good", "🟡": "Likely", "🔴": "Problem" }, COLOR = { "✅": "good", "❌": "bad", "⚠": "warn", "🟢": "good", "🟡": "warn", "🔴": "bad" };
   const NS = "http://www.w3.org/2000/svg", EMOJI = /(?:\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*|[＋✕✓☆★⋯✎☑■])\uFE0F?/gu, HAS = new RegExp(EMOJI.source, "u");
   const icon = (name, e) => { const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "ico-l"); if (LABEL[e]) { s.setAttribute("role", "img"); s.setAttribute("aria-label", LABEL[e]); s.style.color = `var(--${COLOR[e]})`; } else s.setAttribute("aria-hidden", "true"); s.innerHTML = P[name]; return s; };
@@ -43,6 +43,24 @@
 
   const settings = $("tab-settings");
   if (settings) { const b = document.createElement("button"); b.type = "button"; b.id = "skin-connect"; b.innerHTML = '<span class="ico"></span>Connectors'; b.firstChild.append(icon("plug")); b.onclick = () => (location.href = "/connect"); settings.before(b); }
+  // Settings has more than 30 cards, so they're shown one group at a time. Searching still looks through all of them.
+  const page = $("page-settings"), GROUPS = {
+    You: /profile|use the AI|quiz progress|AI time/i, Look: /appearance|voice/i, Memory: /memory|my facts|knows about/i, Skills: /^\s*skills/i, Family: /family/i, Apps: /connectors|my own projects|browser helper|coding|smart home|MCP|API keys/i,
+    Files: /your files|artifacts|reports|back up/i, Security: /email|password|activity|two-step|devices|sign out/i, Computer: /.*/ };
+  if (page && $("setsearch")) {
+    const bar = document.createElement("div"); bar.id = "skin-groups"; bar.setAttribute("role", "group"); bar.setAttribute("aria-label", "Settings groups"); $("setsearchbox").append(bar);
+    const cards = () => [...page.querySelectorAll("section.card")].filter((c) => !["mycard", "setguest", "storecard", "tunecard"].includes(c.id)), groupOf = (c) => { const t = c.querySelector("h2")?.textContent || ""; return Object.keys(GROUPS).find((g) => GROUPS[g].test(t)); };
+    for (const id of ["storecard", "tunecard"]) $(id)?.classList.add("skin-never");   // these move a Pi's SD card data and tune llama.cpp: not for a PC
+    let now = "You";
+    const show = () => {
+      const guest = !$("setguest").classList.contains("hide"), looking = $("setsearch").value.trim(); bar.classList.toggle("hide", guest || !!looking);
+      for (const c of cards()) c.classList.toggle("skin-off", !looking && !guest && groupOf(c) !== now); $("mycard").classList.toggle("skin-off", !looking && now !== "You");
+      for (const b of bar.children) b.setAttribute("aria-pressed", String(b.textContent === now));
+    };
+    for (const g of Object.keys(GROUPS)) { const b = document.createElement("button"); b.type = "button"; b.textContent = g; b.onclick = () => { now = g; show(); }; bar.append(b); }
+    $("setsearch").addEventListener("input", show); settings.addEventListener("click", () => setTimeout(show, 50)); new MutationObserver(show).observe($("setguest"), { attributes: true, attributeFilter: ["class"] }); show();
+    const old = $("mcpcard"); if (old) { const h = old.querySelector("h2"), p = document.createElement("p"), a = document.createElement("a"); p.className = "muted"; a.href = "/connect"; a.textContent = "Connectors page"; p.append("Connect GitHub, Google, Notion and more, or build your own, on the ", a, "."); for (const x of [...old.children]) if (x !== h) x.classList.add("skin-off"); h.textContent = "Online connectors (MCP)"; h.after(p); }
+  }
   // The three experiments go under one "Experiments" button, so the menu stays short.
   const tabs = document.querySelector(".tabs"), labs = ["tab-math", "tab-bot", "tab-col"].map($);
   if (tabs && labs.every(Boolean)) {
@@ -58,10 +76,10 @@
     document.addEventListener("click", (e) => { if (!box.contains(e.target) || (e.target.closest("button") && !e.target.closest("#chatexport"))) show(false); }); document.addEventListener("keydown", (e) => { if (e.key === "Escape") show(false); });
   }
   const send = $("chatsend"), stop = $("chatstop"); if (send) send.replaceChildren(icon("up")); if (stop) stop.replaceChildren(icon("stop"));
-  // This computer can't send emails until that's set up, so the sign-in code is shown right here.
+  // This computer can't send emails until that's set up, so the page shows the sign-in code (see CODES in app.py).
   const real = window.fetch; window.fetch = async (...a) => {
-    const r = await real(...a), u = String(a[0]?.url || a[0]);
-    if (r.ok && /\/api\/(auth\/email|me\/email)$/.test(u.split("?")[0])) { const { code } = await (await real("/pc/code")).json(); if (code) { $("skin-code")?.remove(); const d = document.createElement("p"); d.id = "skin-code"; d.append("Your sign-in code is ", Object.assign(document.createElement("b"), { textContent: code }), ". Emails aren't set up on this computer, so it's shown here."); (document.querySelector("#authbox") || document.body).append(d); } }
+    const r = await real(...a), u = String(a[0]?.url || a[0]).split("?")[0];
+    if (r.ok && /\/api\/(auth|me)\//.test(u) && !/(guest|logout|device)$/.test(u)) { const { code } = await (await real("/pc/code")).json(); if (code) window.skinCode = code; }
     return r;
   };
 })();

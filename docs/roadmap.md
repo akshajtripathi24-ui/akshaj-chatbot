@@ -15,9 +15,9 @@ What's being built, in order. Each work session takes the next open item, builds
 - [x] Connectors, your own connectors, and 38 skills
 - [x] Pictures
 - [x] Voice
+- [x] PC: every page checked signed in, in dark, light and phone size. Making an account works, and Settings has tabs
 
 ## Next
-- [ ] PC: go through every page signed in (settings, projects, gallery, training, experiments) in dark, light and phone size, and fix what looks off or broken
 - [ ] PC: list all 700 Pi features as works on PC, needs a program, or needs a Pi, checked by tests where possible
 - [ ] PC: 3D models (OpenSCAD)
 - [ ] PC: Arduino compiling (arduino-cli)
@@ -26,6 +26,7 @@ What's being built, in order. Each work session takes the next open item, builds
 - [ ] PC: ask about photos with the vision part of the model
 - [ ] PC: train the helper brain on the PC itself
 - [ ] PC: type @ in a chat to pick a connector from a list
+- [ ] PC: a GitHub test that clicks through making an account in a real browser, so it can't break again
 - [ ] Website: use skills there too
 - [ ] Website: hands-free voice conversations
 - [ ] Website: timers, to-do lists and reminders

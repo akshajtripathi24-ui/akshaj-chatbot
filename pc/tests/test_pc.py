@@ -114,7 +114,7 @@ class PcTest(unittest.TestCase):
         self.fail("No answer: " + json.dumps(s)[:1500])
 
     def test_page_has_the_new_look(self):
-        page = self.get("/"); self.assertIn("/skin/skin.js", page); self.assertIn("Akshaj <span>Chatbot</span>", page); self.assertNotIn("Pi AI", page)
+        page = self.get("/"); self.assertIn("/skin/skin.js", page); self.assertIn("Akshaj <span>Chatbot</span>", page); self.assertNotIn("Pi AI", page); self.assertNotIn("journalctl", page); self.assertNotIn("Test mode", page); self.assertIn("window.skinCode", page)
         self.assertIn("ico-l", self.get("/skin/skin.css"))
 
     def test_only_this_computer(self):

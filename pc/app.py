@@ -75,8 +75,10 @@ if WINDOWS:                                                     # stand-ins for 
     tempfile.NamedTemporaryFile = functools.partial(tempfile.NamedTemporaryFile, delete_on_close=False)
 
 NAME = "Akshaj Chatbot"
-WORDS = [("on the Pi yet. Run: bash setup-voice.sh", "on this computer yet. Run the setup command again and say yes to voice."), ("The Pi's voice isn't set up yet. Run: bash setup-voice.sh", "Voice isn't set up yet. Run the setup command again and say yes to voice."), ("On the Pi, run: bash setup-images.sh", "Run the setup command again, and say yes to pictures."), ("Pi Self-Learning AI", NAME), ("Pi AI's", NAME + "'s"), ("Pi AI", NAME)]
-PAGE = [("On this computer, run: bash setup-images.sh", "Run the setup command again and say yes to pictures."), ("runs on a Raspberry Pi 5 · a student project by Akshaj", "runs on this computer · a student project by Akshaj"),
+WORDS = [("(slow on a Pi: minutes per picture)", "(about a minute per picture)"), ("Reinstall it with git clone.", "To update it, run the setup command again."), ("on the Pi yet. Run: bash setup-voice.sh", "on this computer yet. Run the setup command again and say yes to voice."), ("The Pi's voice isn't set up yet. Run: bash setup-voice.sh", "Voice isn't set up yet. Run the setup command again and say yes to voice."), ("On the Pi, run: bash setup-images.sh", "Run the setup command again, and say yes to pictures."), ("Pi Self-Learning AI", NAME), ("Pi AI's", NAME + "'s"), ("Pi AI", NAME)]
+PAGE = [("🔌 Connectors</h2>", "🔌 My own projects</h2>"), ("Your Pi time", "Your AI time"), ("Pi health", "Computer health"), ("(about a minute on a Pi)", "(about a minute)"), ("They stay on this Pi", "They stay on this computer"), ("on this Pi", "on this computer"),
+        ("Copy its learning to another Pi", "Copy its learning to another computer"), ("It's slow on a Pi: each", "Each"), ("Each round takes a few minutes on a Pi", "Each round takes a few minutes"), (" To try the bigger model, run <code>bash setup-llamacpp.sh 1.5b</code> on the Pi: when", " When"),
+        (" Like Claude Projects.", ""), ("(slow on a Pi: minutes per picture)", "(about a minute per picture)"), ("On this computer, run: bash setup-images.sh", "Run the setup command again and say yes to pictures."), ("runs on a Raspberry Pi 5 · a student project by Akshaj", "runs on this computer · a student project by Akshaj"),
         ("runs on a Raspberry Pi 5, built by Akshaj", "runs on your own computer, built by Akshaj"), ("all on a Raspberry Pi.", "all on your own computer."),
         ("It runs on a Raspberry Pi. Short", "It runs on your own computer. Short"), ("How your Raspberry Pi is doing", "How this computer is doing"), ("a minute or two on a Raspberry Pi", "a few minutes"),
         ("doesn't change on a Pi.", "doesn't change here."), ("It runs on a Raspberry Pi at home.", "It runs on your own computer."), ("a Raspberry Pi at home", "your own computer"),
@@ -90,8 +92,23 @@ def rename(text):
     return text
 
 
+# Without email sending set up, the Pi writes sign-in codes in its log. On a PC, the page shows them (skin.js gets the code).
+CODE = """`Your sign-in code is <b class="skin-code">${window.skinCode || ""}</b>. This computer can't send emails yet, so it's shown here.`"""
+CODES = [
+    ("""`🧪 Test mode: the code for <b>${esc(a.sentTo)}</b> is in the Pi's log. On the Pi, run: <code>journalctl -u selflearning -n 5</code>`""", CODE),
+    ("""say_('setemailmsg', "🧪 Test mode: the code is in the Pi's log.", true)""",
+     """say_('setemailmsg', `Your code is ${window.skinCode || ""}. This computer can't send emails yet, so it's shown here.`, true)"""),
+    (r"""'🧪 Test mode: the code is in the Pi\'s log.'""", CODE),
+    ('''"🧪 Test mode: the code is in the Pi's log."''', CODE),
+    (r"""🧪 Test mode: this Pi isn\'t set up to send emails yet, so the code goes in the Pi\'s log. See docs/08-accounts.md to set up email.""",
+     r"""This computer can\'t send emails yet, so your code will be shown on the next screen."""),
+]
+
+
 def page(html):
     """The Pi's page with the new name, words and look."""
+    for a, b in CODES:
+        html = html.replace(a, b)
     html = rename(html)
     for a, b in PAGE:
         html = html.replace(a, b)
@@ -181,6 +198,7 @@ def find_picture_engine():
 
 def install():
     """Adds the PC's parts to the Pi's server. Nothing in brain/ is changed."""
+    import json
     import connect
     import more_skills
     import server
@@ -210,8 +228,11 @@ def install():
         # The page takes a 401 as "you're signed out". Here it only means "just for the owner", so guests stay signed in.
         if code == 401 and self.path.split("?")[0] == "/api/picpractice":
             code = 403
-        if isinstance(body, dict) and isinstance(body.get("error"), str):
+        path = self.path.split("?")[0]
+        if isinstance(body, dict) and code >= 400 and isinstance(body.get("error"), str):
             body = {**body, "error": rename(body["error"])}
+        elif isinstance(body, dict) and path in ("/api/images", "/api/about", "/api/health", "/api/update", "/api/skills", "/api/train", "/api/models", "/api/kiwix"):
+            body = json.loads(rename(json.dumps(body, ensure_ascii=False)))      # the app's own words, never your chats
         return send(self, code, body, *a, **kw)
     H._send = _send
 
