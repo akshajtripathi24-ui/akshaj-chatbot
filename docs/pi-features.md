@@ -2,9 +2,9 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 149 | A test uses it on a real Windows computer |
-| Should work | 522 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
-| Needs a program | 11 | The setup doesn't install that program yet |
+| Tested on Windows | 154 | A test uses it on a real Windows computer |
+| Should work | 523 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Needs a program | 5 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
 
@@ -22,10 +22,10 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 6 | Weak-topic finder | Should work |
 | 7 | Difficulty levels | Should work |
 | 8 | Spaced repetition | Should work |
-| 9 | Nightly helper-brain training | Needs the helper brain trainer |
-| 10 | Test before keeping | Needs the helper brain trainer |
-| 11 | Automatic undo | Needs the helper brain trainer |
-| 12 | Brain versions | Needs the helper brain trainer |
+| 9 | Nightly helper-brain training | Tested on Windows |
+| 10 | Test before keeping | Tested on Windows |
+| 11 | Automatic undo | Tested on Windows |
+| 12 | Brain versions | Tested on Windows |
 | 13 | Collapse guard | Should work |
 | 14 | No-repeat filter | Should work |
 | 15 | Fact freshness | Should work |
@@ -33,7 +33,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 17 | "That's wrong" button | Should work |
 | 18 | Learns from your two-answer picks | Should work |
 | 19 | Self-critique | Should work |
-| 20 | Teacher and student | Needs the helper brain trainer |
+| 20 | Teacher and student | Tested on Windows |
 | 21 | Router training | Should work |
 | 22 | Spelling-fixer brain | Should work |
 | 23 | Title-writer brain | Should work |
@@ -46,7 +46,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 30 | Optional email digest of that report | Should work |
 | 31 | Training dashboard | Should work |
 | 32 | Learning curve chart | Should work |
-| 33 | Brain comparison | Needs the helper brain trainer |
+| 33 | Brain comparison | Should work |
 | 34 | Practice replay | Should work |
 | 35 | Heat-safe training | Needs a Pi |
 | 36 | Power-safe training | Should work |
@@ -572,7 +572,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 486 | Faster model settings for llama.cpp on the Pi 5 | Needs a Pi |
 | 487 | Keep the model loaded so first answers are quick | Should work |
 | 488 | Answer cache for repeated questions | Should work |
-| 489 | Small brain first | Needs the helper brain trainer |
+| 489 | Small brain first | Needs a second, faster model |
 | 490 | Speculative decoding | Needs a Pi |
 | 491 | Shorter prompts where possible | Should work |
 | 492 | Background lookups that start while it fixes your spelling | Should work |

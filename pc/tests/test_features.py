@@ -36,6 +36,31 @@ class Features(unittest.TestCase):
         import mathengine; self.assertTrue(mathengine.find_problem(chat.clean_read("$$x ^ { 2 } - 9 = 0$$"))); self.assertEqual(chat.clean_read("$$3 x + 7 = 2 5$$"), "3 x + 7 = 25"); self.assertTrue(chat.SOLVE_PIC.search("What is the answer?")); self.assertFalse(chat.SOLVE_PIC.search("What is in this picture?"))
         self.assertIsNone(chat.small_picture(b"not a picture", "image/png")); self.assertTrue(seeing.same("$$3 x + 7 = 2 5$$", "3x + 7 = 25")); self.assertTrue(seeing.same("47 x 38", "$$4 7 \\times 3 8$$")); self.assertFalse(seeing.same("3x + 7 = 25", "3x + 1 = 25"))
 
+    def test_practice_questions_are_double_checked(self):
+        import selftrain; T = next(c for c in vars(selftrain).values() if isinstance(c, type) and hasattr(c, "pick_topic")); t = T.__new__(T); said = []
+        class Bot: hold_until = 0; llm = type("L", (), {"ask": lambda s, p, **k: (said.append(p), t.reader if "Using only the text above" in p else "YES")[1]})()
+        t.bot, t.chat = Bot(), None; judge = lambda q, a, reader: (setattr(t, "reader", reader), t._ask(selftrain.JUDGE.format(title="Arduino Uno", text="It is based on the ATmega328P chip.", q=q, a=a), 4, 0))[1]
+        self.assertEqual(judge("Where is the Arduino Uno based?", "ATmega328P chip", "NOT STATED"), "NO"); self.assertEqual(judge("What chip does the Arduino Uno use?", "ATmega328P chip", "the ATmega328P"), "YES"); self.assertEqual(judge("What chip does the Arduino Uno use?", "ATmega328P chip", "ESP32"), "NO"); self.assertNotIn("Proposed answer", said[0]); self.assertIn("pick ONE exact fact", selftrain.TEACHER)
+
+    def test_helper_brain_rules(self):
+        """When it trains, what it keeps, and what it undoes. (tests/train_real.py really trains one.)"""
+        import helper_brain, helperbrain, tempfile, threading
+        class Train:
+            lock = threading.Lock(); state = {"facts": [{"q": "q%d" % i, "a": "a%d" % i, "sentence": "s%d" % i} for i in range(24)] + [{"q": "my cat", "a": "Bo", "topic": "you"}, {"q": "my dog", "a": "Rex", "from_you": True}], "exam_pool": []}; said = []
+            def log(self, t): self.said.append(t)
+        tools, helper_brain.python = helper_brain.python, lambda: None
+        try:
+            b = helperbrain.HelperBrain(tempfile.mkdtemp(), Train()); self.assertIsNone(b.pc_url()); self.assertIn("aren't installed", b.now()); self.assertNotRegex(str(b.training_set(1)), "Bo|Rex"); helper_brain.python = lambda: "python"; self.assertTrue(b.pc_url())
+            noon = datetime.datetime(2027, 1, 5, 12); b.last_chat = lambda: time.time() - 60; self.assertFalse(b.due(noon), "somebody is chatting"); b.last_chat = lambda: time.time() - 3600; self.assertTrue(b.due(noon)); b.state["last_night"] = "2027-01-05"; self.assertFalse(b.due(noon), "once a day"); b.state["last_night"] = None
+            scores, gone = [(0.9, 0.5, 20, 10), (0.3, 0.5, 20, 10), (0.9, 0.2, 20, 10), (1.0, 0.6, 20, 10)], []; b.teach, b.load, b.exam, b.forget = lambda d, o: (o, 60), lambda n, f: None, lambda n: scores.pop(0), gone.append
+            for _ in range(4): b.run_once("a test")
+            self.assertEqual([v["kept"] for v in b.state["versions"]], [True, False, False, True], b.status()); self.assertEqual((b.state["active"], gone), ("akshaj-helper:v4", ["akshaj-helper:v2", "akshaj-helper:v3", "akshaj-helper:v1"])); self.assertFalse(b.due(noon), "nothing new to learn")
+            def broken(d, o): raise RuntimeError("no memory left")
+            b.teach = broken; b.run_once("a test"); self.assertIn("no memory left", b.status()["last_error"]["text"]); self.assertEqual(b.state["active"], "akshaj-helper:v4"); self.assertFalse(b.busy); del Train.state["facts"][10:]; self.assertIn("at least 20", b.now())
+        finally: helper_brain.python = tools
+        for q, want in (("ask the helper brain: what is X?", "what is X?"), ("/brain what is X?", "what is X?"), ("Ask my helper brain", "")): self.assertEqual(helper_brain.ASK.match(q)[1].strip(), want)
+        self.assertIsNone(helper_brain.ASK.match("how does the helper brain work?"))
+
     def test_dates(self):
         d = datetime.datetime(2026, 12, 5, 9, 7); self.assertEqual(d.strftime("%B %-d, %Y %-I:%M"), "December 5, 2026 9:07"); self.assertEqual(time.strftime("%-d %%-d", d.timetuple()), "5 %-d")
 

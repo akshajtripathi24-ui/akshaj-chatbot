@@ -136,6 +136,13 @@ class PcTest(unittest.TestCase):
             with self.subTest(str(headers)), self.assertRaises(urllib.error.HTTPError) as e: self.web.open(urllib.request.Request("http://localhost:%d/connect/api" % PORT, b"{}", headers))
             self.assertEqual(e.exception.code, 403)
 
+    def test_the_pages_code_is_not_broken(self):
+        """One apostrophe in a changed word once broke the whole page."""
+        import re, shutil
+        if not shutil.which("node"): self.skipTest("needs Node")
+        for code in re.findall(r"<script>(.*?)</script>", self.get("/"), re.S):
+            r = subprocess.run(["node", "--check", "-"], input=code, capture_output=True, text=True, encoding="utf-8"); self.assertEqual(r.returncode, 0, r.stderr[:400])
+
     def test_every_page_loads(self):
         for path in ("/api/math", "/api/collapse", "/api/chatbot", "/api/train", "/api/about", "/api/images", "/api/health", "/api/files"):
             with self.subTest(path):

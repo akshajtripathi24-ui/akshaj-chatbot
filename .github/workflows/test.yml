@@ -113,7 +113,7 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
   ollama:
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     env:
       AKSHAJ_CHATBOT_TEST: ollama
       AKSHAJ_CHATBOT_SOURCE: ${{ github.workspace }}
@@ -133,6 +133,13 @@ jobs:
         shell: powershell
         run: |
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\see_real.py" akshaj-chatbot:fast
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Train a helper brain for real
+        shell: powershell
+        env: { PYTHONUNBUFFERED: "1" }
+        run: |
+          "{0:N0} MB of training tools" -f ((Get-ChildItem "$env:LOCALAPPDATA\AkshajChatbot\programs\trainer" -Recurse -File | Measure-Object Length -Sum).Sum / 1MB)
+          & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\train_real.py"
           if ($LASTEXITCODE) { exit 1 }
   boards:
     runs-on: windows-latest

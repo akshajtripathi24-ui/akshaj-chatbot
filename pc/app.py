@@ -106,7 +106,10 @@ def find_arduino():
                                                        "and its COM port, and press Upload. (Checked by avr-gcc, the same compiler the Arduino IDE uses.)")
 
 
-PAGE = [("🔌 Connectors</h2>", "🔌 My own projects</h2>"), ("Your Pi time", "Your AI time"), ("Pi health", "Computer health"), ("(about a minute on a Pi)", "(about a minute)"), ("They stay on this Pi", "They stay on this computer"), ("on this Pi", "on this computer"),
+PAGE = [("doesn't change on a Pi. What grows is a memory of checked facts. With the PC helper on, those facts also train a small <b>helper brain</b> on your PC every night (below): that one's weights really do change.", "doesn't change. What grows is a memory of checked facts. Those facts can also train a small <b>helper brain</b> once a day (below): that one's weights really do change. To see what it learned, type <b>ask the helper brain:</b> and a question in a chat."),
+        ("Helper brain (trained on your PC every night at 1 am): ", "Helper brain (trained once a day, while the chat is quiet): "), ("the PC helper isn\\'t on right now.", "the training tools aren\\'t installed. Run the setup command again and say yes to the helper brain."), ("It tries again tonight at 1 am, or press the button.", "It tries again tomorrow, or press the button."),
+        ("Sent to your PC: it trains for a few minutes, downloads to the Pi (slow Wi-Fi can take 20+ minutes), then takes an exam here.", "Training has started. It can take 10 to 40 minutes, then it takes an exam. You can keep chatting, and closing the app stops it."),
+        ("🔌 Connectors</h2>", "🔌 My own projects</h2>"), ("Your Pi time", "Your AI time"), ("Pi health", "Computer health"), ("(about a minute on a Pi)", "(about a minute)"), ("They stay on this Pi", "They stay on this computer"), ("on this Pi", "on this computer"),
         ("Copy its learning to another Pi", "Copy its learning to another computer"), ("It's slow on a Pi: each", "Each"), ("Each round takes a few minutes on a Pi", "Each round takes a few minutes"), (" To try the bigger model, run <code>bash setup-llamacpp.sh 1.5b</code> on the Pi: when", " When"),
         (" Like Claude Projects.", ""), ("(slow on a Pi: minutes per picture)", "(about a minute per picture)"), ("On this computer, run: bash setup-images.sh", "Run the setup command again and say yes to pictures."), ("runs on a Raspberry Pi 5 · a student project by Akshaj", "runs on this computer · a student project by Akshaj"),
         ("runs on a Raspberry Pi 5, built by Akshaj", "runs on your own computer, built by Akshaj"), ("all on a Raspberry Pi.", "all on your own computer."),
@@ -277,6 +280,8 @@ def install():
     import seeing
     import everyday
     import private
+    import helper_brain
+    import good_questions
     import connect
     import identity
     import more_skills
@@ -288,6 +293,8 @@ def install():
     seeing.install()
     everyday.install()
     private.install()
+    helper_brain.install()
+    good_questions.install()
     identity.install()
     more_skills.install()
     import makefiles                                            # new files say who really made them

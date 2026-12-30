@@ -35,12 +35,12 @@ What's being built, in order. Each work session takes the next open item, builds
 - [x] PC: photo questions, tested with a real vision model
 - [x] PC: type @ in a chat to pick a connector
 - [x] PC: edit files on GitHub, changing only the lines you ask about
+- [x] PC: self-training writes better questions, and trains a helper brain on the PC itself
 
 ## Next
 Akshaj said on Dec 30 2026 to work on the PC version only for now. Leave the website and the Pi alone (their own build pages can still be updated).
 
 - [ ] PC: move more features from "should work" to "tested on Windows"
-- [ ] PC: train the helper brain on the PC itself
 - [ ] Website: use skills there too
 - [ ] Website: hands-free voice conversations
 - [ ] Website: timers, to-do lists and reminders
