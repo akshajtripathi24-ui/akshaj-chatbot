@@ -1,0 +1,62 @@
+"""Does what the Pi can do also work here? Uses the Pi's own question bank, and really makes and reads files."""
+import collections, io, json, os, re, sys, time, datetime, unittest, zipfile
+PC = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [os.path.join(PC, "brain", "bench"), PC]
+import app
+server = app.install()
+import chat, chatbot, convert, files, makefiles, mathengine, moretools, picedit, sandbox, tools
+from run_bench import check
+MD = "# Robot plan\n\nA short intro with **bold** words.\n\n## Parts\n\n| Part | Price |\n|---|---|\n| Motor | 12 |\n| Wheel | 3 |\n\n- one\n- two\n"
+
+
+class Features(unittest.TestCase):
+    def test_question_bank(self):
+        score = collections.defaultdict(lambda: [0, 0])
+        for x in json.load(open(os.path.join(PC, "brain", "bench", "tests.json"), encoding="utf-8")):
+            r = tools.find(x["q"]) or (lambda p: p and {"text": str(p[2])})(mathengine.find_problem(x["q"]))
+            s = score[x["cat"]]; s[1] += 1; s[0] += bool(r and check(x, json.dumps(r, ensure_ascii=False)))
+        print("\nquestion bank, answered exactly without the AI:", {k: "%d/%d" % tuple(v) for k, v in score.items()})
+        for k in ("letters", "dates", "units", "numbers", "arith"): self.assertEqual(*score[k], k)
+
+    def test_dates(self):
+        d = datetime.datetime(2026, 12, 5, 9, 7); self.assertEqual(d.strftime("%B %-d, %Y %-I:%M"), "December 5, 2026 9:07"); self.assertEqual(time.strftime("%-d %%-d", d.timetuple()), "5 %-d")
+
+    def test_make_and_read_files(self):
+        for kind in ("docx", "xlsx", "pptx", "pdf", "md", "txt", "csv"):
+            with self.subTest(kind):
+                r = makefiles.make(kind, MD); data = next(x for x in (r if isinstance(r, (tuple, list)) else [r]) if isinstance(x, bytes)); self.assertGreater(len(data), 20)
+                got = files.extract("a." + kind, data); text = " ".join(t for _, t in got["parts"]); self.assertIn("Parts" if kind == "pptx" else "Motor", text); self.assertNotIn("Pi AI", text)   # (the Pi leaves tables out of slides)
+
+    def test_health(self):
+        lab = type("L", (), {})(); lab.bot = type("B", (), {})(); lab.bot.llm = type("M", (), {"model_name": "x", "speed": 1, "speeds": [], "backend": "ollama"})(); lab.chat = type("C", (), {"disk": {}})()
+        h = server.pi_health(lab); print("health:", {k: h.get(k) for k in ("mem_total_mb", "mem_used_mb", "uptime_h", "disk_free_gb")}); self.assertGreater(h["mem_total_mb"], 1000); self.assertGreater(h["uptime_h"], 0)
+
+    def test_drawing_text(self):
+        from PIL import Image
+        self.assertGreater(moretools._font(60).getbbox("Robot")[2], 100); self.assertGreater(picedit._font(60).getbbox("Robot")[2], 100)
+
+    def test_small_tools(self):
+        for f, q, want in ((moretools.sudoku, None, None), (moretools.chess_check, "chess: 1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7#", "mate"), (moretools.qr, "make a qr code for https://example.com", ""), (moretools.chart, "make a bar chart of apples 5, pears 3, plums 8", "apples"), (moretools.regex, "test regex \\d+ on abc 123", "123"), (moretools.json_check, 'check this json: {"a": 1}', "")):
+            if q:
+                with self.subTest(q): r = f(q); self.assertTrue(r, q); self.assertIn(want.lower(), json.dumps(r, default=str, ensure_ascii=False).lower())
+
+    def test_sound_and_video(self):
+        import wave
+        b = io.BytesIO(); w = wave.open(b, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000); w.writeframes(b"\0\1" * 16000); w.close()
+        mp3 = moretools.to_audio(b.getvalue(), "mp3"); self.assertGreater(len(mp3 or b""), 500)
+
+    def test_photo_goes_to_ollama(self):
+        import http.server, threading
+        seen = []
+        class M(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *a): pass
+            def do_POST(self):
+                seen.append((self.path, json.loads(self.rfile.read(int(self.headers["Content-Length"]))))); b = json.dumps({"capabilities": ["completion", "vision"], "message": {"content": "a robot"}}).encode(); self.send_response(200); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
+        s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), M); threading.Thread(target=s.serve_forever, daemon=True).start()
+        llm = chatbot.LLM({"model": "m", "ollama_url": "http://127.0.0.1:%d" % s.server_port, "llamacpp_url": "http://127.0.0.1:1"}); llm.backend = "ollama"
+        c = chat.Chat.__new__(chat.Chat); c.bot = type("B", (), {"llm": llm, "cfg": llm.cfg})(); self.assertTrue(c.can_see())
+        self.assertEqual(llm.chat([{"role": "user", "content": [{"type": "text", "text": "What is it?"}, {"type": "image_url", "image_url": {"url": "data:image/png;base64,QUJD"}}]}]), "a robot")
+        self.assertEqual(seen[-1][1]["messages"], [{"role": "user", "content": "What is it?", "images": ["QUJD"]}])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

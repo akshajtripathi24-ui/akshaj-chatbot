@@ -24,7 +24,9 @@ if WINDOWS:                                                     # stand-ins for 
     import subprocess
     import types
     import signal
+    import on_windows
     import winjob
+    on_windows.fix_dates()
     for name in ("resource", "fcntl"):
         sys.modules.setdefault(name, types.ModuleType(name))
     os.nice = lambda n: 0
@@ -126,17 +128,45 @@ def connect_ollama():
     import urllib.request
     import chatbot
     LLM = next(c for c in vars(chatbot).values() if isinstance(c, type) and hasattr(c, "chat_stream") and hasattr(c, "ask"))
+    def for_ollama(messages):
+        """The Pi sends pictures the llama.cpp way. Ollama wants them beside the text."""
+        out = []
+        for m in messages:
+            if isinstance(m.get("content"), list):
+                parts = m["content"]
+                pics = [p["image_url"]["url"].split(",", 1)[1] for p in parts if p.get("type") == "image_url" and "," in p["image_url"]["url"]]
+                m = {**m, "content": "\n".join(p["text"] for p in parts if p.get("type") == "text"), **({"images": pics} if pics else {})}
+            out.append(m)
+        return out
+
+    import chat
+    Chat, looked = chat.Chat, {}
+    see = Chat.can_see
+
+    def can_see(self):
+        if getattr(self.bot.llm, "backend", "ollama") != "ollama":
+            return see(self)
+        name = self.bot.cfg["model"]
+        if time.time() - looked.get(name, (0, False))[0] > 60:
+            try:
+                req = urllib.request.Request(self.bot.cfg["ollama_url"].rstrip("/") + "/api/show", json.dumps({"model": name}).encode(), {"Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=5) as r:
+                    looked[name] = (time.time(), "vision" in (json.load(r).get("capabilities") or []))
+            except (OSError, ValueError):
+                looked[name] = (time.time(), False)
+        return looked[name][1]
+    Chat.can_see = can_see
     post, stream, ask = LLM._post, LLM.chat_stream, LLM.ask
 
     def _post(self, url, body, *a, **kw):
-        if ":11434/api/" in url and "model" in body:
-            body = {**body, "think": False}
+        if url.startswith(self.cfg.get("ollama_url", "-").rstrip("/") + "/api/") and "model" in body:
+            body = {**body, "think": False, **({"messages": for_ollama(body["messages"])} if "messages" in body else {})}
         return post(self, url, body, *a, **kw)
 
     def chat_stream(self, messages, on_text, stop=None, max_tokens=220, temperature=0.4, think=False, on_think=None):
         if getattr(self, "backend", "ollama") != "ollama":
             return stream(self, messages, on_text, stop, max_tokens, temperature, think, on_think)
-        body = {"model": self.cfg["model"], "messages": messages, "stream": True, "think": bool(think),
+        body = {"model": self.cfg["model"], "messages": for_ollama(messages), "stream": True, "think": bool(think),
                 "options": {"temperature": temperature, "num_predict": max_tokens}}
         req = urllib.request.Request(self.cfg["ollama_url"].rstrip("/") + "/api/chat", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
@@ -204,8 +234,14 @@ def install():
     import server
     connect_ollama()
     more_skills.install()
+    import makefiles                                            # new files say who really made them
+    for name in ("docx", "pdf", "xlsx", "pptx"):
+        f = getattr(makefiles, name)
+        f.__code__ = f.__code__.replace(co_consts=tuple(rename(c) if isinstance(c, str) else c for c in f.__code__.co_consts))
     find_picture_engine()
     find_ffmpeg()
+    if WINDOWS:
+        on_windows.fix_the_rest(server)
     H = server.Handler
     get, send = H.do_GET, H._send
     types_ = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml"}

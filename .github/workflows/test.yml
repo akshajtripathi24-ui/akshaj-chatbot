@@ -34,6 +34,11 @@ jobs:
         run: |
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_pc.py"
           if ($LASTEXITCODE) { exit 1 }
+      - name: Check the Pi's features on Windows
+        shell: powershell
+        run: |
+          & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_features.py"
+          if ($LASTEXITCODE) { exit 1 }
       - name: Check that the popular connectors really answer
         shell: powershell
         run: |

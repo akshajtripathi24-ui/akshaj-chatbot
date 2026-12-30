@@ -8,6 +8,9 @@ python-pptx
 segno
 chess
 pdfplumber
+pypdf
+tzdata
+pytest
 pandas
 matplotlib
 onnxruntime
