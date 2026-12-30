@@ -13,14 +13,20 @@ Open the link and click **Start**. The model downloads once and stays in the bro
 |---|---|
 | Qwen3.5 0.8B | Fast, on a graphics chip (WebGPU) |
 | Qwen3 0.6B | Fast, on computers without a usable graphics chip |
-| Qwen3 1.7B | Smarter, needs a good graphics chip |
+| Qwen3.5 2B | Smarter, needs a graphics chip |
 
 ## On a Windows PC
-Paste this into PowerShell. It installs [Ollama](https://ollama.com) if needed, asks which model you want, and adds a desktop shortcut. It hasn't been tested on Windows yet, only with PowerShell on Linux.
+The PC version is my whole [Pi Self-Learning AI](https://github.com/akshajtripathi24-ui/pi-self-learning-ai) (every file, in `pc/brain`) with a modern look and a bigger model. Paste this into PowerShell. It asks which model you want, installs everything, and adds a desktop shortcut:
 
 ```powershell
 irm https://akshajtripathi24-ui.github.io/akshaj-chatbot/setup-laptop.ps1 | iex
 ```
+
+Run it again to update: your chats and settings are kept. Only that computer can open it.
+
+**Not on the PC yet:** making pictures, voice, circuit boards, 3D models and compiling Arduino code need extra programs that the setup doesn't install yet. The Pi's camera, smart speaker and SD card care need a Pi.
+
+GitHub checks the setup and the app on a real Windows computer after every change (`.github/workflows/test.yml`).
 
 To remove it, uninstall Ollama in Windows Settings, then delete `%LOCALAPPDATA%\AkshajChatbot`, `%USERPROFILE%\.ollama` and the shortcut.
 
@@ -40,7 +46,7 @@ To remove it, uninstall Ollama in Windows Settings, then delete `%LOCALAPPDATA%\
 | `js/search.js`, `js/train.js` | Search and research, and the self-training |
 | `js/files.js`, `js/panel.js`, `js/chart.js` | Reading files, and the preview panel |
 | `js/accounts.js`, `js/cloud.js`, `firestore.rules` | Accounts ([how to switch on sign-in](docs/accounts.md)) |
-| `setup-laptop.ps1`, `server.ps1` | The Windows version |
+| `pc/`, `setup-laptop.ps1` | The PC version ([how it works](pc/README.md)) |
 
 Run the tests with `npm test` (Node 22 or newer). To put a change on the website, run `node tools/publish.mjs ../akshajtripathi24-ui.github.io`, then commit both repos.
 
