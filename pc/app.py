@@ -279,6 +279,7 @@ def install():
     import kicad
     import seeing
     import everyday
+    import workshop
     import private
     import helper_brain
     import good_questions
@@ -292,6 +293,7 @@ def install():
     kicad.install()
     seeing.install()
     everyday.install()
+    workshop.install()
     private.install()
     helper_brain.install()
     good_questions.install()

@@ -29,6 +29,7 @@ Run it again to update: your chats and settings are kept. Only that computer can
 **On top of the Pi's features, it has:**
 - **Converting files:** Word, PDF, web pages, e-books, RTF, LaTeX and Markdown, and Excel, ODS and CSV. Turning slides into a PDF needs LibreOffice, which is free.
 - **Self-training:** collects facts checked against Wikipedia, and once a day teaches them to a small helper brain of its own, if you say yes in the setup. The helper brain has to pass an exam, or it's undone. It isn't used for normal answers. Type "ask the helper brain:" to try it.
+- **Workshop:** 30 exact tools for electronics and robots, like voltage dividers, LiPo levels, servo torque and gear ratios. The [whole list](docs/extra-features.md) grows to 500 extra features.
 - **Connectors:** GitHub, Gmail, Google Calendar, Drive, Notion, Canva and more, a search of the public MCP connector list, and a form to build your own from any web service. Reading happens straight away. Anything that could change something asks first. Just ask, like "show my GitHub repos": no @ needed. You can connect more than one Google account. It can change files in your GitHub repos, and shows you the exact lines first.
 - **30 more skills** for school, building and coding, YouTube, planning and everyday things (`pc/more_skills.py`).
 - **Pictures,** if you say yes in the setup. Powered by Stability AI: SD-Turbo is free for personal use under the [Stability AI Community License](https://huggingface.co/stabilityai/sd-turbo/blob/main/LICENSE.md).
