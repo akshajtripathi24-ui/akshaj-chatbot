@@ -96,3 +96,21 @@ jobs:
         run: |
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\make_3d.py"
           if ($LASTEXITCODE) { exit 1 }
+  ollama:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      AKSHAJ_CHATBOT_TEST: ollama
+      AKSHAJ_CHATBOT_SOURCE: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The whole setup, with the real Ollama and a small real model
+        shell: powershell
+        run: |
+          Get-Content setup-laptop.ps1 -Raw | iex
+          if (-not (Test-Path "$([Environment]::GetFolderPath('Desktop'))\Akshaj Chatbot.lnk")) { throw "The setup didn't finish" }
+      - name: Ask it something
+        shell: powershell
+        run: |
+          & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\ask_real.py"
+          if ($LASTEXITCODE) { exit 1 }
