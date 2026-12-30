@@ -1,0 +1,12 @@
+numpy
+cryptography
+pillow
+python-docx
+openpyxl
+reportlab
+python-pptx
+segno
+chess
+pdfplumber
+pandas
+matplotlib

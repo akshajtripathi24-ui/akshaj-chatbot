@@ -1,0 +1,65 @@
+// Swaps the page's emojis for line icons, and tidies the layout. The Pi's own page still does all the work.
+(() => {
+  const P = {
+    chat: '<path d="M5 6.5h14v9H11l-4 3.5v-3.5H5z"/>', folder: '<path d="M4 7.5a1.5 1.5 0 0 1 1.5-1.5H10l2 2.5h6.5A1.5 1.5 0 0 1 20 10v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17z"/>', image: '<rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l5-4 3 2.5 3-3 3.5 3"/>',
+    train: '<path d="M5 19v-9M12 19V5M19 19v-6"/>', calc: '<rect x="6" y="4" width="12" height="16" rx="2.5"/><path d="M9 8h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>', bot: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4.5M9.5 13h.01M14.5 13h.01" />', flask: '<path d="M10 4.5h4M11 4.5v5L6 18a1.3 1.3 0 0 0 1.2 2h9.6A1.3 1.3 0 0 0 18 18l-5-8.500v-5"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 4v2.500M12 17.500V20M4 12h2.500M17.500 12H20M6.300 6.300l1.800 1.800M15.900 15.900l1.800 1.800M17.700 6.300l-1.800 1.800M8.100 15.900l-1.800 1.800"/>', info: '<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/>', book: '<path d="M12 7c-2-1.500-4.500-1.500-7-1v12c2.500-.5 5-.5 7 1 2-1.500 4.500-1.500 7-1V6c-2.500-.5-5-.5-7 1zM12 7v12"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M19.500 19.500l-4-4"/>',
+    link: '<path d="M10 14l4-4M8.500 11.500L7 13a3 3 0 0 0 4.200 4.200l1.500-1.500M15.500 12.500L17 11a3 3 0 0 0-4.200-4.200l-1.500 1.500"/>', print: '<path d="M7 9V5h10v4M7 16H5v-6h14v6h-2M8 14h8v5H8z"/>', down: '<path d="M12 5v10M8 11.500l4 4 4-4M5 19.500h14"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>', edit: '<path d="M5 19l1-4L16 5l3 3L9 18z"/>', trash: '<path d="M5 7.500h14M10 7.500V5h4v2.500M7 7.500l.8 11.500h8.400L17 7.500M10.500 11v5M13.500 11v5"/>',
+    star: '<path d="M12 4.500l2.300 4.700 5.200.7-3.800 3.600.9 5.100L12 16.200l-4.600 2.400.9-5.100-3.800-3.600 5.200-.7z"/>', clip: '<path d="M8.500 12.500l5-5a2.500 2.500 0 0 1 3.500 3.500l-6.500 6.500a4 4 0 0 1-5.700-5.700L11 5.500"/>', camera: '<path d="M4 8.500h3.500L9 6h6l1.500 2.500H20V18H4z"/><circle cx="12" cy="13" r="3"/>', screen: '<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M9 19.500h6"/>', mic: '<rect x="9" y="4" width="6" height="10" rx="3"/><path d="M6 11.500a6 6 0 0 0 12 0M12 18v2.500"/>',
+    sound: '<path d="M4 10v4h3l5 4V6L7 10zM16 9.500a4 4 0 0 1 0 5"/>', bulb: '<path d="M9.500 17.500h5M10.500 20.500h3M12 3.500a5.700 5.700 0 0 0-3.400 10.300c.6.500.9 1 .9 1.700h5c0-.7.300-1.200.9-1.700A5.700 5.700 0 0 0 12 3.500z"/>', spark: '<path d="M12 4l1.800 5.200L19 11l-5.200 1.800L12 18l-1.800-5.200L5 11l5.200-1.800z"/>', check: '<path d="M5.500 12.500l4 4 9-9"/>', cross: '<path d="M7 7l10 10M17 7L7 17"/>', warn: '<path d="M12 5l8 14H4zM12 10.500v4M12 16.800h.01"/>',
+    clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>', pause: '<path d="M9 6v12M15 6v12"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="2"/>', play: '<path d="M8 5.500l10 6.500-10 6.500z"/>', retry: '<path d="M19 12a7 7 0 1 1-2.200-5.100M19 4v4h-4"/>', plug: '<path d="M9 4v4M15 4v4M7 8h10v3a5 5 0 0 1-10 0zM12 16v4"/>', chart: '<path d="M4.500 5v14h15M8 15l3.500-4 3 2.500L19 8"/>', doc: '<path d="M7 4h7l4 4v12H7zM14 4v4h4M10 12h5M10 15.500h5"/>', copy: '<rect x="8" y="8" width="11" height="12" rx="2.500"/><path d="M15 8V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1"/>',
+    person: '<circle cx="12" cy="8.500" r="3.500"/><path d="M5.500 19.500a6.500 6.500 0 0 1 13 0"/>', people: '<circle cx="9" cy="9" r="3"/><path d="M3.500 18.500a5.500 5.500 0 0 1 11 0M15.500 6.500a3 3 0 0 1 0 5.500M17 14a5.500 5.500 0 0 1 3.500 4.500"/>', target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.500"/>', bell: '<path d="M6.500 16.500V11a5.500 5.500 0 0 1 11 0v5.500l1.500 1.500H5zM10.500 20.500h3"/>', flag: '<path d="M6 20V5h11l-2.500 4 2.500 4H6"/>', lock: '<rect x="6" y="11" width="12" height="8.500" rx="2"/><path d="M8.500 11V8.500a3.500 3.500 0 0 1 7 0V11"/>', shield: '<path d="M12 4l7 2.500V12c0 4-3 6.500-7 8-4-1.500-7-4-7-8V6.500z"/>', hand: '<path d="M8 12V7a1.300 1.300 0 0 1 2.600 0v4V5.500a1.300 1.300 0 0 1 2.600 0V11V6.500a1.300 1.300 0 0 1 2.600 0V14a6 6 0 0 1-11 3.300L4.500 14c1-1.200 2.300-.8 3.500 1"/>',
+    pin: '<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>', puzzle: '<path d="M5 9h4a2 2 0 1 1 4 0h4v4a2 2 0 1 0 0 4v2.500H5z"/>', eye: '<path d="M3.500 12S6.500 6.500 12 6.500 20.500 12 20.500 12 17.500 17.500 12 17.500 3.500 12 3.500 12z"/><circle cx="12" cy="12" r="2.500"/>', bolt: '<path d="M13 4L6 13.500h5L10 20l7-9.500h-5z"/>', globe: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.500 2.500 3.500 5 3.500 8s-1 5.500-3.500 8c-2.500-2.500-3.500-5-3.500-8s1-5.500 3.500-8z"/>', phone: '<rect x="8" y="4" width="8" height="16" rx="2"/><path d="M11.500 17h1"/>', key: '<circle cx="8.500" cy="14.500" r="3.500"/><path d="M11 12l7-7M15.500 7.500l2.500 2.500"/>', film: '<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M8 6v12M16 6v12"/>',
+    theme: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>', tool: '<path d="M14.500 5a4 4 0 0 0-3.800 5.300L5 16l3 3 5.700-5.700A4 4 0 0 0 19 9.500l-2.500 1.500-2-2z"/>', dot: '<circle cx="12" cy="12" r="4" fill="currentColor"/>', temp: '<path d="M10 13.500V6a2 2 0 0 1 4 0v7.500a4 4 0 1 1-4 0z"/>', thumb: '<path d="M8 11l3.500-6c1.500 0 2 1 1.700 2.500L12.700 10H18l-1.200 8H8zM5 11h3v7H5z"/>', thumbdown: '<path d="M8 13l3.500 6c1.500 0 2-1 1.700-2.500L12.700 14H18l-1.200-8H8zM5 6h3v7H5z"/>', home: '<path d="M5 11l7-6 7 6v8.500h-5V14h-4v5.500H5z"/>', incog: '<circle cx="8" cy="14.500" r="3"/><circle cx="16" cy="14.500" r="3"/><path d="M11 14.500h2M4.500 10h15M8 10l1.500-4.500h5L16 10"/>', plus: '<path d="M12 5v14M5 12h14"/>', more: '<path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.600"/>', right: '<path d="M10 7l5 5-5 5"/>',
+  };
+  const M = {}; const map = (icon, list) => { for (const e of list.split(" ")) M[e] = icon; };
+  map("chat", "💬 🗣 💭"); map("folder", "📁 📂 🗂 🗄"); map("image", "🎨 🖼 🖌"); map("retry", "🔁 🔄 ♻ 🔀"); map("calc", "🧮 🔢"); map("bot", "🤖"); map("flask", "🔬 🧪 ⚗"); map("gear", "⚙ 🎚"); map("info", "ℹ ❓"); map("book", "📚 📖 📒 📓 📘 📗 📙 📕"); map("search", "🔎 🔍"); map("link", "🔗"); map("print", "🖨"); map("down", "⬇"); map("up", "⬆ ↑"); map("edit", "✏ ✍ 📝 ✎"); map("trash", "🗑 🧹"); map("star", "⭐ ☆ ★ 🏆"); map("clip", "📎"); map("camera", "📷 🎥"); map("screen", "🖥 💻"); map("mic", "🎤 🎙"); map("sound", "🔊 🔈 👂"); map("bulb", "💡 🤔 🧠"); map("spark", "✨"); map("check", "✅ ☑ ✓"); map("cross", "❌ ✕"); map("warn", "⚠"); map("clock", "⏳ ⏰ ⏱ ⏲ 🕰 🕘"); map("pause", "⏸"); map("stop", "⏹ 🛑 ■"); map("play", "▶"); map("plug", "🔌 🪝"); map("chart", "📈 📊"); map("doc", "📄 📑 📜 🧾 📋"); map("person", "👤 👻"); map("people", "👪 👥 👨"); map("target", "🎯"); map("bell", "🔔"); map("flag", "🚩"); map("lock", "🔒 🔐"); map("shield", "🛡"); map("hand", "✋"); map("pin", "📌 📍"); map("puzzle", "🧩"); map("eye", "👁 👀"); map("bolt", "⚡"); map("globe", "🌍 🌐 🗺"); map("phone", "📱"); map("key", "🔑"); map("film", "🎬"); map("theme", "🌓 🌙 ☀"); map("tool", "🧰 🛠 🔧"); map("dot", "🟢 🟡 🔴 🔵"); map("temp", "🌡"); map("thumb", "👍"); map("thumbdown", "👎"); map("home", "🏠"); map("incog", "🕶"); map("plus", "＋ ➕"); map("more", "⋯"); map("train", "🏋");
+  const LABEL = { "✅": "Yes", "❌": "No", "⚠": "Warning", "🟢": "Good", "🟡": "Likely", "🔴": "Problem" }, COLOR = { "✅": "good", "❌": "bad", "⚠": "warn", "🟢": "good", "🟡": "warn", "🔴": "bad" };
+  const NS = "http://www.w3.org/2000/svg", EMOJI = /(?:\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*|[＋✕✓☆★⋯✎☑■])\uFE0F?/gu, HAS = new RegExp(EMOJI.source, "u");
+  const icon = (name, e) => { const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "ico-l"); if (LABEL[e]) { s.setAttribute("role", "img"); s.setAttribute("aria-label", LABEL[e]); s.style.color = `var(--${COLOR[e]})`; } else s.setAttribute("aria-hidden", "true"); s.innerHTML = P[name]; return s; };
+  const strip = (t) => t.replace(EMOJI, "").replace(/ {2,}/g, " ").trimStart();
+  // Emojis that people chose stay: profile pictures, reactions, and what's written in a message.
+  const KEEP = "textarea, input, script, style, pre, code, .bubble.you .text, .avatar, .chatpic, .reacts, .emojis, #brandlogo, .skin-keep, svg";
+  function swap(node) {
+    const el = node.parentElement, t = node.nodeValue;
+    if (!el || !HAS.test(t) || el.closest(KEEP)) return;
+    if (el.closest("option, title")) { node.nodeValue = strip(t); return; }
+    const inAnswer = el.closest(".bubble.ai") && !el.closest(".fix, .acts, details, button"), out = document.createDocumentFragment(); let at = 0;
+    for (const m of t.matchAll(EMOJI)) {
+      const e = m[0].replace(/\uFE0F/g, ""), name = M[e] || M[[...e][0]]; if (inAnswer && !name) continue;
+      out.append(t.slice(at, m.index)); at = m.index + m[0].length;
+      if (name) out.append(icon(name, e)); else if (t[at] === " ") at++;
+    }
+    if (at) { out.append(t.slice(at)); node.replaceWith(out); }
+  }
+  function tidy(root) {
+    if (root.nodeType === 3) return swap(root); if (root.nodeType !== 1) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = []; while (w.nextNode()) list.push(w.currentNode); list.forEach(swap);
+    for (const e of [root, ...root.querySelectorAll("[title], [placeholder], [aria-label]")]) for (const a of ["title", "placeholder", "aria-label"]) { const v = e.getAttribute?.(a); if (v && HAS.test(v)) e.setAttribute(a, strip(v)); }
+  }
+  const $ = (id) => document.getElementById(id);
+  tidy(document.body); document.title = strip(document.title);
+  new MutationObserver((all) => { for (const m of all) { if (m.type === "characterData") swap(m.target); else m.addedNodes.forEach(tidy); } }).observe(document.body, { childList: true, subtree: true, characterData: true });
+
+  // The three experiments go under one "Experiments" button, so the menu stays short.
+  const tabs = document.querySelector(".tabs"), labs = ["tab-math", "tab-bot", "tab-col"].map($);
+  if (tabs && labs.every(Boolean)) {
+    const b = document.createElement("button"); b.id = "skin-labs"; b.type = "button"; b.setAttribute("aria-expanded", "false"); b.innerHTML = '<span class="ico"></span>Experiments'; b.firstChild.append(icon("right"));
+    labs[0].before(b); labs.forEach((x) => x.classList.add("lab")); b.onclick = () => b.setAttribute("aria-expanded", String(tabs.classList.toggle("labs")));
+  }
+  // The chat's ten buttons become three, plus a menu with the rest.
+  const head = document.querySelector(".chathead"), rest = ["chatstar", "chatfolder", "chatrename", "chatshare", "chatprint", "chatexport", "exportmenu", "chatdelete"].map($);
+  if (head && rest.every(Boolean)) {
+    const box = document.createElement("div"), b = document.createElement("button"); box.id = "skin-more"; box.className = "hide"; b.className = "iconbtn"; b.id = "skin-morebtn"; b.type = "button"; b.title = "Chat options"; b.setAttribute("aria-label", "Chat options"); b.setAttribute("aria-expanded", "false"); b.append(icon("more")); box.append(...rest); head.append(b, box);
+    const show = (yes) => { box.classList.toggle("hide", !yes); b.setAttribute("aria-expanded", String(yes)); };
+    b.onclick = (e) => { e.stopPropagation(); show(box.classList.contains("hide")); };
+    document.addEventListener("click", (e) => { if (!box.contains(e.target) || (e.target.closest("button") && !e.target.closest("#chatexport"))) show(false); }); document.addEventListener("keydown", (e) => { if (e.key === "Escape") show(false); });
+  }
+  const send = $("chatsend"), stop = $("chatstop"); if (send) send.replaceChildren(icon("up")); if (stop) stop.replaceChildren(icon("stop"));
+  // This computer can't send emails until that's set up, so the sign-in code is shown right here.
+  const real = window.fetch; window.fetch = async (...a) => {
+    const r = await real(...a), u = String(a[0]?.url || a[0]);
+    if (r.ok && /\/api\/(auth\/email|me\/email)$/.test(u.split("?")[0])) { const { code } = await (await real("/pc/code")).json(); if (code) { $("skin-code")?.remove(); const d = document.createElement("p"); d.id = "skin-code"; d.append("Your sign-in code is ", Object.assign(document.createElement("b"), { textContent: code }), ". Emails aren't set up on this computer, so it's shown here."); (document.querySelector("#authbox") || document.body).append(d); } }
+    return r;
+  };
+})();

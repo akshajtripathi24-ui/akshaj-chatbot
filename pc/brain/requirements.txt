@@ -1,0 +1,19 @@
+# numpy (the AI brains) and cryptography (locking accounts and chats) are needed. The rest read and make files
+# (pictures, Word, Excel, PDF, PowerPoint); without them, just those features are switched off. On a Raspberry Pi:
+#   sudo apt install -y python3-numpy python3-cryptography python3-pil python3-docx python3-openpyxl python3-reportlab poppler-utils
+#   pip3 install --break-system-packages python-pptx
+numpy
+cryptography
+pillow
+python-docx
+openpyxl
+reportlab
+python-pptx
+segno            # QR codes (pure Python)
+chess            # the chess move checker (python-chess)
+pdfplumber       # tables out of PDFs
+libzim          # offline Wikipedia (.zim files)
+cadquery-ocp    # STEP files for CAD programs
+faster-whisper  # voice typing (setup-voice.sh)
+piper-tts       # reading answers aloud (setup-voice.sh)
+pytest          # the /code helper runs your tests
