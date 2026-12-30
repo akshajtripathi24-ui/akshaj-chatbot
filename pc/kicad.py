@@ -70,12 +70,20 @@ def install():
     pcbextra.parts = lambda desc, path=None: ask("pcbextra", "parts", desc, path) if path else parts(desc)
 
 
+def newer_kicad():
+    """The Pi has KiCad 7. Newer ones renamed a few things that its code uses."""
+    import pcbnew as P
+    if not hasattr(P, "EDA_UNITS_MILLIMETRES"):
+        P.EDA_UNITS_MILLIMETRES = getattr(P, "EDA_UNITS_MM", 1)
+
+
 def inside(job, answer):
     """In KiCad's Python: do the step, and save what it gives back."""
     with open(job, "rb") as f:
         module, name, args = pickle.load(f)
     sys.path[:0] = [os.path.join(HERE, "brain")]
     try:
+        newer_kicad()
         import pcb
         pcb.connections_pdf = lambda *a: None                    # already made by the app
         out = True, getattr(__import__(module), name)(*args)

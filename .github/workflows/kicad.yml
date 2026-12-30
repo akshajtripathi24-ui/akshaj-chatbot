@@ -8,11 +8,6 @@ jobs:
     env: { GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
-      - name: What can be downloaded
-        shell: powershell
-        run: |
-          gh api repos/KiCad/kicad-source-mirror/releases --jq '.[0:4][] | .tag_name, (.assets[] | "   \(.name) \(.size/1000000|floor) MB")'
-          winget --version; winget show --id KiCad.KiCad --accept-source-agreements --disable-interactivity
       - name: Install it
         shell: powershell
         run: |
@@ -26,6 +21,7 @@ jobs:
       - name: Make boards
         shell: powershell
         run: |
+          & "$env:LOCALAPPDATA\Programs\KiCad\10.0\bin\python.exe" -c "import pcbnew as P, sys; print(sys.version); print([x for x in dir(P) if 'EDA_UNITS' in x or 'DRCReport' in x or x.startswith('SHAPE_T') or 'DRCE_LIB' in x or 'PAD_ATTRIB' in x or 'ISLAND' in x or 'ZONE_CONN' in x])"
           python -m pip install -q -r pc/requirements.txt
           python -X utf8 pc/tests/make_board.py
           if ($LASTEXITCODE) { exit 1 }
