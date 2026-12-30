@@ -37,6 +37,7 @@ What's being built, in order. Each work session takes the next open item, builds
 - [ ] PC: try photo questions with a real vision model (sending them to Ollama is built and tested with a pretend one)
 - [ ] PC: move more features from "should work" to "tested on Windows"
 - [ ] PC: train the helper brain on the PC itself
+- [ ] PC: edit files on GitHub well (right now the model has to rewrite the whole file, so long files are a problem)
 - [ ] PC: type @ in a chat to pick a connector from a list
 - [ ] Website: use skills there too
 - [ ] Website: hands-free voice conversations
@@ -45,5 +46,4 @@ What's being built, in order. Each work session takes the next open item, builds
 
 ## Needs Akshaj
 - Switch on Google and email sign-in for the website: [the steps](accounts.md)
-- Try the PC version on his own computer, and report anything that breaks
-- [ ] PC: edit files on GitHub well (right now the model has to rewrite the whole file, so long files are a problem)
+- Report anything that breaks on his own PC (it runs there since Dec 30 2026)
