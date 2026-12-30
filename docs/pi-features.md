@@ -2,8 +2,8 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 48 | A test uses it on a real Windows computer |
-| Should work | 623 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Tested on Windows | 96 | A test uses it on a real Windows computer |
+| Should work | 575 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
 | Needs a program | 11 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
@@ -83,24 +83,24 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 62 | Quote guard | Should work |
 | 63 | Contradiction finder | Should work |
 | 64 | Freshness label | Should work |
-| 65 | Today's date in every answer that depends on time | Should work |
+| 65 | Today's date in every answer that depends on time | Tested on Windows |
 | 66 | Knowledge-cutoff honesty | Should work |
 | 67 | Retry with a stricter prompt if the checker fails, up to 2 times | Should work |
 | 68 | Fallback answer | Should work |
 | 69 | Answer review screen | Should work |
 | 70 | Math double check | Should work |
 | 71 | Code check | Should work |
-| 72 | Chart check | Should work |
-| 73 | Science constants table | Should work |
-| 74 | Periodic table built in | Should work |
-| 75 | Country facts table | Should work |
+| 72 | Chart check | Tested on Windows |
+| 73 | Science constants table | Tested on Windows |
+| 74 | Periodic table built in | Tested on Windows |
+| 75 | Country facts table | Tested on Windows |
 | 76 | Planet and space table | Should work |
 | 77 | Spelling and definitions from Wiktionary | Should work |
 | 78 | Common-mistake list | Should work |
 | 79 | Opinion vs fact label | Should work |
 | 80 | "Explain how you know" button | Should work |
 | 81 | Uncertain words | Should work |
-| 82 | Rounding rules | Should work |
+| 82 | Rounding rules | Tested on Windows |
 | 83 | No fake links | Should work |
 | 84 | No fake books or papers | Should work |
 | 85 | Ambiguity questions | Should work |
@@ -113,11 +113,11 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 92 | Wrong-answer reports | Should work |
 | 93 | Fixed-answer memory | Should work |
 | 94 | Medical, legal and money caution | Should work |
-| 95 | Calculator-style exactness | Should work |
-| 96 | Fractions stay exact (1/3, not 0.333…), with a decimal next to them | Should work |
-| 97 | Significant figures for science answers | Should work |
-| 98 | Time zone math for "what time is it in Tokyo?" | Should work |
-| 99 | Calendar facts | Should work |
+| 95 | Calculator-style exactness | Tested on Windows |
+| 96 | Fractions stay exact (1/3, not 0.333…), with a decimal next to them | Tested on Windows |
+| 97 | Significant figures for science answers | Tested on Windows |
+| 98 | Time zone math for "what time is it in Tokyo?" | Tested on Windows |
+| 99 | Calendar facts | Tested on Windows |
 | 100 | Sports and records | Should work |
 | 101 | "Newest" questions ("newest iPhone") are always looked up | Should work |
 | 102 | Translation check | Should work |
@@ -151,7 +151,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 125 | Profile picture maker | Should work |
 | 126 | Chat title images | Should work |
 | 127 | Diagram maker | Should work |
-| 128 | Chart maker | Should work |
+| 128 | Chart maker | Tested on Windows |
 | 129 | Thumbnail helper | Should work |
 | 130 | Text on pictures | Should work |
 | 131 | Gallery | Should work |
@@ -164,7 +164,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 138 | "AI-made" label stamped in the corner by default | Tested on Windows |
 | 139 | Safety filter on the words | Should work |
 | 140 | Safety filter on the picture | Tested on Windows |
-| 141 | No real people | Should work |
+| 141 | No real people | Tested on Windows |
 | 142 | Picture describer check | Should work |
 | 143 | Style presets you save ("my channel style") | Should work |
 | 144 | Color palette picker | Should work |
@@ -284,17 +284,17 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 243 | Compare options in a table with pros and cons | Should work |
 | 244 | Logic puzzles helper with a Python solver for exact answers | Should work |
 | 245 | Chess and checkers move checker with a real game engine for exactness | Should work |
-| 246 | Sudoku solver that is exact, with explained steps | Should work |
-| 247 | Probability calculator that is exact | Should work |
-| 248 | Physics formula solver | Should work |
-| 249 | Chemistry balancer | Should work |
-| 250 | Geometry helper | Should work |
-| 251 | Statistics helper | Should work |
-| 252 | Graph a function | Should work |
+| 246 | Sudoku solver that is exact, with explained steps | Tested on Windows |
+| 247 | Probability calculator that is exact | Tested on Windows |
+| 248 | Physics formula solver | Tested on Windows |
+| 249 | Chemistry balancer | Tested on Windows |
+| 250 | Geometry helper | Tested on Windows |
+| 251 | Statistics helper | Tested on Windows |
+| 252 | Graph a function | Tested on Windows |
 | 253 | Estimate mode | Should work |
 | 254 | "Show your work" for every reasoning answer | Should work |
 | 255 | Reasoning check | Should work |
-| 256 | Counterexample finder for "is this always true?" | Should work |
+| 256 | Counterexample finder for "is this always true?" | Tested on Windows |
 | 257 | Units through every step | Should work |
 | 258 | Reasoning practice at night, part of self-training | Should work |
 | 259 | Thinking summary | Should work |
@@ -308,34 +308,34 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 262 | Arduino code checker | Tested on Windows |
 | 263 | Unit converter | Tested on Windows |
 | 264 | Currency converter, clearly marked with the date of the rate | Should work |
-| 265 | Timer and stopwatch | Should work |
+| 265 | Timer and stopwatch | Tested on Windows |
 | 266 | Reminders, shown when you open the chat | Should work |
-| 267 | To-do list the AI can add to | Should work |
+| 267 | To-do list the AI can add to | Tested on Windows |
 | 268 | Calendar math | Tested on Windows |
-| 269 | World clock | Should work |
+| 269 | World clock | Tested on Windows |
 | 270 | Weather from your weather station (your own ESP32 data) | Should work |
 | 271 | Smart-home status | Should work |
 | 272 | ISS tracker tie-in | Should work |
 | 273 | Stock tracker tie-in | Should work |
-| 274 | Random tools | Should work |
-| 275 | Password generator, made on the Pi and never saved | Should work |
+| 274 | Random tools | Tested on Windows |
+| 275 | Password generator, made on the Pi and never saved | Tested on Windows |
 | 276 | QR code maker | Tested on Windows |
-| 277 | Color converter (hex, RGB) | Should work |
+| 277 | Color converter (hex, RGB) | Tested on Windows |
 | 278 | Binary, hex and decimal converter | Tested on Windows |
-| 279 | Resistor color code helper | Should work |
-| 280 | Ohm's law and LED resistor calculator | Should work |
-| 281 | Battery life calculator for robots | Should work |
-| 282 | Servo angle helper | Should work |
-| 283 | Pin-out lookup for Arduino Uno, ESP32 and Pi GPIO | Should work |
-| 284 | Code formatter | Should work |
+| 279 | Resistor color code helper | Tested on Windows |
+| 280 | Ohm's law and LED resistor calculator | Tested on Windows |
+| 281 | Battery life calculator for robots | Tested on Windows |
+| 282 | Servo angle helper | Tested on Windows |
+| 283 | Pin-out lookup for Arduino Uno, ESP32 and Pi GPIO | Tested on Windows |
+| 284 | Code formatter | Tested on Windows |
 | 285 | Regex tester | Tested on Windows |
 | 286 | JSON checker | Tested on Windows |
-| 287 | CSV to chart | Should work |
+| 287 | CSV to chart | Tested on Windows |
 | 288 | Word counter and reading time | Should work |
-| 289 | Citation maker in MLA and APA styles from a Wikipedia source | Should work |
+| 289 | Citation maker in MLA and APA styles from a Wikipedia source | Tested on Windows |
 | 290 | Flashcard maker with export | Should work |
 | 291 | Mind-map maker | Should work |
-| 292 | Timeline maker from dates in an answer | Should work |
+| 292 | Timeline maker from dates in an answer | Tested on Windows |
 | 293 | Map pins for places, with OpenStreetMap and no Google | Should work |
 | 294 | Tool picker | Should work |
 | 295 | Tool log | Should work |
@@ -543,9 +543,9 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 462 | No Google or Gemini | Should work |
 | 463 | Encrypted chats, files and memories (it already encrypts chats, and this extends it to everything) | Should work |
 | 464 | Kid-safe filter on answers and pictures | Should work |
-| 465 | Harmful request refusals that are clear and kind | Should work |
+| 465 | Harmful request refusals that are clear and kind | Tested on Windows |
 | 466 | Image safety checker (see C) | Should work |
-| 467 | No real-people images | Should work |
+| 467 | No real-people images | Tested on Windows |
 | 468 | Private info guard | Should work |
 | 469 | Guest mode stays (nothing saved) | Should work |
 | 470 | Auto-lock after time away | Should work |
@@ -641,7 +641,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 545 | Code files | Should work |
 | 546 | Data files | Should work |
 | 547 | Picture files | Should work |
-| 548 | Calendar files (.ics) for study plans and reminders you can add to your calendar | Should work |
+| 548 | Calendar files (.ics) for study plans and reminders you can add to your calendar | Tested on Windows |
 | 549 | Audio files (.wav) of any answer read aloud by the Pi's voice | Should work |
 | 550 | ZIP files when it makes several files at once (like a whole Arduino project) | Should work |
 | 551 | File preview before you download | Should work |
@@ -684,14 +684,14 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 588 | Databases (SQLite .db) | Should work |
 | 589 | Diagram files | Should work |
 | 590 | "Turn this into any format": LibreOffice, Pandoc, ImageMagick and FFmpeg on the Pi convert between hundreds of formats | Needs LibreOffice for some formats |
-| 591 | Honest about formats it can't make | Should work |
-| 592 | Data analysis with real Python (pandas) on files you upload | Should work |
-| 593 | Charts made by running Python (matplotlib), so every bar is exact | Should work |
-| 594 | "Show the code it ran" fold-out under the answer | Should work |
-| 595 | Clean messy data (fix dates, remove duplicates) and download the clean file | Should work |
-| 596 | Exact answers about spreadsheets ("which month sold the most?") | Should work |
-| 597 | Big statistics on files | Should work |
-| 598 | Files it made during analysis appear as downloads | Should work |
+| 591 | Honest about formats it can't make | Tested on Windows |
+| 592 | Data analysis with real Python (pandas) on files you upload | Tested on Windows |
+| 593 | Charts made by running Python (matplotlib), so every bar is exact | Tested on Windows |
+| 594 | "Show the code it ran" fold-out under the answer | Tested on Windows |
+| 595 | Clean messy data (fix dates, remove duplicates) and download the clean file | Tested on Windows |
+| 596 | Exact answers about spreadsheets ("which month sold the most?") | Tested on Windows |
+| 597 | Big statistics on files | Tested on Windows |
+| 598 | Files it made during analysis appear as downloads | Tested on Windows |
 | 599 | SVG drawings | Should work |
 | 600 | Mermaid diagrams | Should work |
 | 601 | AI-powered artifacts | Should work |
@@ -786,7 +786,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 690 | Python and JavaScript client examples | Should work |
 | 691 | Explain code line by line, and suggest fixes as a diff | Should work |
 | 692 | Translate a whole document and keep its layout | Should work |
-| 693 | Compare two documents and list the differences | Should work |
+| 693 | Compare two documents and list the differences | Tested on Windows |
 | 694 | Write emails and letters in your tone, as a document you can copy | Should work |
 | 695 | Summarize a long document into bullet points, with page numbers | Should work |
 | 696 | Turn notes into a polished essay outline | Should work |

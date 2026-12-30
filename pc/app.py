@@ -19,6 +19,9 @@ os.environ.setdefault("SD_DIR", os.path.join(os.path.dirname(HERE), "sd"))
 os.environ.setdefault("VOICE_DIR", os.path.join(os.path.dirname(HERE), "voice"))
 sys.path.insert(0, HERE)
 sys.path.insert(0, BRAIN)
+import words                                                    # noqa: E402  (before any of the Pi's code)
+from words import NAME, rename                                  # noqa: E402
+words.install(BRAIN)
 
 if WINDOWS:                                                     # stand-ins for the parts of Linux that the Pi's code uses
     import subprocess
@@ -102,11 +105,6 @@ def find_arduino():
                                                        "and its COM port, and press Upload. (Checked by avr-gcc, the same compiler the Arduino IDE uses.)")
 
 
-NAME = "Akshaj Chatbot"
-MORE = "Run the setup command again and say yes to 3D tools."
-ARDUINO = "The Arduino tools aren't installed yet. Run the setup command again and say yes to Arduino."
-WORDS = [("Circuit boards need KiCad on the Pi. Install it with: sudo apt install kicad", "Circuit boards need KiCad, which is free. Run the setup command again and say yes to circuit boards."), ("the Arduino compiler isn't installed. On the Pi: sudo apt install gcc-avr avr-libc arduino-core-avr", ARDUINO), ("library not installed on the Pi", "library not installed on this computer"), ("OpenSCAD isn't installed on the Pi yet. Run: sudo apt install -y openscad", "3D tools aren't installed yet. " + MORE), ("The slicer isn't installed on the Pi. Run  bash setup-all.sh  again to install it.", "The slicer isn't installed yet. " + MORE),
-         ("Making STEP files needs CadQuery's OCP on the Pi: pip install cadquery-ocp", "STEP files need the 3D tools. " + MORE), ("(slow on a Pi: minutes per picture)", "(about a minute per picture)"), ("Reinstall it with git clone.", "To update it, run the setup command again."), ("on the Pi yet. Run: bash setup-voice.sh", "on this computer yet. Run the setup command again and say yes to voice."), ("The Pi's voice isn't set up yet. Run: bash setup-voice.sh", "Voice isn't set up yet. Run the setup command again and say yes to voice."), ("On the Pi, run: bash setup-images.sh", "Run the setup command again, and say yes to pictures."), ("Pi Self-Learning AI", NAME), ("Pi AI's", NAME + "'s"), ("Pi AI", NAME)]
 PAGE = [("🔌 Connectors</h2>", "🔌 My own projects</h2>"), ("Your Pi time", "Your AI time"), ("Pi health", "Computer health"), ("(about a minute on a Pi)", "(about a minute)"), ("They stay on this Pi", "They stay on this computer"), ("on this Pi", "on this computer"),
         ("Copy its learning to another Pi", "Copy its learning to another computer"), ("It's slow on a Pi: each", "Each"), ("Each round takes a few minutes on a Pi", "Each round takes a few minutes"), (" To try the bigger model, run <code>bash setup-llamacpp.sh 1.5b</code> on the Pi: when", " When"),
         (" Like Claude Projects.", ""), ("(slow on a Pi: minutes per picture)", "(about a minute per picture)"), ("On this computer, run: bash setup-images.sh", "Run the setup command again and say yes to pictures."), ("runs on a Raspberry Pi 5 · a student project by Akshaj", "runs on this computer · a student project by Akshaj"),
@@ -115,12 +113,6 @@ PAGE = [("🔌 Connectors</h2>", "🔌 My own projects</h2>"), ("Your Pi time", 
         ("doesn't change on a Pi.", "doesn't change here."), ("It runs on a Raspberry Pi at home.", "It runs on your own computer."), ("a Raspberry Pi at home", "your own computer"),
         ("on your Pi", "on your computer"), ("on the Pi", "on this computer"), ("the Pi\\'s", "this computer\\'s"), ("the Pi's", "this computer's"),
         ("The Pi's", "This computer's"), ("the Pi", "this computer"), ("The Pi", "This computer")]
-
-
-def rename(text):
-    for a, b in WORDS:
-        text = text.replace(a, b)
-    return text
 
 
 # Without email sending set up, the Pi writes sign-in codes in its log. On a PC, the page shows them (skin.js gets the code).
@@ -269,6 +261,7 @@ def install():
     import converting
     import kicad
     import seeing
+    import everyday
     import connect
     import identity
     import more_skills
@@ -278,6 +271,7 @@ def install():
     converting.install()
     kicad.install()
     seeing.install()
+    everyday.install()
     identity.install()
     more_skills.install()
     import makefiles                                            # new files say who really made them

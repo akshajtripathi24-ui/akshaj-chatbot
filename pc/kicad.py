@@ -128,7 +128,9 @@ def inside(job, answer):
     """In KiCad's Python: do the step, and save what it gives back."""
     with open(job, "rb") as f:
         module, name, args = pickle.load(f)
-    sys.path[:0] = [os.path.join(HERE, "brain")]
+    sys.path[:0] = [os.path.join(HERE, "brain"), HERE]
+    import words
+    words.install(os.path.join(HERE, "brain"))
     if os.environ.get("KICAD_TRACE"):
         import faulthandler
         faulthandler.dump_traceback_later(int(os.environ["KICAD_TRACE"]))
