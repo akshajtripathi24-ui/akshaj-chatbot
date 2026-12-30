@@ -1,0 +1,19 @@
+// A pretend Ollama, so the browser tests are quick and always get the same answers.
+import http from "node:http";
+export const start = () => new Promise((ok) => {
+  const s = http.createServer(async (q, r) => {
+    r.setHeader("Access-Control-Allow-Origin", "*"); r.setHeader("Access-Control-Allow-Headers", "*"); if (q.method === "OPTIONS") return r.end();
+    let b = ""; for await (const c of q) b += c; b = b ? JSON.parse(b) : {};
+    if (q.url === "/api/tags") return r.end(JSON.stringify({ models: [{ name: "test:latest" }] })); if (q.url === "/api/version") return r.end('{"version":"0"}'); if (q.url === "/api/show") return r.end('{"capabilities":["completion"]}');
+    if (q.url === "/api/generate") return r.end('{"response":"Hello from the model."}');
+    const last = b.messages?.at(-1)?.content || "", say = /Blorptown/.test(last) ? "Greta Vane founded it." : /python/i.test(last) ? "Here:\n```python\nprint(6*7)\n```\nIt prints 42." : /table/i.test(last) ? "| City | People |\n|---|---|\n| Rome | 28 |\n| Oslo | 7 |" : "Hello from the model.";
+    if (b.stream === false) return r.end(JSON.stringify({ message: { content: say } }));
+    for (const w of say.match(/[\s\S]{1,12}/g)) { r.write(JSON.stringify({ message: { content: w } }) + "\n"); await new Promise((k) => setTimeout(k, 15)); }
+    r.end(JSON.stringify({ done: true, done_reason: "stop", eval_count: 9, eval_duration: 1e9 }) + "\n");
+  }); s.listen(11434, "127.0.0.1", () => ok(s));
+});
+export function checker() {
+  const bad = []; let good = 0;
+  return { bad, ok(name, pass, more = "") { if (pass) good++; else bad.push(name + (more ? ": " + String(more).slice(0, 300) : "")); console.log((pass ? "ok   " : "FAIL ") + name + (pass ? "" : "  " + String(more).slice(0, 300))); }, end() { console.log(`\n${good} passed, ${bad.length} failed`); process.exit(bad.length ? 1 : 0); } };
+}
+export const sideways = (p) => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);

@@ -10,6 +10,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm test
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Click through the whole website
+        run: node tests/browser/website.mjs
   windows:
     runs-on: windows-latest
     timeout-minutes: 20
@@ -38,6 +41,15 @@ jobs:
         shell: powershell
         run: |
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_features.py"
+          if ($LASTEXITCODE) { exit 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Click through the whole app in a real browser
+        shell: powershell
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+          node tests/browser/pc.mjs "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" "$env:LOCALAPPDATA\AkshajChatbot\pc"
           if ($LASTEXITCODE) { exit 1 }
       - name: Check that the popular connectors really answer
         shell: powershell

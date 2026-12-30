@@ -4,7 +4,13 @@ What's being built, in order. Each work session takes the next open item, builds
 
 ## Rules
 - Files in `pc/brain` stay an exact copy of Pi Self-Learning AI. Changes go around it.
-- Run `npm test` and `pc/tests/test_pc.py` before publishing. The GitHub tests (Windows too) must pass after it. If they fail, fix that first.
+- **After every feature, run the full bug check** (Akshaj asked for this, Dec 30 2026), and fix everything it finds before starting the next one:
+  1. `npm test`
+  2. `node tests/browser/website.mjs`: clicks through the whole website
+  3. `python pc/tests/test_pc.py` and `python pc/tests/test_features.py`
+  4. `node tests/browser/pc.mjs <python>`: makes an account and opens every page, on a computer and a phone
+  5. Look at screenshots of what changed, and add a check for the new feature and for every bug found.
+- The GitHub tests (Windows too) must pass after it. If they fail, fix that first.
 - Keep the look clean: line icons, no emojis, plain words.
 - Real problems go in the project page's build log. Say honestly what isn't tested.
 - Nothing that costs money, needs a new account, or changes the privacy promises, without asking Akshaj first.
@@ -18,6 +24,7 @@ What's being built, in order. Each work session takes the next open item, builds
 - [x] PC: every page checked signed in, in dark, light and phone size. Making an account works, and Settings has tabs
 - [x] PC: all 700 Pi features sorted by what works on a PC ([the list](pi-features.md))
 - [x] PC: dates, PDFs, photos, fonts and memory readings fixed for Windows
+- [x] A full bug check that clicks through everything, on GitHub too
 
 ## Next
 - [ ] PC: 3D models (OpenSCAD)
@@ -28,7 +35,6 @@ What's being built, in order. Each work session takes the next open item, builds
 - [ ] PC: move more features from "should work" to "tested on Windows"
 - [ ] PC: train the helper brain on the PC itself
 - [ ] PC: type @ in a chat to pick a connector from a list
-- [ ] PC: a GitHub test that clicks through making an account in a real browser, so it can't break again
 - [ ] Website: use skills there too
 - [ ] Website: hands-free voice conversations
 - [ ] Website: timers, to-do lists and reminders

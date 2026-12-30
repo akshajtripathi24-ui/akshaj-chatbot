@@ -1,0 +1,32 @@
+// Clicks through the whole PC version, starting with making an account: node tests/browser/pc.mjs <python> [folder of app.py]
+import { spawn } from "node:child_process"; import { readFile, writeFile, rm } from "node:fs/promises"; import { createRequire } from "node:module"; import path from "node:path";
+import { start, checker, sideways } from "./fake-ollama.mjs";
+const { chromium } = createRequire(import.meta.url)("playwright"), t = checker(), [python, pc = "pc"] = process.argv.slice(2), U = "http://localhost:8792/", config = path.join(pc, "brain", "config.json"), old = await readFile(config, "utf8").catch(() => null);
+await start(); await writeFile(config, JSON.stringify({ model: "test", math_paused: true }));
+const app = spawn(python, ["-X", "utf8", path.join(pc, "app.py"), "--no-open"], { env: { ...process.env, SELF_PORT: "8792" } }); let log = ""; app.stdout.on("data", (d) => (log += d)); app.stderr.on("data", (d) => (log += d));
+const finish = async () => { app.kill(); if (old === null) await rm(config, { force: true }); else await writeFile(config, old); if (t.bad.length) console.log("---- the app's log\n" + log.slice(-2500)); t.end(); };
+for (let i = 0; i < 60; i++) { try { if ((await fetch(U + "api/status")).ok) break; } catch { /* still starting */ } await new Promise((k) => setTimeout(k, 1000)); }
+const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1300, height: 860 } }), p = await c.newPage(), errors = []; p.setDefaultTimeout(9000); p.on("pageerror", (e) => errors.push(String(e)));
+const step = async (n, f) => { try { await f(); } catch (e) { t.ok(n, false, e.message.split("\n")[0]); } };
+await step("sign up", async () => {
+  await p.goto(U); await p.locator("#authbox input[type=email]").fill("sam@example.com"); await p.getByRole("button", { name: "Send me a code" }).click();
+  const code = await p.locator(".skin-code").innerText(); t.ok("the sign-in code is on the screen", /^\d{6}$/.test(code), code); await p.locator("#authbox input:visible").first().fill(code); await p.keyboard.press("Enter");
+  await p.locator("#authbox input[type=password]").first().waitFor(); const all = p.locator("#authbox input:visible"); for (let i = 0; i < await all.count(); i++) { const k = await all.nth(i).getAttribute("type"); if (k !== "checkbox") await all.nth(i).fill(k === "password" ? "robots-and-bolts-7" : "Sam"); }
+  await p.keyboard.press("Enter"); await p.waitForFunction(() => document.querySelector("#mebox").innerText.includes("Sam")); t.ok("making an account", true);
+});
+p.on("response", (r) => r.status() >= 400 && errors.push(r.status() + " " + r.url()));   // (before signing in, some pages say no on purpose)
+const skip = () => p.evaluate(() => { for (const x of document.querySelectorAll("button")) if (x.textContent.trim() === "Skip") x.click(); });
+await step("chat", async () => {
+  await p.waitForTimeout(800); await skip(); await p.fill("#chatin", "How many r are in strawberry?"); await p.press("#chatin", "Enter"); await p.waitForFunction(() => /has 3 r/.test(document.querySelector("#chatlog").innerText), null, { timeout: 40000 }); t.ok("an exact answer", true);
+  await p.waitForSelector("#chatsend:not(.hide)", { timeout: 40000 }); await p.click("#skin-morebtn"); t.ok("the chat menu", await p.isVisible("#chatrename")); await p.keyboard.press("Escape"); t.ok("the chat is in the list", (await p.locator(".chatitem").count()) === 1);
+});
+const look = async (name) => { const r = await p.evaluate(() => { const seen = (e) => e.offsetWidth && getComputedStyle(e).visibility !== "hidden", m = document.querySelector("main:not(.hide)"), left = [], over = [], big = [];
+  for (const e of m.querySelectorAll("*")) { if (!seen(e)) continue; const b = e.getBoundingClientRect(); if (b.right > innerWidth + 2 && !e.closest("pre, table, .chart, .codebar")) over.push(e.tagName + "#" + e.id + "." + e.className); if (e.matches("svg.ico-l") && b.width > 60) big.push(e.outerHTML.slice(0, 60)); }
+  const w = document.createTreeWalker(m, 4); while (w.nextNode()) { const e = w.currentNode.parentElement; if (seen(e) && !e.closest(".bubble.you, .avatar, .reacts, .reactadd, .chatpic, .emojis, script, style, pre, code, textarea")) left.push(...(w.currentNode.nodeValue.match(/\p{Emoji_Presentation}/gu) || [])); }
+  return { over: over.slice(0, 3), big, left, words: (m.innerText.match(/.{0,30}(?:journalctl|sudo |bash setup|Pi AI).{0,30}/g) || []).slice(0, 3), text: m.innerText.trim().length }; });
+  const bad = [(await sideways(p)) > 0 && "scrolls sideways", r.over.length && "past the edge: " + r.over, r.big.length && "giant icon", r.left.length && "emojis: " + r.left.join(""), r.words.length && "Pi words: " + r.words, r.text < 20 && "empty page"].filter(Boolean); t.ok(name, !bad.length, bad.join("; ")); };
+for (const [w, n] of [[1300, "computer"], [390, "phone"]]) { await p.setViewportSize({ width: w, height: 850 });
+  for (const k of ["chat", "proj", "img", "train", "about", "math", "bot", "col", "settings"]) await step(k, async () => { await p.evaluate((x) => document.getElementById("tab-" + x).click(), k); await p.waitForTimeout(450); await skip(); if (k !== "settings") await look(`${k} page on a ${n}`); });
+  for (const g of await p.locator("#skin-groups button").allInnerTexts()) await step(g, async () => { await p.locator("#skin-groups button", { hasText: g }).click(); await p.waitForTimeout(120); await look(`Settings, ${g}, on a ${n}`); }); }
+await step("connectors", async () => { await p.goto(U + "connect"); await p.waitForFunction(() => document.querySelectorAll("#popular li").length > 10); t.ok("connectors work for the owner", true); t.ok("connectors fit on a phone", (await sideways(p)) <= 0); });
+t.ok("no errors anywhere", !errors.length, [...new Set(errors)].join(" | ")); await finish();
