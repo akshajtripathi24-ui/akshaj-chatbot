@@ -1,14 +1,22 @@
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-function note(text, bad) { $("note").textContent = text; $("note").className = bad ? "bad" : ""; $("note").hidden = !text; if (text) $("note").scrollIntoView({ block: "nearest" }); }
+const home = $("note").nextElementSibling;
+// The message goes right under the button you pressed. At the top of the page, nobody saw it.
+function note(text, bad, near) {
+  const n = $("note"), box = near?.closest("form, li"); if (box) box.after(n); else home.before(n);
+  n.textContent = text; n.className = bad ? "bad" : ""; n.hidden = !text; if (text) n.scrollIntoView({ block: "nearest" });
+}
 async function call(body, button) {
-  if (button) button.disabled = true;
+  const label = button?.textContent; if (button) { button.disabled = true; button.textContent = "Working…"; note(""); }
   try {
     const r = await fetch("/connect/api", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }), d = await r.json();
-    if (!r.ok) throw new Error(d.error);
-    if (d.open) { note("Opening the sign-in page…"); location.href = d.open; return d; }
+    if (!r.ok) throw Object.assign(new Error(d.error), { signin: r.status === 403 });
+    if (d.open) { note("Opening the sign-in page…", false, button); location.href = d.open; return d; }
     if (d.servers) draw(d); return d;
-  } catch (e) { note(e.message, true); return null; } finally { if (button) button.disabled = false; }
+  } catch (e) {
+    note(e instanceof TypeError ? "Akshaj Chatbot isn't running. Open it with the shortcut on your desktop, then try again." : e.message, true, button);
+    if (e.signin) $("note").append(" ", el("a", { href: "/", textContent: "Go to sign in" })); return null;
+  } finally { if (button) { button.disabled = false; button.textContent = label; } }
 }
 const row = (name, about, buttons) => el("li", {}, el("div", {}, el("b", { textContent: name }), el("small", { textContent: about })), ...buttons);
 const add = (name, url) => { const b = el("button", { className: "soft", textContent: "Connect", type: "button" }); b.setAttribute("aria-label", "Connect " + name); b.onclick = async () => { const d = await call({ action: "connect", name, url }, b); if (d?.added) note(`Connected. It has ${d.added} tools. Try @${name.toLowerCase().replace(/[^a-z0-9_-]+/g, "-").slice(0, 21)} in a chat.`); }; return b; };
@@ -17,7 +25,10 @@ function draw(d) {
   $("list").replaceChildren(...d.servers.map((s) => { const b = el("button", { className: "plain", textContent: "Remove", type: "button" }); b.setAttribute("aria-label", "Remove " + s.name); b.onclick = () => confirm(`Remove @${s.name} and forget its sign-in?`) && call({ action: "remove", name: s.name }, b); return row("@" + s.name, `${s.tools} ${s.tools === 1 ? "tool" : "tools"}`, [b]); }));
   const have = new Set(d.servers.map((s) => s.name)); $("popular").replaceChildren(...d.popular.filter((p) => !have.has(p.name)).map((p) => row(p.name[0].toUpperCase() + p.name.slice(1), p.about, [add(p.name, p.url)])));
 }
-document.querySelectorAll("form[data-act]").forEach((f) => (f.onsubmit = async (e) => { e.preventDefault(); const d = await call({ action: f.dataset.act, ...Object.fromEntries(new FormData(f)) }, e.submitter); if (d?.added) { note(`Connected. It has ${d.added} tools.`); f.reset(); } }));
+document.querySelectorAll("form[data-act]").forEach((f) => (f.noValidate = true, f.onsubmit = async (e) => {
+  e.preventDefault(); const empty = [...f.elements].find((x) => x.required && !x.value.trim());
+  if (empty) { note(`Fill in "${empty.closest("label").firstChild.textContent}" first.`, true, e.submitter); return empty.focus({ preventScroll: true }); }
+  const d = await call({ action: f.dataset.act, ...Object.fromEntries(new FormData(f)) }, e.submitter); if (d?.added) { note(`Connected. It has ${d.added} tools.`); f.reset(); } }));
 $("find").onsubmit = async (e) => { e.preventDefault(); const d = await call({ action: "find", words: new FormData(e.target).get("words") }, e.submitter); if (d) $("found").replaceChildren(...(d.found.length ? d.found.map((s) => row(s.name, `${s.about} From ${s.from}. ${new URL(s.url).host}`, [add(s.name, s.url)])) : [el("li", { textContent: "Nothing found. Try another word." })])); };
 function action() {
   const field = (label, name, props) => el("label", { textContent: label }, el("input", { name, required: true, ...props })), m = el("select", { name: "method" }, ...["GET", "POST", "PUT", "PATCH", "DELETE"].map((x) => el("option", { textContent: x }))), drop = el("button", { type: "button", className: "plain", textContent: "Remove" });

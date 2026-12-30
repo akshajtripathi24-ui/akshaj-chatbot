@@ -402,7 +402,7 @@ class Connectors(mcpclient.Servers):
 
     def google(self, client_id, secret, callback):
         if not re.fullmatch(r"[\w-]+\.apps\.googleusercontent\.com", client_id.strip()):
-            raise ValueError("A Google client ID ends with .apps.googleusercontent.com")
+            raise ValueError("That isn't a Google client ID. It ends with .apps.googleusercontent.com, and you copy it from Clients in Google Cloud.")
         return {"open": begin("google", "", GOOGLE_META, {"client_id": client_id.strip(), "client_secret": secret.strip()}, GOOGLE_SCOPES, callback,
                               {"access_type": "offline", "prompt": "consent"}, "google")}
 
