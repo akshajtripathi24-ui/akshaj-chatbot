@@ -16,14 +16,16 @@ What's being built, in order. Each work session takes the next open item, builds
 - [x] Pictures
 - [x] Voice
 - [x] PC: every page checked signed in, in dark, light and phone size. Making an account works, and Settings has tabs
+- [x] PC: all 700 Pi features sorted by what works on a PC ([the list](pi-features.md))
+- [x] PC: dates, PDFs, photos, fonts and memory readings fixed for Windows
 
 ## Next
-- [ ] PC: list all 700 Pi features as works on PC, needs a program, or needs a Pi, checked by tests where possible
 - [ ] PC: 3D models (OpenSCAD)
 - [ ] PC: Arduino compiling (arduino-cli)
 - [ ] PC: document converting (Pandoc)
 - [ ] PC: circuit boards (KiCad)
-- [ ] PC: ask about photos with the vision part of the model
+- [ ] PC: try photo questions with a real vision model (sending them to Ollama is built and tested with a pretend one)
+- [ ] PC: move more features from "should work" to "tested on Windows"
 - [ ] PC: train the helper brain on the PC itself
 - [ ] PC: type @ in a chat to pick a connector from a list
 - [ ] PC: a GitHub test that clicks through making an account in a real browser, so it can't break again

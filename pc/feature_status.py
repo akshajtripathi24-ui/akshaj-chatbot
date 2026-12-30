@@ -1,0 +1,49 @@
+"""Writes docs/pi-features.md: which of the Pi's 700 features work on a PC. Run it after changing a list below."""
+import os, re
+HERE = os.path.dirname(os.path.abspath(__file__))
+plan = open(os.path.join(HERE, "brain", "docs", "10-feature-plan.md"), encoding="utf-8").read()
+plan = plan[plan.index("\n## A."):plan.index("\n## Q.")]
+
+
+def span(text):
+    out = set()
+    for p in text.split():
+        a, _, b = p.partition("-"); out |= set(range(int(a), int(b or a) + 1))
+    return out
+
+
+TESTED = span("111 138 140 161-163 165 261 263 268 276 278 285 286 381 383 411 477 478 526 528-530 580 643")   # only what a test really proves, all of it
+PROGRAM = {"OpenSCAD": span("536 538-543"), "KiCad": span("553-556 558 559 565 567 569-572"), "a 3D printer slicer": span("586"), "CadQuery": span("585"), "the Arduino compiler": span("262 587"),
+           "Pandoc or LibreOffice": span("534 581-583 590 692"), "the helper brain trainer": span("9-12 20 33 489"), "an offline Wikipedia reader": span("301")}
+PI = span("35 137 176 395 454 456 486 490 497 499 500")
+PRIVATE = span("134 198 375 603 604 664 668")
+features = {}
+for m in re.finditer(r"^(\d+)\.\s*✅\s*(.+)$|^## (.+)$", plan, re.M):
+    if m[3]: part = re.sub(r"[^\w\s,.'()&-]", "", m[3]).strip(); part = re.sub(r"\s+", " ", part)
+    else: features[int(m[1])] = (part, m[2])
+assert sorted(features) == list(range(1, 701)), "The plan should have 700 features."
+
+
+def status(i):
+    if i in TESTED: return "Tested on Windows"
+    if i in PI: return "Needs a Pi"
+    if i in PRIVATE: return "Off on purpose"
+    p = next((k for k, v in PROGRAM.items() if i in v), None)
+    return "Needs " + p if p else "Should work"
+
+
+if __name__ == "__main__":
+    count = {}
+    for i in features: k = status(i); k = "Needs a program" if k.startswith("Needs ") and k != "Needs a Pi" else k; count[k] = count.get(k, 0) + 1
+    out = ["# The Pi's 700 features on a PC", "", "| Status | Features | What it means |", "|---|---|---|"]
+    for k, w in (("Tested on Windows", "A test uses it on a real Windows computer"), ("Should work", "It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet"),
+                 ("Needs a program", "The setup doesn't install that program yet"), ("Needs a Pi", "It's about the Pi's own hardware or setup"), ("Off on purpose", "It shares things on the home network, and the PC version is private to one computer")):
+        out.append("| %s | %d | %s |" % (k, count[k], w))
+    out += ["", "Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan."]
+    last = None
+    for i, (part, text) in sorted(features.items()):
+        if part != last: out += ["", "## " + part, "", "| | Feature | On a PC |", "|---|---|---|"]; last = part
+        name = re.sub(r"\s*\((?:Working|On) .*$", "", re.sub(r"\*\*", "", text)); name = re.split(r"(?<=\w): |\. ", name)[0].rstrip(".")
+        out.append("| %d | %s | %s |" % (i, name.replace("|", "/")[:130], status(i)))
+    open(os.path.join(HERE, "..", "docs", "pi-features.md"), "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")
+    print(count)

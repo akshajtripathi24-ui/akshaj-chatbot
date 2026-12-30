@@ -1,0 +1,796 @@
+# The Pi's 700 features on a PC
+
+| Status | Features | What it means |
+|---|---|---|
+| Tested on Windows | 25 | A test uses it on a real Windows computer |
+| Should work | 620 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Needs a program | 37 | The setup doesn't install that program yet |
+| Needs a Pi | 11 | It's about the Pi's own hardware or setup |
+| Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
+
+Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan.
+
+## A. Self-training engine (150)
+
+| | Feature | On a PC |
+|---|---|---|
+| 1 | Nightly training | Should work |
+| 2 | Wikipedia quizzes | Should work |
+| 3 | Only checked answers count | Should work |
+| 4 | Memory notebook | Should work |
+| 5 | Mistake notebook 2.0 | Should work |
+| 6 | Weak-topic finder | Should work |
+| 7 | Difficulty levels | Should work |
+| 8 | Spaced repetition | Should work |
+| 9 | Nightly helper-brain training | Needs the helper brain trainer |
+| 10 | Test before keeping | Needs the helper brain trainer |
+| 11 | Automatic undo | Needs the helper brain trainer |
+| 12 | Brain versions | Needs the helper brain trainer |
+| 13 | Collapse guard | Should work |
+| 14 | No-repeat filter | Should work |
+| 15 | Fact freshness | Should work |
+| 16 | Learns from 👍 and 👎: answers you like become examples, and answers you dislike get re-checked | Should work |
+| 17 | "That's wrong" button | Should work |
+| 18 | Learns from your two-answer picks | Should work |
+| 19 | Self-critique | Should work |
+| 20 | Teacher and student | Needs the helper brain trainer |
+| 21 | Router training | Should work |
+| 22 | Spelling-fixer brain | Should work |
+| 23 | Title-writer brain | Should work |
+| 24 | Math AI Course 4 | Should work |
+| 25 | Math AI Course 5 | Should work |
+| 26 | Math AI Course 6 | Should work |
+| 27 | Bigger math brain | Should work |
+| 28 | Automatic course moves | Should work |
+| 29 | "What I learned today" report | Should work |
+| 30 | Optional email digest of that report | Should work |
+| 31 | Training dashboard | Should work |
+| 32 | Learning curve chart | Should work |
+| 33 | Brain comparison | Needs the helper brain trainer |
+| 34 | Practice replay | Should work |
+| 35 | Heat-safe training | Needs a Pi |
+| 36 | Power-safe training | Should work |
+| 37 | Quiet hours | Should work |
+| 38 | Training queue | Should work |
+| 39 | Confidence learning | Should work |
+| 40 | Question variety | Should work |
+| 41 | Trick questions | Should work |
+| 42 | Topic packs | Should work |
+| 43 | Your own topic | Should work |
+| 44 | Learning goals | Should work |
+| 45 | Saved examples library | Should work |
+| 46 | Forgetting test | Should work |
+| 47 | Training log in the build log style | Should work |
+| 48 | Export and import brains | Should work |
+| 49 | Reset button | Should work |
+| 50 | Training settings page | Should work |
+
+## B. Accuracy and honesty (51110)
+
+| | Feature | On a PC |
+|---|---|---|
+| 51 | Source-first answers | Should work |
+| 52 | Numbered citations [1] [2] that link to the exact Wikipedia section | Should work |
+| 53 | Claim checker | Should work |
+| 54 | "I don't know" mode | Should work |
+| 55 | Confidence label on every answer | Should work |
+| 56 | Two-source check | Should work |
+| 57 | Vote of 3 | Should work |
+| 58 | Number guard | Should work |
+| 59 | Date guard | Should work |
+| 60 | Unit guard | Should work |
+| 61 | Name guard | Should work |
+| 62 | Quote guard | Should work |
+| 63 | Contradiction finder | Should work |
+| 64 | Freshness label | Should work |
+| 65 | Today's date in every answer that depends on time | Should work |
+| 66 | Knowledge-cutoff honesty | Should work |
+| 67 | Retry with a stricter prompt if the checker fails, up to 2 times | Should work |
+| 68 | Fallback answer | Should work |
+| 69 | Answer review screen | Should work |
+| 70 | Math double check | Should work |
+| 71 | Code check | Should work |
+| 72 | Chart check | Should work |
+| 73 | Science constants table | Should work |
+| 74 | Periodic table built in | Should work |
+| 75 | Country facts table | Should work |
+| 76 | Planet and space table | Should work |
+| 77 | Spelling and definitions from Wiktionary | Should work |
+| 78 | Common-mistake list | Should work |
+| 79 | Opinion vs fact label | Should work |
+| 80 | "Explain how you know" button | Should work |
+| 81 | Uncertain words | Should work |
+| 82 | Rounding rules | Should work |
+| 83 | No fake links | Should work |
+| 84 | No fake books or papers | Should work |
+| 85 | Ambiguity questions | Should work |
+| 86 | Follow-up check | Should work |
+| 87 | Safe-to-say-no list | Should work |
+| 88 | Accuracy score page | Should work |
+| 89 | Test set of 1,000 questions with known answers, run every night | Should work |
+| 90 | Trap test set | Should work |
+| 91 | Score history | Should work |
+| 92 | Wrong-answer reports | Should work |
+| 93 | Fixed-answer memory | Should work |
+| 94 | Medical, legal and money caution | Should work |
+| 95 | Calculator-style exactness | Should work |
+| 96 | Fractions stay exact (1/3, not 0.333…), with a decimal next to them | Should work |
+| 97 | Significant figures for science answers | Should work |
+| 98 | Time zone math for "what time is it in Tokyo?" | Should work |
+| 99 | Calendar facts | Should work |
+| 100 | Sports and records | Should work |
+| 101 | "Newest" questions ("newest iPhone") are always looked up | Should work |
+| 102 | Translation check | Should work |
+| 103 | Answer length check | Should work |
+| 104 | No made-up personal facts about you | Should work |
+| 105 | Self-consistency across chats | Should work |
+| 106 | Repeat-question cache | Should work |
+| 107 | Source quality ranking | Should work |
+| 108 | Reading the whole section, not just the first sentence, for numbers | Should work |
+| 109 | Error bars on estimates, like "about 8 to 9 billion people" | Should work |
+| 110 | Honest model card note | Should work |
+
+## C. Making images (111150)
+
+| | Feature | On a PC |
+|---|---|---|
+| 111 | Text to image | Tested on Windows |
+| 112 | Progress bar with time left, since a picture takes minutes on a Pi | Should work |
+| 113 | Preview while drawing | Should work |
+| 114 | Sizes | Should work |
+| 115 | Styles | Should work |
+| 116 | Prompt helper | Should work |
+| 117 | Negative prompt | Should work |
+| 118 | Seed number | Should work |
+| 119 | 4 variations | Should work |
+| 120 | Remix | Should work |
+| 121 | Upscale | Should work |
+| 122 | Background remover | Should work |
+| 123 | Image to image | Should work |
+| 124 | Sketch pad | Should work |
+| 125 | Profile picture maker | Should work |
+| 126 | Chat title images | Should work |
+| 127 | Diagram maker | Should work |
+| 128 | Chart maker | Should work |
+| 129 | Thumbnail helper | Should work |
+| 130 | Text on pictures | Should work |
+| 131 | Gallery | Should work |
+| 132 | Favorites and folders in the gallery | Should work |
+| 133 | Download as PNG or JPG | Should work |
+| 134 | Share link for one picture, on your home network only | Off on purpose |
+| 135 | Image queue | Should work |
+| 136 | Night mode for pictures | Should work |
+| 137 | Heat-safe drawing | Needs a Pi |
+| 138 | "AI-made" label stamped in the corner by default | Tested on Windows |
+| 139 | Safety filter on the words | Should work |
+| 140 | Safety filter on the picture | Tested on Windows |
+| 141 | No real people | Should work |
+| 142 | Picture describer check | Should work |
+| 143 | Style presets you save ("my channel style") | Should work |
+| 144 | Color palette picker | Should work |
+| 145 | Aspect-ratio guides for YouTube, Shorts and posts | Should work |
+| 146 | Image history in chat | Should work |
+| 147 | "Make a picture of this answer": one tap turns an answer into an illustration | Should work |
+| 148 | Icon maker | Should work |
+| 149 | Image time and settings info saved with each picture | Should work |
+| 150 | Picture practice | Should work |
+
+## D. Reading images and files (151180)
+
+| | Feature | On a PC |
+|---|---|---|
+| 151 | Upload a photo and ask about it ("what is this part?") | Should work |
+| 152 | Read text in images (OCR): signs, worksheets and screenshots | Should work |
+| 153 | Circuit photo helper | Should work |
+| 154 | Error screenshot helper | Should work |
+| 155 | Math photo solver | Should work |
+| 156 | Diagram explainer | Should work |
+| 157 | Plant, rock and bug guesses, marked as guesses | Should work |
+| 158 | Compare two pictures | Should work |
+| 159 | Count objects in a photo, marked as an estimate | Should work |
+| 160 | Describe a picture for accessibility | Should work |
+| 161 | PDF upload | Tested on Windows |
+| 162 | Word documents | Tested on Windows |
+| 163 | Spreadsheets | Tested on Windows |
+| 164 | Code files | Should work |
+| 165 | Text files and Markdown | Tested on Windows |
+| 166 | Multiple files at once | Should work |
+| 167 | File summary | Should work |
+| 168 | Quote finder | Should work |
+| 169 | Table extractor | Should work |
+| 170 | Drag and drop files into the chat | Should work |
+| 171 | Paste images straight from the clipboard | Should work |
+| 172 | File size and type check before uploading | Should work |
+| 173 | Files stay on the Pi, locked with your account's encryption | Should work |
+| 174 | File library | Should work |
+| 175 | Camera button on phones to take a photo for the chat | Should work |
+| 176 | Webcam snapshot from the Pi camera, if one is connected | Needs a Pi |
+| 177 | Smart home tie-in | Should work |
+| 178 | Image answer check | Should work |
+| 179 | Long document mode | Should work |
+| 180 | Per-chat file list | Should work |
+
+## E. Chat features like Claude's (181235)
+
+| | Feature | On a PC |
+|---|---|---|
+| 181 | Edit your message and get a new answer | Should work |
+| 182 | Branches | Should work |
+| 183 | Copy button on every answer and code block | Should work |
+| 184 | Markdown rendering | Should work |
+| 185 | Math rendering | Should work |
+| 186 | Code highlighting for Python, Arduino C++, JavaScript and more | Should work |
+| 187 | Run code button | Should work |
+| 188 | Styles | Should work |
+| 189 | Your own style | Should work |
+| 190 | Response length slider | Should work |
+| 191 | Explain like I'm 10 / like a teacher / like an expert buttons | Should work |
+| 192 | Continue button when an answer gets cut off | Should work |
+| 193 | Starred chats at the top of the list | Should work |
+| 194 | Chat folders | Should work |
+| 195 | Pinned messages inside a chat | Should work |
+| 196 | Search inside a chat | Should work |
+| 197 | Search all chats by words in messages, not just titles | Should work |
+| 198 | Share a chat as a read-only link on your home network | Off on purpose |
+| 199 | Export to PDF, besides Markdown | Should work |
+| 200 | Print-friendly view | Should work |
+| 201 | Message timestamps | Should work |
+| 202 | Word and token counter | Should work |
+| 203 | "Answered in 12 s" speed stat under each answer | Should work |
+| 204 | Stop and keep editing | Should work |
+| 205 | Quick replies | Should work |
+| 206 | Rewrite tools for your own text | Should work |
+| 207 | Summarize this chat | Should work |
+| 208 | Turn a chat into notes or flashcards | Should work |
+| 209 | Quiz me on what we talked about | Should work |
+| 210 | Study mode | Should work |
+| 211 | Homework helper mode that explains steps instead of just giving answers | Should work |
+| 212 | Brainstorm mode | Should work |
+| 213 | Debate mode | Should work |
+| 214 | Story mode | Should work |
+| 215 | Translator mode for many languages | Should work |
+| 216 | Writing coach | Should work |
+| 217 | Code tutor mode for Arduino and Python | Should work |
+| 218 | Robotics helper mode | Should work |
+| 219 | Prompt library | Should work |
+| 220 | Slash commands | Should work |
+| 221 | Keyboard shortcuts | Should work |
+| 222 | Message queue | Should work |
+| 223 | Notifications when a long answer or picture is ready | Should work |
+| 224 | Read-aloud upgrade with better voices (see Voice) | Should work |
+| 225 | Emoji reactions on answers | Should work |
+| 226 | Feedback notes | Should work |
+| 227 | Model picker | Should work |
+| 228 | Temperature control in settings for advanced users | Should work |
+| 229 | System prompt editor for advanced users | Should work |
+| 230 | Chat templates | Should work |
+| 231 | Welcome screen with example questions | Should work |
+| 232 | Daily fact on the welcome screen, checked from Wikipedia | Should work |
+| 233 | Recently asked questions list | Should work |
+| 234 | Undo delete for 10 seconds | Should work |
+| 235 | Chat statistics | Should work |
+
+## F. Thinking and reasoning (236260)
+
+| | Feature | On a PC |
+|---|---|---|
+| 236 | Thinking mode | Should work |
+| 237 | Show thinking | Should work |
+| 238 | Thinking time limit so the Pi doesn't think forever | Should work |
+| 239 | Auto-think | Should work |
+| 240 | Plan first | Should work |
+| 241 | Step checker | Should work |
+| 242 | Break down hard problems into smaller questions | Should work |
+| 243 | Compare options in a table with pros and cons | Should work |
+| 244 | Logic puzzles helper with a Python solver for exact answers | Should work |
+| 245 | Chess and checkers move checker with a real game engine for exactness | Should work |
+| 246 | Sudoku solver that is exact, with explained steps | Should work |
+| 247 | Probability calculator that is exact | Should work |
+| 248 | Physics formula solver | Should work |
+| 249 | Chemistry balancer | Should work |
+| 250 | Geometry helper | Should work |
+| 251 | Statistics helper | Should work |
+| 252 | Graph a function | Should work |
+| 253 | Estimate mode | Should work |
+| 254 | "Show your work" for every reasoning answer | Should work |
+| 255 | Reasoning check | Should work |
+| 256 | Counterexample finder for "is this always true?" | Should work |
+| 257 | Units through every step | Should work |
+| 258 | Reasoning practice at night, part of self-training | Should work |
+| 259 | Thinking summary | Should work |
+| 260 | Reasoning score on the accuracy page | Should work |
+
+## G. Tools (261295)
+
+| | Feature | On a PC |
+|---|---|---|
+| 261 | Python sandbox | Tested on Windows |
+| 262 | Arduino code checker | Needs the Arduino compiler |
+| 263 | Unit converter | Tested on Windows |
+| 264 | Currency converter, clearly marked with the date of the rate | Should work |
+| 265 | Timer and stopwatch | Should work |
+| 266 | Reminders, shown when you open the chat | Should work |
+| 267 | To-do list the AI can add to | Should work |
+| 268 | Calendar math | Tested on Windows |
+| 269 | World clock | Should work |
+| 270 | Weather from your weather station (your own ESP32 data) | Should work |
+| 271 | Smart-home status | Should work |
+| 272 | ISS tracker tie-in | Should work |
+| 273 | Stock tracker tie-in | Should work |
+| 274 | Random tools | Should work |
+| 275 | Password generator, made on the Pi and never saved | Should work |
+| 276 | QR code maker | Tested on Windows |
+| 277 | Color converter (hex, RGB) | Should work |
+| 278 | Binary, hex and decimal converter | Tested on Windows |
+| 279 | Resistor color code helper | Should work |
+| 280 | Ohm's law and LED resistor calculator | Should work |
+| 281 | Battery life calculator for robots | Should work |
+| 282 | Servo angle helper | Should work |
+| 283 | Pin-out lookup for Arduino Uno, ESP32 and Pi GPIO | Should work |
+| 284 | Code formatter | Should work |
+| 285 | Regex tester | Tested on Windows |
+| 286 | JSON checker | Tested on Windows |
+| 287 | CSV to chart | Should work |
+| 288 | Word counter and reading time | Should work |
+| 289 | Citation maker in MLA and APA styles from a Wikipedia source | Should work |
+| 290 | Flashcard maker with export | Should work |
+| 291 | Mind-map maker | Should work |
+| 292 | Timeline maker from dates in an answer | Should work |
+| 293 | Map pins for places, with OpenStreetMap and no Google | Should work |
+| 294 | Tool picker | Should work |
+| 295 | Tool log | Should work |
+
+## H. Knowledge and search (296325)
+
+| | Feature | On a PC |
+|---|---|---|
+| 296 | Wikipedia search 2.0 | Should work |
+| 297 | Wikidata facts for exact numbers and dates | Should work |
+| 298 | Wiktionary for words, meanings and translations | Should work |
+| 299 | Wikibooks and Wikiversity for how-to topics | Should work |
+| 300 | Simple English Wikipedia option for easier answers | Should work |
+| 301 | Offline Wikipedia (Kiwix): a downloaded copy on the SD card, so it works without internet | Needs an offline Wikipedia reader |
+| 302 | Search results card | Should work |
+| 303 | "Read more" links to each source | Should work |
+| 304 | Article summaries on request | Should work |
+| 305 | Compare two things ("Mars vs Earth") from both articles | Should work |
+| 306 | "On this day" history facts | Should work |
+| 307 | News-free by default | Should work |
+| 308 | Search filters | Should work |
+| 309 | Image search on Wikimedia Commons, with credits | Should work |
+| 310 | Book info from Open Library | Should work |
+| 311 | Space data from NASA open data where available | Should work |
+| 312 | Your project pages as a knowledge source | Should work |
+| 313 | Your build logs as a knowledge source ("how did I fix the servo stutter?") | Should work |
+| 314 | Your Robotics Decoded scripts as a knowledge source | Should work |
+| 315 | Knowledge base editor | Should work |
+| 316 | Local search index for fast lookups | Should work |
+| 317 | Lookup cache with expiry dates | Should work |
+| 318 | Source previews on hover | Should work |
+| 319 | Language picker for lookups | Should work |
+| 320 | Follow-up lookups | Should work |
+| 321 | Related topics suggestions | Should work |
+| 322 | Fact of the day practice (ties into self-training) | Should work |
+| 323 | Search history, private and deletable | Should work |
+| 324 | Lookup speed stat | Should work |
+| 325 | Lookups that fail say so, instead of making something up | Should work |
+
+## I. Memory and personal settings (326350)
+
+| | Feature | On a PC |
+|---|---|---|
+| 326 | Memory you can see | Should work |
+| 327 | Edit or delete any memory | Should work |
+| 328 | "Remember this" command | Should work |
+| 329 | "Forget this" command | Should work |
+| 330 | Memory on/off switch | Should work |
+| 331 | Incognito chat | Should work |
+| 332 | Remembers your projects (with permission) to give better robotics help | Should work |
+| 333 | Remembers your level in math and coding | Should work |
+| 334 | Remembers your favorite style and answer length | Should work |
+| 335 | Custom instructions ("always explain with examples") | Should work |
+| 336 | Name and nickname it calls you | Should work |
+| 337 | Pronoun setting | Should work |
+| 338 | Interests list for better examples | Should work |
+| 339 | Memory search | Should work |
+| 340 | Memory sources | Should work |
+| 341 | Memory expiry for old, unused memories | Should work |
+| 342 | Per-project memory (memories inside a project stay there) | Should work |
+| 343 | Memory export | Should work |
+| 344 | Startup greeting that uses your name | Should work |
+| 345 | Learning streak | Should work |
+| 346 | Progress tracker for topics you study | Should work |
+| 347 | Goals ("learn Python loops") with check-ins | Should work |
+| 348 | Theme memory (dark or light) | Should work |
+| 349 | Device memory | Should work |
+| 350 | Account switcher that's faster | Should work |
+
+## J. Projects and artifacts (351380)
+
+| | Feature | On a PC |
+|---|---|---|
+| 351 | Projects | Should work |
+| 352 | Project knowledge | Should work |
+| 353 | Project instructions | Should work |
+| 354 | Artifacts panel | Should work |
+| 355 | Live HTML preview | Should work |
+| 356 | Document artifacts | Should work |
+| 357 | Code artifacts with run, copy and download | Should work |
+| 358 | Chart artifacts | Should work |
+| 359 | Diagram artifacts | Should work |
+| 360 | Artifact versions | Should work |
+| 361 | Edit artifacts by asking ("make the title bigger") | Should work |
+| 362 | Mini apps | Should work |
+| 363 | Arduino sketch artifacts with a pin diagram | Should work |
+| 364 | Slide maker | Should work |
+| 365 | Worksheet maker with an answer key | Should work |
+| 366 | Quiz maker you can take in the panel | Should work |
+| 367 | Flashcard deck artifacts | Should work |
+| 368 | Lesson plan maker | Should work |
+| 369 | Story artifacts with chapters | Should work |
+| 370 | Script writer for your YouTube videos, in your style | Should work |
+| 371 | Video description and tags helper | Should work |
+| 372 | Thumbnail text ideas | Should work |
+| 373 | Artifact gallery | Should work |
+| 374 | Export artifacts as files | Should work |
+| 375 | Share artifacts on your home network | Off on purpose |
+| 376 | Templates for common artifacts | Should work |
+| 377 | Artifact safety | Should work |
+| 378 | Side-by-side view | Should work |
+| 379 | Full-screen artifact view | Should work |
+| 380 | Artifact search | Should work |
+
+## K. Voice (381395)
+
+| | Feature | On a PC |
+|---|---|---|
+| 381 | Voice typing with Whisper running on the Pi (your voice never leaves the Pi) | Tested on Windows |
+| 382 | Push-to-talk button | Should work |
+| 383 | Natural read-aloud voices with Piper, running on the Pi | Tested on Windows |
+| 384 | Voice choices | Should work |
+| 385 | Voice conversation mode | Should work |
+| 386 | Wake word ("Hey Pi"), off by default | Should work |
+| 387 | Interrupt by talking while it speaks | Should work |
+| 388 | Read math aloud properly | Should work |
+| 389 | Voice notes | Should work |
+| 390 | Pronunciation helper | Should work |
+| 391 | Language practice by voice | Should work |
+| 392 | Voice settings page | Should work |
+| 393 | Captions while it speaks | Should work |
+| 394 | Voice speed stat | Should work |
+| 395 | Smart speaker mode with a USB mic and speaker on the Pi | Needs a Pi |
+
+## L. Look and feel (396430)
+
+| | Feature | On a PC |
+|---|---|---|
+| 396 | New design that looks like a real AI app | Should work |
+| 397 | Dark mode and light mode | Should work |
+| 398 | Your own name and logo for the AI (you pick the name) | Should work |
+| 399 | Smooth typing animation | Should work |
+| 400 | Sidebar that collapses | Should work |
+| 401 | Phone-friendly layout, checked on many screen sizes | Should work |
+| 402 | Installable app (PWA), like your Akshaj Tech app | Should work |
+| 403 | Loading skeletons instead of blank screens | Should work |
+| 404 | Friendly error messages that say what to do | Should work |
+| 405 | Accessibility | Should work |
+| 406 | Keyboard navigation everywhere | Should work |
+| 407 | Font size setting | Should work |
+| 408 | Animations off setting | Should work |
+| 409 | Color themes | Should work |
+| 410 | Status light | Should work |
+| 411 | Pi health card | Tested on Windows |
+| 412 | Onboarding tour for new users | Should work |
+| 413 | Help page inside the app | Should work |
+| 414 | "What's new" page with each version | Should work |
+| 415 | Tooltips on every button | Should work |
+| 416 | Empty states with helpful tips | Should work |
+| 417 | Toast messages for saved, copied and deleted | Should work |
+| 418 | Settings search | Should work |
+| 419 | Better account page | Should work |
+| 420 | Profile cards | Should work |
+| 421 | Chat list grouped by date (Today, Yesterday, Last week) | Should work |
+| 422 | Drag to reorder starred chats | Should work |
+| 423 | Multi-select to delete or move chats | Should work |
+| 424 | Smooth scrolling that follows new text | Should work |
+| 425 | "Jump to latest" button | Should work |
+| 426 | Responsive images in chat | Should work |
+| 427 | Right-to-left language support | Should work |
+| 428 | Offline page when the Pi is unreachable | Should work |
+| 429 | Sound effects, off by default | Should work |
+| 430 | Fun loading messages while the Pi thinks | Should work |
+
+## M. Real AI model platform (431460)
+
+| | Feature | On a PC |
+|---|---|---|
+| 431 | A real name and version (for example "Akshaj AI 2.0"; you choose the name) | Should work |
+| 432 | Model card page | Should work |
+| 433 | Benchmarks page | Should work |
+| 434 | Changelog for every version | Should work |
+| 435 | Local API that other programs can call, in the same style as big AI APIs | Should work |
+| 436 | API keys for your own programs | Should work |
+| 437 | API usage stats | Should work |
+| 438 | Python client to use it from code | Should work |
+| 439 | Command-line chat on the Pi | Should work |
+| 440 | Streaming API | Should work |
+| 441 | Tool-use API | Should work |
+| 442 | Image API | Should work |
+| 443 | API docs page | Should work |
+| 444 | Rate limits so one program can't hog the Pi | Should work |
+| 445 | Status page | Should work |
+| 446 | Uptime stats | Should work |
+| 447 | Error reports page | Should work |
+| 448 | Version picker | Should work |
+| 449 | Model sizes | Should work |
+| 450 | Token counter like big AIs | Should work |
+| 451 | Context window info | Should work |
+| 452 | Speed stats (tokens per second) | Should work |
+| 453 | System requirements page | Should work |
+| 454 | Install script for another Pi 5 | Needs a Pi |
+| 455 | Backup and restore everything | Should work |
+| 456 | Update button | Needs a Pi |
+| 457 | Your other projects can use it (smart home, LitterBot) | Should work |
+| 458 | Demo mode for showing it in a video | Should work |
+| 459 | Video-friendly mode | Should work |
+| 460 | About page with your story and the build log | Should work |
+
+## N. Safety and privacy (461485)
+
+| | Feature | On a PC |
+|---|---|---|
+| 461 | Everything stays on the Pi | Should work |
+| 462 | No Google or Gemini | Should work |
+| 463 | Encrypted chats, files and memories (it already encrypts chats, and this extends it to everything) | Should work |
+| 464 | Kid-safe filter on answers and pictures | Should work |
+| 465 | Harmful request refusals that are clear and kind | Should work |
+| 466 | Image safety checker (see C) | Should work |
+| 467 | No real-people images | Should work |
+| 468 | Private info guard | Should work |
+| 469 | Guest mode stays (nothing saved) | Should work |
+| 470 | Auto-lock after time away | Should work |
+| 471 | Login alerts for new devices | Should work |
+| 472 | Session list | Should work |
+| 473 | Two-step verification stays and improves | Should work |
+| 474 | Password strength meter | Should work |
+| 475 | Delete my account and data button | Should work |
+| 476 | Download my data button | Should work |
+| 477 | Home-network only by default, not open to the internet | Tested on Windows |
+| 478 | Safe code sandbox with no network or file access | Tested on Windows |
+| 479 | Prompt-injection guard | Should work |
+| 480 | Audit log of admin actions | Should work |
+| 481 | Parent view, optional | Should work |
+| 482 | Time limits, optional | Should work |
+| 483 | Content report button | Should work |
+| 484 | Safety test set, run nightly | Should work |
+| 485 | Privacy page explaining all of this simply | Should work |
+
+## O. Speed on the Pi (486500)
+
+| | Feature | On a PC |
+|---|---|---|
+| 486 | Faster model settings for llama.cpp on the Pi 5 | Needs a Pi |
+| 487 | Keep the model loaded so first answers are quick | Should work |
+| 488 | Answer cache for repeated questions | Should work |
+| 489 | Small brain first | Needs the helper brain trainer |
+| 490 | Speculative decoding | Needs a Pi |
+| 491 | Shorter prompts where possible | Should work |
+| 492 | Background lookups that start while it fixes your spelling | Should work |
+| 493 | Parallel checks when the Pi has room | Should work |
+| 494 | Image model only loaded when needed, to save memory | Should work |
+| 495 | Memory watchdog that frees memory before the Pi runs out | Should work |
+| 496 | SD card wear care | Should work |
+| 497 | Optional SSD support for speed | Needs a Pi |
+| 498 | Speed dashboard | Should work |
+| 499 | Auto-tune | Needs a Pi |
+| 500 | Heat-aware speed | Needs a Pi |
+
+## P. Full UI revamp (501525)
+
+| | Feature | On a PC |
+|---|---|---|
+| 501 | New design system | Should work |
+| 502 | New chat screen | Should work |
+| 503 | New sidebar | Should work |
+| 504 | New welcome screen with your AI's name, a greeting and example cards | Should work |
+| 505 | New message box | Should work |
+| 506 | New answer layout | Should work |
+| 507 | New settings screen with tabs (Account, Personalization, Memory, Training, Privacy, Speed) | Should work |
+| 508 | New training dashboard with charts that look like a real AI lab | Should work |
+| 509 | New gallery for pictures, in a grid | Should work |
+| 510 | New artifacts side panel that slides in | Should work |
+| 511 | New math AI and collapse-experiment pages in the same style | Should work |
+| 512 | New sign-in screens | Should work |
+| 513 | New icons that all match, instead of mixed emoji | Should work |
+| 514 | Smooth animations that are short and never in the way, with an "animations off" setting | Should work |
+| 515 | Dark and light themes designed together, not one copied from the other | Should work |
+| 516 | Phone layout | Should work |
+| 517 | Tablet and iPad layout | Should work |
+| 518 | Laptop and desktop layout | Should work |
+| 519 | Touch and mouse both work well (hover effects only where there's a mouse) | Should work |
+| 520 | Safe areas for iPhone notches and home bars | Should work |
+| 521 | Same look on Chrome, Safari, Edge and Firefox | Should work |
+| 522 | Readable everywhere | Should work |
+| 523 | Fast first load | Should work |
+| 524 | Consistent buttons | Should work |
+| 525 | The project page (on the Akshaj Tech website) gets updated to show the new look | Should work |
+
+## R. More of Claude's own features (526700)
+
+| | Feature | On a PC |
+|---|---|---|
+| 526 | Word documents (.docx) you can download, with headings, tables and pictures | Tested on Windows |
+| 527 | Spreadsheets (.xlsx) with formulas that really work | Should work |
+| 528 | Slide decks (.pptx) from an outline or a chat | Tested on Windows |
+| 529 | PDF files, made from any answer or artifact | Tested on Windows |
+| 530 | Markdown, text and CSV files | Tested on Windows |
+| 531 | File cards in the chat with Download and Open buttons | Should work |
+| 532 | Edit a file you uploaded and get the changed version back | Should work |
+| 533 | Fill in a template (your own .docx or .xlsx) with new content | Should work |
+| 534 | Convert files (CSV to Excel, Markdown to Word, Word to PDF) | Needs Pandoc or LibreOffice |
+| 535 | "Make this a file" on any answer | Should work |
+| 536 | 3D models (STL) you can 3D print | Needs OpenSCAD |
+| 537 | OpenSCAD source (.scad) you can download and change yourself | Should work |
+| 538 | More 3D formats | Needs OpenSCAD |
+| 539 | 3D preview in the chat | Needs OpenSCAD |
+| 540 | Size check | Needs OpenSCAD |
+| 541 | Printability check | Needs OpenSCAD |
+| 542 | Ready-made robot parts | Needs OpenSCAD |
+| 543 | Edit a 3D model by asking | Needs OpenSCAD |
+| 544 | Laser-cutter and CNC files | Should work |
+| 545 | Code files | Should work |
+| 546 | Data files | Should work |
+| 547 | Picture files | Should work |
+| 548 | Calendar files (.ics) for study plans and reminders you can add to your calendar | Should work |
+| 549 | Audio files (.wav) of any answer read aloud by the Pi's voice | Should work |
+| 550 | ZIP files when it makes several files at once (like a whole Arduino project) | Should work |
+| 551 | File preview before you download | Should work |
+| 552 | Every file is checked before you get it | Should work |
+| 553 | Circuit schematics (KiCad .kicad_sch) from a description ("an LED with a resistor on pin 13"), with a picture of the schematic | Needs KiCad |
+| 554 | PCB layouts (.kicad_pcb) for simple boards | Needs KiCad |
+| 555 | Gerber and drill files, zipped and ready to upload to a PCB maker | Needs KiCad |
+| 556 | Automatic checks first | Needs KiCad |
+| 557 | Parts list (BOM) as a spreadsheet, with every part's value and footprint | Should work |
+| 558 | Pick-and-place file for boards that get assembled by a machine | Needs KiCad |
+| 559 | 3D view of the board (and a STEP file of it for CAD) | Needs KiCad |
+| 560 | Breadboard wiring diagram to test the circuit before making a board | Should work |
+| 561 | Shield templates with the right size and header positions for the Arduino Uno and Raspberry Pi | Should work |
+| 562 | Footprint check | Should work |
+| 563 | Honest warning on every board | Should work |
+| 564 | PCB prompt helper | Should work |
+| 565 | One prompt, the whole board | Needs KiCad |
+| 566 | Real parts only | Should work |
+| 567 | Automatic trace routing with Freerouting, an open-source autorouter, so traces aren't drawn by guesswork | Needs KiCad |
+| 568 | Power traces sized by calculation | Should work |
+| 569 | Manufacturer rules built in | Needs KiCad |
+| 570 | Production package in one ZIP | Needs KiCad |
+| 571 | Gerber viewer | Needs KiCad |
+| 572 | Ready-for-production checklist | Needs KiCad |
+| 573 | Cost estimate from the board size, layers and part prices (marked as an estimate) | Should work |
+| 574 | Revisions | Should work |
+| 575 | Fix it by asking | Should work |
+| 576 | Safe boards only | Should work |
+| 577 | Honest limit | Should work |
+| 578 | A person checks before paying | Should work |
+| 579 | Videos (MP4): slideshows and simple animations made with FFmpeg | Should work |
+| 580 | Audio (MP3 and OGG), besides WAV | Tested on Windows |
+| 581 | E-books (EPUB) | Needs Pandoc or LibreOffice |
+| 582 | OpenDocument files (ODT, ODS, ODP) for LibreOffice | Needs Pandoc or LibreOffice |
+| 583 | Rich text (RTF) and LaTeX (.tex) | Needs Pandoc or LibreOffice |
+| 584 | More picture formats | Should work |
+| 585 | CAD files (STEP) for real engineering programs, made with CadQuery | Needs CadQuery |
+| 586 | G-code for 3D printers | Needs a 3D printer slicer |
+| 587 | Compiled Arduino firmware (.hex) made with arduino-cli, ready to upload | Needs the Arduino compiler |
+| 588 | Databases (SQLite .db) | Should work |
+| 589 | Diagram files | Should work |
+| 590 | "Turn this into any format": LibreOffice, Pandoc, ImageMagick and FFmpeg on the Pi convert between hundreds of formats | Needs Pandoc or LibreOffice |
+| 591 | Honest about formats it can't make | Should work |
+| 592 | Data analysis with real Python (pandas) on files you upload | Should work |
+| 593 | Charts made by running Python (matplotlib), so every bar is exact | Should work |
+| 594 | "Show the code it ran" fold-out under the answer | Should work |
+| 595 | Clean messy data (fix dates, remove duplicates) and download the clean file | Should work |
+| 596 | Exact answers about spreadsheets ("which month sold the most?") | Should work |
+| 597 | Big statistics on files | Should work |
+| 598 | Files it made during analysis appear as downloads | Should work |
+| 599 | SVG drawings | Should work |
+| 600 | Mermaid diagrams | Should work |
+| 601 | AI-powered artifacts | Should work |
+| 602 | Artifacts that save their data between visits | Should work |
+| 603 | Publish an artifact as its own page on your home network | Off on purpose |
+| 604 | Remix | Off on purpose |
+| 605 | "Try fixing" button when an artifact's preview shows an error | Should work |
+| 606 | Copy the artifact's code or text in one tap | Should work |
+| 607 | Example gallery | Should work |
+| 608 | Multi-file code artifacts (HTML, CSS and JS together) | Should work |
+| 609 | Research mode | Should work |
+| 610 | Live research view | Should work |
+| 611 | Research reports as a document artifact with a table of contents | Should work |
+| 612 | Hover a citation to see the exact quoted sentence | Should work |
+| 613 | Search on/off switch per chat (answer from memory only, or look things up) | Should work |
+| 614 | "Sources" panel listing everything it read for a chat | Should work |
+| 615 | Thinking switch in the message box | Should work |
+| 616 | Thinking budget | Should work |
+| 617 | Live "Thinking…" timer with a one-line title of what it's working on | Should work |
+| 618 | Thinking between tool steps (interleaved thinking) | Should work |
+| 619 | Thinking summary for long thinking, so you don't have to read it all | Should work |
+| 620 | Edit any earlier message, not just the last one, and branch from there | Should work |
+| 621 | Retry with the other model (Fast or Smart) from the answer menu | Should work |
+| 622 | Long chats never run out of room | Should work |
+| 623 | "This chat is getting long" note, with "Continue in a new chat" carrying a summary over | Should work |
+| 624 | Select text in an answer and ask about just that part (quote reply) | Should work |
+| 625 | Long pasted text becomes a "Pasted text" card instead of flooding the box | Should work |
+| 626 | Clickable clarifying questions | Should work |
+| 627 | Copy as Markdown or as plain text | Should work |
+| 628 | Chat settings drawer | Should work |
+| 629 | Daily usage meter | Should work |
+| 630 | Prompt improver | Should work |
+| 631 | Chat search that also searches inside your past messages, with jumps to the exact spot | Should work |
+| 632 | Artifacts and files from a chat listed in one place | Should work |
+| 633 | Make a style from a writing sample you paste in | Should work |
+| 634 | Styles per project | Should work |
+| 635 | Preferences page | Should work |
+| 636 | Learning mode | Should work |
+| 637 | "Search my past chats": ask "what did we talk about last week?" and it finds and uses them | Should work |
+| 638 | Memory summary page that it keeps up to date, which you can edit | Should work |
+| 639 | Import memory from another AI (paste it in, checked before saving) | Should work |
+| 640 | Memory used in an answer is shown under it, with a link to the chat it came from | Should work |
+| 641 | Connectors | Should work |
+| 642 | Pi AI as an MCP server | Should work |
+| 643 | Pi AI as an MCP client | Tested on Windows |
+| 644 | Permission prompts for connectors | Should work |
+| 645 | Connectors page to turn each one on or off | Should work |
+| 646 | Skills | Should work |
+| 647 | Skill creator | Should work |
+| 648 | Built-in skills for Word, Excel, slides and PDF | Should work |
+| 649 | Skills page to switch them on and off | Should work |
+| 650 | Agent mode | Should work |
+| 651 | To-do list shown live while it works | Should work |
+| 652 | Plan mode | Should work |
+| 653 | Permission prompts before it changes a file or runs code | Should work |
+| 654 | Coding helper for your project folders on the Pi | Should work |
+| 655 | Diff view of every change it made | Should work |
+| 656 | Checkpoints | Should work |
+| 657 | Project notes file (like CLAUDE.md) it reads at the start of every project chat | Should work |
+| 658 | Your own slash commands | Should work |
+| 659 | Hooks | Should work |
+| 660 | Helpers (subagents): a big job is split into smaller jobs that run one after another | Should work |
+| 661 | Background tasks with a notification when they're done | Should work |
+| 662 | Scheduled tasks | Should work |
+| 663 | Quick-ask popup | Should work |
+| 664 | Share to Pi AI from other phone apps (text, links and photos) | Off on purpose |
+| 665 | Screenshot button on laptops | Should work |
+| 666 | Browser helper | Should work |
+| 667 | App shortcuts on the home screen | Should work |
+| 668 | Same chats on every device, live | Off on purpose |
+| 669 | Its own rules page | Should work |
+| 670 | When it says no, it explains why and offers a safe alternative | Should work |
+| 671 | Never pretends to be a person | Should work |
+| 672 | Admits mistakes when you point them out, and politely holds firm when it was right | Should work |
+| 673 | No flattery | Should work |
+| 674 | Break reminder after a very long session | Should work |
+| 675 | It can end a chat that stays abusive | Should work |
+| 676 | Warning banner when a file or page tries to give it orders (prompt injection) | Should work |
+| 677 | Shared projects with other family accounts | Should work |
+| 678 | Roles | Should work |
+| 679 | Shared chats that others can continue in their own copy | Should work |
+| 680 | Messages API in the same style as the Claude API | Should work |
+| 681 | Prompt caching | Should work |
+| 682 | Batch requests that run overnight | Should work |
+| 683 | Structured outputs | Should work |
+| 684 | Count-tokens endpoint | Should work |
+| 685 | Citations in API answers | Should work |
+| 686 | Files API | Should work |
+| 687 | Tool use (function calling) with your own tools | Should work |
+| 688 | Prompt workbench page to test prompts and settings | Should work |
+| 689 | Evaluations | Should work |
+| 690 | Python and JavaScript client examples | Should work |
+| 691 | Explain code line by line, and suggest fixes as a diff | Should work |
+| 692 | Translate a whole document and keep its layout | Needs Pandoc or LibreOffice |
+| 693 | Compare two documents and list the differences | Should work |
+| 694 | Write emails and letters in your tone, as a document you can copy | Should work |
+| 695 | Summarize a long document into bullet points, with page numbers | Should work |
+| 696 | Turn notes into a polished essay outline | Should work |
+| 697 | Brainstorm, then rank the ideas in a table | Should work |
+| 698 | Rewrite for a reading level (age 8, age 12 or adult) | Should work |
+| 699 | Check your argument for weak spots | Should work |
+| 700 | Make a study plan from a test date and topics | Should work |

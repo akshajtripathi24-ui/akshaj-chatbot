@@ -22,6 +22,8 @@ The PC version is my whole [Pi Self-Learning AI](https://github.com/akshajtripat
 irm https://akshajtripathi24-ui.github.io/akshaj-chatbot/setup-laptop.ps1 | iex
 ```
 
+Which of the Pi's 700 features work on a PC is [listed here](docs/pi-features.md).
+
 Run it again to update: your chats and settings are kept. Only that computer can open it.
 
 **On top of the Pi's features, it has:**
