@@ -267,6 +267,7 @@ def install():
     import json
     import autoconnect
     import converting
+    import kicad
     import connect
     import identity
     import more_skills
@@ -274,6 +275,7 @@ def install():
     connect_ollama()
     autoconnect.install(server.PORT)
     converting.install()
+    kicad.install()
     identity.install()
     more_skills.install()
     import makefiles                                            # new files say who really made them

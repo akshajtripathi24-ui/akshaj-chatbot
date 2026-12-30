@@ -1,0 +1,31 @@
+name: KiCad try-out
+on: { push: { branches: [kicad-test] } }
+permissions: { contents: read }
+jobs:
+  kicad:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: What can be downloaded
+        shell: powershell
+        run: |
+          gh api repos/KiCad/kicad-source-mirror/releases --jq '.[0:4][] | .tag_name, (.assets[] | "   \(.name) \(.size/1000000|floor) MB")'
+          winget --version; winget show --id KiCad.KiCad --accept-source-agreements --disable-interactivity
+      - name: Install it
+        shell: powershell
+        run: |
+          $r = gh api repos/KiCad/kicad-source-mirror/releases/latest | ConvertFrom-Json
+          $a = $r.assets | Where-Object { $_.name -match "x86_64.*\.exe$" -and $_.name -notmatch "lite|debug|pdb" } | Select-Object -First 1
+          "Chosen: $($a.name)"; $t = Get-Date
+          curl.exe -sSL -o k.exe $a.browser_download_url; "Downloaded in $(((Get-Date) - $t).TotalSeconds) s"; $t = Get-Date
+          $p = Start-Process .\k.exe -ArgumentList "/S", "/currentuser" -PassThru; if (-not $p.WaitForExit(900000)) { "too slow" }
+          "Installed in $(((Get-Date) - $t).TotalSeconds) s, code $($p.ExitCode)"
+          foreach ($d in "$env:ProgramFiles\KiCad", "$env:LOCALAPPDATA\Programs\KiCad") { if (Test-Path $d) { $d; Get-ChildItem $d; "{0:N0} MB" -f ((Get-ChildItem $d -Recurse -File | Measure-Object Length -Sum).Sum / 1MB); foreach ($x in Get-ChildItem "$d\*\share\kicad", "$d\*") { "$($x.FullName) {0:N0} MB" -f ((Get-ChildItem $x.FullName -Recurse -File | Measure-Object Length -Sum).Sum / 1MB) } } }
+      - name: Make boards
+        shell: powershell
+        run: |
+          python -m pip install -q -r pc/requirements.txt
+          python -X utf8 pc/tests/make_board.py
+          if ($LASTEXITCODE) { exit 1 }
