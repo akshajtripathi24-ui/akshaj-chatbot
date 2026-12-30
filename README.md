@@ -34,8 +34,9 @@ Run it again to update: your chats and settings are kept. Only that computer can
 - **Voice,** if you say yes in the setup: Whisper listens and Piper speaks, both on your PC.
 - **3D models,** if you say yes in the setup: STL, 3MF, OBJ and STEP files, and G-code for a 3D printer. Uses OpenSCAD, OCP and PrusaSlicer.
 - **Arduino,** if you say yes in the setup: checks and compiles sketches for the Uno, Nano and Mega, and points at the line with the mistake.
+- **Circuit boards,** if you say yes in the setup (it needs 5 GB): LED boards, a 555 blinker, regulators, motor drivers, breakouts, Arduino Nano boards and Uno shields. You get Gerbers, a parts list, a schematic and a 3D view, checked by KiCad.
 
-**Not on the PC yet:** circuit boards need an extra program that the setup doesn't install yet. The Pi's camera, smart speaker and SD card care need a Pi.
+**Not on the PC:** The Pi's camera, smart speaker and SD card care need a Pi.
 
 GitHub checks the setup and the app on a real Windows computer after every change (`.github/workflows/test.yml`).
 

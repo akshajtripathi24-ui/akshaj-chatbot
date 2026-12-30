@@ -2,9 +2,9 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 37 | A test uses it on a real Windows computer |
+| Tested on Windows | 48 | A test uses it on a real Windows computer |
 | Should work | 623 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
-| Needs a program | 22 | The setup doesn't install that program yet |
+| Needs a program | 11 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
 
@@ -646,26 +646,26 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 550 | ZIP files when it makes several files at once (like a whole Arduino project) | Should work |
 | 551 | File preview before you download | Should work |
 | 552 | Every file is checked before you get it | Should work |
-| 553 | Circuit schematics (KiCad .kicad_sch) from a description ("an LED with a resistor on pin 13"), with a picture of the schematic | Needs KiCad |
-| 554 | PCB layouts (.kicad_pcb) for simple boards | Needs KiCad |
-| 555 | Gerber and drill files, zipped and ready to upload to a PCB maker | Needs KiCad |
-| 556 | Automatic checks first | Needs KiCad |
+| 553 | Circuit schematics (KiCad .kicad_sch) from a description ("an LED with a resistor on pin 13"), with a picture of the schematic | Tested on Windows |
+| 554 | PCB layouts (.kicad_pcb) for simple boards | Tested on Windows |
+| 555 | Gerber and drill files, zipped and ready to upload to a PCB maker | Tested on Windows |
+| 556 | Automatic checks first | Tested on Windows |
 | 557 | Parts list (BOM) as a spreadsheet, with every part's value and footprint | Should work |
-| 558 | Pick-and-place file for boards that get assembled by a machine | Needs KiCad |
-| 559 | 3D view of the board (and a STEP file of it for CAD) | Needs KiCad |
+| 558 | Pick-and-place file for boards that get assembled by a machine | Tested on Windows |
+| 559 | 3D view of the board (and a STEP file of it for CAD) | Tested on Windows |
 | 560 | Breadboard wiring diagram to test the circuit before making a board | Should work |
 | 561 | Shield templates with the right size and header positions for the Arduino Uno and Raspberry Pi | Should work |
 | 562 | Footprint check | Should work |
 | 563 | Honest warning on every board | Should work |
 | 564 | PCB prompt helper | Should work |
-| 565 | One prompt, the whole board | Needs KiCad |
+| 565 | One prompt, the whole board | Tested on Windows |
 | 566 | Real parts only | Should work |
-| 567 | Automatic trace routing with Freerouting, an open-source autorouter, so traces aren't drawn by guesswork | Needs KiCad |
+| 567 | Automatic trace routing with Freerouting, an open-source autorouter, so traces aren't drawn by guesswork | Needs Freerouting |
 | 568 | Power traces sized by calculation | Should work |
-| 569 | Manufacturer rules built in | Needs KiCad |
-| 570 | Production package in one ZIP | Needs KiCad |
-| 571 | Gerber viewer | Needs KiCad |
-| 572 | Ready-for-production checklist | Needs KiCad |
+| 569 | Manufacturer rules built in | Tested on Windows |
+| 570 | Production package in one ZIP | Tested on Windows |
+| 571 | Gerber viewer | Tested on Windows |
+| 572 | Ready-for-production checklist | Tested on Windows |
 | 573 | Cost estimate from the board size, layers and part prices (marked as an estimate) | Should work |
 | 574 | Revisions | Should work |
 | 575 | Fix it by asking | Should work |

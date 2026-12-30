@@ -12,8 +12,8 @@ def span(text):
     return out
 
 
-TESTED = span("534 581 583 262 587 111 138 140 161-163 165 261 263 268 276 278 285 286 381 383 411 477 478 536-538 540 541 585 586 526 528-530 580 643")   # only what a test really proves, all of it
-PROGRAM = {"KiCad": span("553-556 558 559 565 567 569-572"), 
+TESTED = span("553-556 558 559 565 569-572 534 581 583 262 587 111 138 140 161-163 165 261 263 268 276 278 285 286 381 383 411 477 478 536-538 540 541 585 586 526 528-530 580 643")   # only what a test really proves, all of it
+PROGRAM = {"Freerouting": span("567"), 
            "LibreOffice for some formats": span("582 590"), "the helper brain trainer": span("9-12 20 33 489"), "an offline Wikipedia reader": span("301")}
 PI = span("35 137 176 395 454 456 486 490 497 499 500")
 PRIVATE = span("134 198 375 603 604 664 668")

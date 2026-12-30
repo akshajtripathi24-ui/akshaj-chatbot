@@ -31,9 +31,9 @@ What's being built, in order. Each work session takes the next open item, builds
 - [x] A full bug check that clicks through everything, on GitHub too
 - [x] PC: two or more Google accounts, and connectors that work from plain requests, with no @ needed
 - [x] PC: converting documents and spreadsheets, and PDFs without LibreOffice
+- [x] PC: circuit boards with KiCad, with factory files, a schematic and a 3D view
 
 ## Next
-- [ ] PC: circuit boards (KiCad)
 - [ ] PC: try photo questions with a real vision model (sending them to Ollama is built and tested with a pretend one)
 - [ ] PC: move more features from "should work" to "tested on Windows"
 - [ ] PC: train the helper brain on the PC itself
