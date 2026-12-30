@@ -268,6 +268,7 @@ def install():
     import autoconnect
     import converting
     import kicad
+    import seeing
     import connect
     import identity
     import more_skills
@@ -276,6 +277,7 @@ def install():
     autoconnect.install(server.PORT)
     converting.install()
     kicad.install()
+    seeing.install()
     identity.install()
     more_skills.install()
     import makefiles                                            # new files say who really made them

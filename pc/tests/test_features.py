@@ -27,6 +27,15 @@ class Features(unittest.TestCase):
                 out = []; g = I.Guard(out.append); [g.add(said[i:i + size]) for i in range(0, len(said), size)]; g.end(); self.assertEqual("".join(out), want or said, (said, size))
         self.assertTrue(chat.ANSWER_SYSTEM.startswith("You are Akshaj Chatbot"))
 
+    def test_pictures_are_prepared(self):
+        import base64, contextlib, io, seeing; from PIL import Image
+        for size in ((640, 420), (768, 160), (4000, 3000), (50, 40)):
+            b = io.BytesIO(); Image.new("RGBA", size, (0, 0, 0, 0)).save(b, "PNG"); im = Image.open(io.BytesIO(base64.b64decode(chat.small_picture(b.getvalue(), "image/png").split(",")[1]))); self.assertNotEqual(im.size, size); self.assertLessEqual(max(im.size), 768); self.assertGreater(im.getpixel((5, 5))[0], 240)
+        note = [{"role": "system", "content": "Hi.\nThe student attached a picture. Describe only what you can really see in it. If you guess what something is, say it's a guess. Don't make up words or numbers you can't read.\nBye."}, {"role": "user", "content": "x = 1"}]
+        self.assertNotIn("Describe only", seeing.already_read(note)[0]["content"]); self.assertIn("Bye.", seeing.already_read(note)[0]["content"]); note[1]["content"] = [{"type": "image_url"}]; self.assertIs(seeing.already_read(note), note)
+        import mathengine; self.assertTrue(mathengine.find_problem(chat.clean_read("$$x ^ { 2 } - 9 = 0$$"))); self.assertEqual(chat.clean_read("$$3 x + 7 = 2 5$$"), "3 x + 7 = 25"); self.assertTrue(chat.SOLVE_PIC.search("What is the answer?")); self.assertFalse(chat.SOLVE_PIC.search("What is in this picture?"))
+        self.assertIsNone(chat.small_picture(b"not a picture", "image/png")); self.assertTrue(seeing.same("$$3 x + 7 = 2 5$$", "3x + 7 = 25")); self.assertTrue(seeing.same("47 x 38", "$$4 7 \\times 3 8$$")); self.assertFalse(seeing.same("3x + 7 = 25", "3x + 1 = 25"))
+
     def test_dates(self):
         d = datetime.datetime(2026, 12, 5, 9, 7); self.assertEqual(d.strftime("%B %-d, %Y %-I:%M"), "December 5, 2026 9:07"); self.assertEqual(time.strftime("%-d %%-d", d.timetuple()), "5 %-d")
 

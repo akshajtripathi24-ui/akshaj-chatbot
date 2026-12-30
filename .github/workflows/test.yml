@@ -123,6 +123,11 @@ jobs:
         run: |
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\ask_real.py"
           if ($LASTEXITCODE) { exit 1 }
+      - name: Show it pictures
+        shell: powershell
+        run: |
+          & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\see_real.py" akshaj-chatbot:fast
+          if ($LASTEXITCODE) { exit 1 }
   boards:
     runs-on: windows-latest
     timeout-minutes: 30
