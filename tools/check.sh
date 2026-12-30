@@ -1,0 +1,12 @@
+#!/bin/bash
+# The full bug check. It stops at the first thing that fails: bash tools/check.sh <python>
+set -eo pipefail
+cd "$(dirname "$0")/.."
+PY="${1:-python3}"
+npm test 2>&1 | grep -E "^not ok|^# (pass|fail)"
+node tests/browser/website.mjs | grep -vE "^ok|^$"
+"$PY" -W ignore pc/tests/test_pc.py 2>&1 | grep -E "FAIL|ERROR|^Ran|^OK"
+"$PY" -W ignore -X utf8 pc/tests/test_features.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
+node tests/browser/pc.mjs "$PY" | grep -vE "^ok|^$"
+rm -rf pc/brain/data; find pc -name __pycache__ -prune -exec rm -rf {} +
+echo "Everything passed."

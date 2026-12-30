@@ -13,9 +13,9 @@ ASKED = re.compile(r"^\W*(?:hi|hello|hey)?[\s,!]*(?:(?:who|what) (?:exactly )?ar
                    r"what(?:'s| is) your name|(?:tell me )?(?:about yourself|introduce yourself)|what (?:ai |language )?model are you|are you (?:really )?(?:chat ?gpt|claude|gemini|copilot|siri|alexa|qwen|akshaj|"
                    r"a person|human|real|a real person|an? (?:ai|robot|bot)))\W*$", re.I)
 OTHERS = r"(?:Chat\s?GPT|GPT-?\d[\w.]*|Claude|Gemini|Google Bard|Bard|Copilot|Microsoft Copilot|Siri|Alexa|DeepSeek|Grok|Llama|Mistral|Qwen[\w.-]*|Tongyi Qianwen)"
-CLAIM = re.compile(r"((?:\bI(?:['’]m| am)|\b[Mm]y name(?:['’]s| is)|\b[Yy]ou can call me|\b[Tt]his is)\s+(?:called\s+|known as\s+)?\**)" + OTHERS +
+CLAIM = re.compile(r"((?:\bI(?:['’]m| am)|\b[Mm]y name(?:['’]s| is)|\b[Yy]ou can call me)\s+(?:called\s+|known as\s+)?\**)" + OTHERS +
                    r"\b(\**)((?:,? (?:an?|the) [^.,!?\n]{0,60}?)?,? (?:made|created|developed|built|trained|designed)(?: and \w+)? by [A-Z][\w&. ]{1,30}?(?=[.,!?\n]| and | to |$))?")
-START = re.compile(r"(?:\bI(?:['’]m| am)?|\b[Mm]y(?: name(?:['’]s| is)?)?|\b[Yy]ou(?: can(?: call(?: me)?)?)?|\b[Tt]his(?: is)?)\s*[^.!?\n]{0,110}$|\b(?:[Mm]|[Tt]h?i?|[Yy]o?)$")
+START = re.compile(r"(?:\bI(?:['’]m| am)?|\b[Mm]y(?: name(?:['’]s| is)?)?|\b[Yy]ou(?: can(?: call(?: me)?)?)?)\s*[^.!?\n]{0,110}$|\b(?:[Mm]|[Yy]o?)$")
 
 
 def correct(text, name=NAME):

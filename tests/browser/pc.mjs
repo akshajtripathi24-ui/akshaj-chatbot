@@ -1,10 +1,16 @@
 // Clicks through the whole PC version, starting with making an account: node tests/browser/pc.mjs <python> [folder of app.py]
-import { spawn } from "node:child_process"; import { readFile, writeFile, rm } from "node:fs/promises"; import { createRequire } from "node:module"; import path from "node:path";
+import { spawn, spawnSync } from "node:child_process"; import { cp, mkdtemp, rm, writeFile } from "node:fs/promises"; import { tmpdir } from "node:os"; import { createRequire } from "node:module"; import path from "node:path";
 import { start, checker, sideways } from "./fake-ollama.mjs";
-const { chromium } = createRequire(import.meta.url)("playwright"), t = checker(), [python, pc = "pc"] = process.argv.slice(2), U = "http://localhost:8792/", config = path.join(pc, "brain", "config.json"), old = await readFile(config, "utf8").catch(() => null);
-await start(); await writeFile(config, JSON.stringify({ model: "test", math_paused: true }));
+const { chromium } = createRequire(import.meta.url)("playwright"), t = checker(), [python, source = "pc"] = process.argv.slice(2), U = "http://localhost:8792/";
+if (await fetch(U).catch(() => null)) { console.log("FAIL something is already running at " + U + ". Close it first."); process.exit(1); }
+// A fresh copy, so old accounts and settings can't get in the way, and yours are never touched
+const home = await mkdtemp(path.join(tmpdir(), "akshaj-chatbot-")), pc = path.join(home, "pc"); await cp(source, pc, { recursive: true, filter: (f) => !/[\\/](data|__pycache__)$|config\.json$/.test(f) });
+await start(); await writeFile(path.join(pc, "brain", "config.json"), JSON.stringify({ model: "test", math_paused: true }));
 const app = spawn(python, ["-X", "utf8", path.join(pc, "app.py"), "--no-open"], { env: { ...process.env, SELF_PORT: "8792" } }); let log = ""; app.stdout.on("data", (d) => (log += d)); app.stderr.on("data", (d) => (log += d));
-const finish = async () => { app.kill(); if (old === null) await rm(config, { force: true }); else await writeFile(config, old); if (t.bad.length) console.log("---- the app's log\n" + log.slice(-2500)); t.end(); };
+const stop = () => { if (process.platform === "win32") spawnSync("taskkill", ["/F", "/T", "/PID", String(app.pid)]); else app.kill("SIGKILL"); };
+process.on("exit", stop); for (const x of ["SIGTERM", "SIGINT"]) process.on(x, () => process.exit(1));
+const finish = async () => { stop(); if (t.bad.length) console.log("---- the app's log\n" + log.slice(-2500)); await new Promise((k) => setTimeout(k, 500)); await rm(home, { recursive: true, force: true }).catch(() => {}); t.end(); };
+setTimeout(() => { t.ok("finished in time", false); finish(); }, 240000);
 for (let i = 0; i < 60; i++) { try { if ((await fetch(U + "api/status")).ok) break; } catch { /* still starting */ } await new Promise((k) => setTimeout(k, 1000)); }
 const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1300, height: 860 } }), p = await c.newPage(), errors = []; p.setDefaultTimeout(9000); p.on("pageerror", (e) => errors.push(String(e)));
 const step = async (n, f) => { try { await f(); } catch (e) { t.ok(n, false, e.message.split("\n")[0]); } };
@@ -14,6 +20,7 @@ await step("sign up", async () => {
   await p.locator("#authbox input[type=password]").first().waitFor(); const all = p.locator("#authbox input:visible"); for (let i = 0; i < await all.count(); i++) { const k = await all.nth(i).getAttribute("type"); if (k !== "checkbox") await all.nth(i).fill(k === "password" ? "robots-and-bolts-7" : "Sam"); }
   await p.keyboard.press("Enter"); await p.waitForFunction(() => document.querySelector("#mebox").innerText.includes("Sam")); t.ok("making an account", true);
 });
+if (t.bad.length) await finish();   // everything after this needs an account
 p.on("response", (r) => r.status() >= 400 && errors.push(r.status() + " " + r.url()));   // (before signing in, some pages say no on purpose)
 const skip = () => p.evaluate(() => { for (const x of document.querySelectorAll("button")) if (x.textContent.trim() === "Skip") x.click(); });
 await step("chat", async () => {

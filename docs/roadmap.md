@@ -5,6 +5,7 @@ What's being built, in order. Each work session takes the next open item, builds
 ## Rules
 - Files in `pc/brain` stay an exact copy of Pi Self-Learning AI. Changes go around it.
 - **After every feature, run the full bug check** (Akshaj asked for this, Dec 30 2026), and fix everything it finds before starting the next one:
+  0. `bash tools/check.sh <python>` runs 1 to 4 and stops at the first failure. Only push when it says "Everything passed."
   1. `npm test`
   2. `node tests/browser/website.mjs`: clicks through the whole website
   3. `python pc/tests/test_pc.py` and `python pc/tests/test_features.py`
