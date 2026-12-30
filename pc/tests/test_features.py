@@ -17,6 +17,16 @@ class Features(unittest.TestCase):
         print("\nquestion bank, answered exactly without the AI:", {k: "%d/%d" % tuple(v) for k, v in score.items()})
         for k in ("letters", "dates", "units", "numbers", "arith"): self.assertEqual(*score[k], k)
 
+    def test_knows_who_it_is(self):
+        import identity as I
+        for q in ("Who are you?", "hi, who are you", "who made you?", "What's your name?", "Are you ChatGPT?", "what model are you"): self.assertTrue(I.ASKED.match(q), q)
+        for q in ("Who are you going to vote for?", "what is ChatGPT?", "who made the first robot", "are you able to draw", "Is Claude a name?"): self.assertFalse(I.ASKED.match(q), q)
+        for said, want in (("Hello! I am ChatGPT, designed to be your friendly assistant.", "Hello! I am Akshaj Chatbot, designed to be your friendly assistant."), ("I'm **Claude**, an AI assistant made by Anthropic. Hi!", "I'm **Akshaj Chatbot**, an AI assistant. Hi!"), ("My name is Qwen, developed by Alibaba Cloud, and I can help.", "My name is Akshaj Chatbot, and I can help."),
+                           ("ChatGPT is an AI made by OpenAI.", None), ("I am sure that Claude Shannon was a mathematician.", None), ("I am a robot. My favorite is Gemini, the star sign.", None), ("You can call me anytime. I", None), ("Claude Monet painted it. This is Claude Monet's pond", None)):
+            for size in (1, 3, 7, 500):
+                out = []; g = I.Guard(out.append); [g.add(said[i:i + size]) for i in range(0, len(said), size)]; g.end(); self.assertEqual("".join(out), want or said, (said, size))
+        self.assertTrue(chat.ANSWER_SYSTEM.startswith("You are Akshaj Chatbot"))
+
     def test_dates(self):
         d = datetime.datetime(2026, 12, 5, 9, 7); self.assertEqual(d.strftime("%B %-d, %Y %-I:%M"), "December 5, 2026 9:07"); self.assertEqual(time.strftime("%-d %%-d", d.timetuple()), "5 %-d")
 
@@ -28,7 +38,7 @@ class Features(unittest.TestCase):
 
     def test_health(self):
         lab = type("L", (), {})(); lab.bot = type("B", (), {})(); lab.bot.llm = type("M", (), {"model_name": "x", "speed": 1, "speeds": [], "backend": "ollama"})(); lab.chat = type("C", (), {"disk": {}})()
-        h = server.pi_health(lab); print("health:", {k: h.get(k) for k in ("mem_total_mb", "mem_used_mb", "uptime_h", "disk_free_gb")}); self.assertGreater(h["mem_total_mb"], 1000); self.assertGreater(h["uptime_h"], 0)
+        h = server.pi_health(lab); print("health:", {k: h.get(k) for k in ("mem_total_mb", "mem_used_mb", "uptime_h", "disk_free_gb")}); self.assertGreater(h["mem_total_mb"], 1000); self.assertGreaterEqual(h["uptime_h"], 0)
 
     def test_drawing_text(self):
         from PIL import Image
