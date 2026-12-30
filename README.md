@@ -27,6 +27,7 @@ Which of the Pi's 700 features work on a PC is [listed here](docs/pi-features.md
 Run it again to update: your chats and settings are kept. Only that computer can open it.
 
 **On top of the Pi's features, it has:**
+- **Converting files:** Word, PDF, web pages, e-books, RTF, LaTeX and Markdown, and Excel, ODS and CSV. Turning slides into a PDF needs LibreOffice, which is free.
 - **Connectors:** GitHub, Gmail, Google Calendar, Drive, Notion, Canva and more, a search of the public MCP connector list, and a form to build your own from any web service. Reading happens straight away. Anything that could change something asks first. Just ask, like "show my GitHub repos": no @ needed. You can connect more than one Google account.
 - **30 more skills** for school, building and coding, YouTube, planning and everyday things (`pc/more_skills.py`).
 - **Pictures,** if you say yes in the setup. Powered by Stability AI: SD-Turbo is free for personal use under the [Stability AI Community License](https://huggingface.co/stabilityai/sd-turbo/blob/main/LICENSE.md).

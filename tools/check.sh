@@ -8,6 +8,7 @@ node tests/browser/website.mjs | grep -vE "^ok|^$"
 "$PY" -W ignore pc/tests/test_pc.py 2>&1 | grep -E "FAIL|ERROR|^Ran|^OK"
 "$PY" -W ignore -X utf8 pc/tests/test_features.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
 "$PY" -W ignore -X utf8 pc/tests/test_connect_chat.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
+"$PY" -W ignore -X utf8 pc/tests/test_convert.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
 node tests/browser/pc.mjs "$PY" | grep -vE "^ok|^$"
 rm -rf pc/brain/data; find pc -name __pycache__ -prune -exec rm -rf {} +
 echo "Everything passed."

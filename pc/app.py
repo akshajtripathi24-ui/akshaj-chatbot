@@ -266,12 +266,14 @@ def install():
     """Adds the PC's parts to the Pi's server. Nothing in brain/ is changed."""
     import json
     import autoconnect
+    import converting
     import connect
     import identity
     import more_skills
     import server
     connect_ollama()
     autoconnect.install(server.PORT)
+    converting.install()
     identity.install()
     more_skills.install()
     import makefiles                                            # new files say who really made them

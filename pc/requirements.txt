@@ -15,3 +15,6 @@ pandas
 matplotlib
 onnxruntime
 imageio-ffmpeg
+pypandoc_binary
+typst
+odfpy

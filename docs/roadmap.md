@@ -8,7 +8,7 @@ What's being built, in order. Each work session takes the next open item, builds
   0. `bash tools/check.sh <python>` runs 1 to 4 and stops at the first failure. Only push when it says "Everything passed."
   1. `npm test`
   2. `node tests/browser/website.mjs`: clicks through the whole website
-  3. `python pc/tests/test_pc.py`, `test_features.py` and `test_connect_chat.py`
+  3. `python pc/tests/test_pc.py`, `test_features.py`, `test_connect_chat.py` and `test_convert.py`
   4. `node tests/browser/pc.mjs <python>`: makes an account and opens every page, on a computer and a phone
   5. Look at screenshots of what changed, and add a check for the new feature and for every bug found.
 - The GitHub tests (Windows too) must pass after it. If they fail, fix that first.
@@ -30,9 +30,9 @@ What's being built, in order. Each work session takes the next open item, builds
 - [x] PC: it always knows its own name
 - [x] A full bug check that clicks through everything, on GitHub too
 - [x] PC: two or more Google accounts, and connectors that work from plain requests, with no @ needed
+- [x] PC: converting documents and spreadsheets, and PDFs without LibreOffice
 
 ## Next
-- [ ] PC: document converting (Pandoc)
 - [ ] PC: circuit boards (KiCad)
 - [ ] PC: try photo questions with a real vision model (sending them to Ollama is built and tested with a pretend one)
 - [ ] PC: move more features from "should work" to "tested on Windows"

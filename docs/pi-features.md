@@ -2,9 +2,9 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 34 | A test uses it on a real Windows computer |
-| Should work | 622 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
-| Needs a program | 26 | The setup doesn't install that program yet |
+| Tested on Windows | 37 | A test uses it on a real Windows computer |
+| Should work | 623 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Needs a program | 22 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
 
@@ -627,7 +627,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 531 | File cards in the chat with Download and Open buttons | Should work |
 | 532 | Edit a file you uploaded and get the changed version back | Should work |
 | 533 | Fill in a template (your own .docx or .xlsx) with new content | Should work |
-| 534 | Convert files (CSV to Excel, Markdown to Word, Word to PDF) | Needs Pandoc or LibreOffice |
+| 534 | Convert files (CSV to Excel, Markdown to Word, Word to PDF) | Tested on Windows |
 | 535 | "Make this a file" on any answer | Should work |
 | 536 | 3D models (STL) you can 3D print | Tested on Windows |
 | 537 | OpenSCAD source (.scad) you can download and change yourself | Tested on Windows |
@@ -674,16 +674,16 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 578 | A person checks before paying | Should work |
 | 579 | Videos (MP4): slideshows and simple animations made with FFmpeg | Should work |
 | 580 | Audio (MP3 and OGG), besides WAV | Tested on Windows |
-| 581 | E-books (EPUB) | Needs Pandoc or LibreOffice |
-| 582 | OpenDocument files (ODT, ODS, ODP) for LibreOffice | Needs Pandoc or LibreOffice |
-| 583 | Rich text (RTF) and LaTeX (.tex) | Needs Pandoc or LibreOffice |
+| 581 | E-books (EPUB) | Tested on Windows |
+| 582 | OpenDocument files (ODT, ODS, ODP) for LibreOffice | Needs LibreOffice for some formats |
+| 583 | Rich text (RTF) and LaTeX (.tex) | Tested on Windows |
 | 584 | More picture formats | Should work |
 | 585 | CAD files (STEP) for real engineering programs, made with CadQuery | Tested on Windows |
 | 586 | G-code for 3D printers | Tested on Windows |
 | 587 | Compiled Arduino firmware (.hex) made with arduino-cli, ready to upload | Tested on Windows |
 | 588 | Databases (SQLite .db) | Should work |
 | 589 | Diagram files | Should work |
-| 590 | "Turn this into any format": LibreOffice, Pandoc, ImageMagick and FFmpeg on the Pi convert between hundreds of formats | Needs Pandoc or LibreOffice |
+| 590 | "Turn this into any format": LibreOffice, Pandoc, ImageMagick and FFmpeg on the Pi convert between hundreds of formats | Needs LibreOffice for some formats |
 | 591 | Honest about formats it can't make | Should work |
 | 592 | Data analysis with real Python (pandas) on files you upload | Should work |
 | 593 | Charts made by running Python (matplotlib), so every bar is exact | Should work |
@@ -785,7 +785,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 689 | Evaluations | Should work |
 | 690 | Python and JavaScript client examples | Should work |
 | 691 | Explain code line by line, and suggest fixes as a diff | Should work |
-| 692 | Translate a whole document and keep its layout | Needs Pandoc or LibreOffice |
+| 692 | Translate a whole document and keep its layout | Should work |
 | 693 | Compare two documents and list the differences | Should work |
 | 694 | Write emails and letters in your tone, as a document you can copy | Should work |
 | 695 | Summarize a long document into bullet points, with page numbers | Should work |
