@@ -40,6 +40,8 @@ if WINDOWS:                                                     # stand-ins for 
         def __init__(self, *args, preexec_fn=None, **kw):
             if args and isinstance(args[0], list) and args[0][:1] == ["python3"]:
                 args = ([sys.executable] + args[0][1:],) + args[1:]
+            elif args and isinstance(args[0], list) and args[0] and os.path.exists(PATHS.get(args[0][0], "")):
+                args = ([PATHS[args[0][0]]] + args[0][1:],) + args[1:]
             self._job = None
             boxed = getattr(preexec_fn, "__module__", "") == "sandbox"
             if kw.get("env") is not None:                       # Python can't start on Windows without this one
@@ -76,8 +78,18 @@ if WINDOWS:                                                     # stand-ins for 
     import tempfile                                             # lets another program open a temporary file while it's still in use
     tempfile.NamedTemporaryFile = functools.partial(tempfile.NamedTemporaryFile, delete_on_close=False)
 
+# Programs that the setup puts in the app's own folder. The Pi's code calls them by their short names.
+PROGRAMS = os.path.join(os.path.dirname(HERE), "programs")
+PATHS = {"openscad": os.path.join(PROGRAMS, "openscad", "openscad.com"), "prusa-slicer": os.path.join(PROGRAMS, "slicer", "prusa-slicer-console.exe")}
+if WINDOWS:
+    import shutil
+    which = shutil.which
+    shutil.which = lambda name, *a, **kw: which(name, *a, **kw) or (PATHS[name] if os.path.exists(PATHS.get(name, "")) else None)
+
 NAME = "Akshaj Chatbot"
-WORDS = [("(slow on a Pi: minutes per picture)", "(about a minute per picture)"), ("Reinstall it with git clone.", "To update it, run the setup command again."), ("on the Pi yet. Run: bash setup-voice.sh", "on this computer yet. Run the setup command again and say yes to voice."), ("The Pi's voice isn't set up yet. Run: bash setup-voice.sh", "Voice isn't set up yet. Run the setup command again and say yes to voice."), ("On the Pi, run: bash setup-images.sh", "Run the setup command again, and say yes to pictures."), ("Pi Self-Learning AI", NAME), ("Pi AI's", NAME + "'s"), ("Pi AI", NAME)]
+MORE = "Run the setup command again and say yes to 3D tools."
+WORDS = [("OpenSCAD isn't installed on the Pi yet. Run: sudo apt install -y openscad", "3D tools aren't installed yet. " + MORE), ("The slicer isn't installed on the Pi. Run  bash setup-all.sh  again to install it.", "The slicer isn't installed yet. " + MORE),
+         ("Making STEP files needs CadQuery's OCP on the Pi: pip install cadquery-ocp", "STEP files need the 3D tools. " + MORE), ("(slow on a Pi: minutes per picture)", "(about a minute per picture)"), ("Reinstall it with git clone.", "To update it, run the setup command again."), ("on the Pi yet. Run: bash setup-voice.sh", "on this computer yet. Run the setup command again and say yes to voice."), ("The Pi's voice isn't set up yet. Run: bash setup-voice.sh", "Voice isn't set up yet. Run the setup command again and say yes to voice."), ("On the Pi, run: bash setup-images.sh", "Run the setup command again, and say yes to pictures."), ("Pi Self-Learning AI", NAME), ("Pi AI's", NAME + "'s"), ("Pi AI", NAME)]
 PAGE = [("🔌 Connectors</h2>", "🔌 My own projects</h2>"), ("Your Pi time", "Your AI time"), ("Pi health", "Computer health"), ("(about a minute on a Pi)", "(about a minute)"), ("They stay on this Pi", "They stay on this computer"), ("on this Pi", "on this computer"),
         ("Copy its learning to another Pi", "Copy its learning to another computer"), ("It's slow on a Pi: each", "Each"), ("Each round takes a few minutes on a Pi", "Each round takes a few minutes"), (" To try the bigger model, run <code>bash setup-llamacpp.sh 1.5b</code> on the Pi: when", " When"),
         (" Like Claude Projects.", ""), ("(slow on a Pi: minutes per picture)", "(about a minute per picture)"), ("On this computer, run: bash setup-images.sh", "Run the setup command again and say yes to pictures."), ("runs on a Raspberry Pi 5 · a student project by Akshaj", "runs on this computer · a student project by Akshaj"),

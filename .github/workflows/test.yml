@@ -68,3 +68,19 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: picture, path: robot.png, if-no-files-found: ignore }
+  models:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      AKSHAJ_CHATBOT_TEST: 3d
+      AKSHAJ_CHATBOT_SOURCE: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set it up with 3D tools
+        shell: powershell
+        run: Get-Content setup-laptop.ps1 -Raw | iex
+      - name: Make 3D models
+        shell: powershell
+        run: |
+          & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\make_3d.py"
+          if ($LASTEXITCODE) { exit 1 }
