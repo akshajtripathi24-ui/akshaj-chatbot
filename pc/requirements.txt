@@ -11,3 +11,4 @@ pdfplumber
 pandas
 matplotlib
 onnxruntime
+imageio-ffmpeg

@@ -47,9 +47,14 @@ jobs:
       AKSHAJ_CHATBOT_SOURCE: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
-      - name: Set it up with pictures
+      - name: Set it up with pictures and voice
         shell: powershell
         run: Get-Content setup-laptop.ps1 -Raw | iex
+      - name: Speak a sentence, then listen to it
+        shell: powershell
+        run: |
+          & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\speak.py"
+          if ($LASTEXITCODE) { exit 1 }
       - name: Draw a picture
         shell: powershell
         run: |

@@ -16,7 +16,7 @@ if __name__ == "__main__" and not sys.flags.utf8_mode:          # the Pi's files
 os.environ["PYTHONUTF8"] = "1"
 os.environ.setdefault("SELF_PORT", "8777")
 os.environ.setdefault("SD_DIR", os.path.join(os.path.dirname(HERE), "sd"))
-os.environ.setdefault("VOICE_DIR", os.path.join(HERE, "voice"))
+os.environ.setdefault("VOICE_DIR", os.path.join(os.path.dirname(HERE), "voice"))
 sys.path.insert(0, HERE)
 sys.path.insert(0, BRAIN)
 
@@ -70,8 +70,12 @@ if WINDOWS:                                                     # stand-ins for 
             super().kill()
     subprocess.Popen = Popen
 
+    import functools
+    import tempfile                                             # lets another program open a temporary file while it's still in use
+    tempfile.NamedTemporaryFile = functools.partial(tempfile.NamedTemporaryFile, delete_on_close=False)
+
 NAME = "Akshaj Chatbot"
-WORDS = [("On the Pi, run: bash setup-images.sh", "Run the setup command again, and say yes to pictures."), ("Pi Self-Learning AI", NAME), ("Pi AI's", NAME + "'s"), ("Pi AI", NAME)]
+WORDS = [("on the Pi yet. Run: bash setup-voice.sh", "on this computer yet. Run the setup command again and say yes to voice."), ("The Pi's voice isn't set up yet. Run: bash setup-voice.sh", "Voice isn't set up yet. Run the setup command again and say yes to voice."), ("On the Pi, run: bash setup-images.sh", "Run the setup command again, and say yes to pictures."), ("Pi Self-Learning AI", NAME), ("Pi AI's", NAME + "'s"), ("Pi AI", NAME)]
 PAGE = [("On this computer, run: bash setup-images.sh", "Run the setup command again and say yes to pictures."), ("runs on a Raspberry Pi 5 · a student project by Akshaj", "runs on this computer · a student project by Akshaj"),
         ("runs on a Raspberry Pi 5, built by Akshaj", "runs on your own computer, built by Akshaj"), ("all on a Raspberry Pi.", "all on your own computer."),
         ("It runs on a Raspberry Pi. Short", "It runs on your own computer. Short"), ("How your Raspberry Pi is doing", "How this computer is doing"), ("a minute or two on a Raspberry Pi", "a few minutes"),
@@ -146,6 +150,24 @@ def connect_ollama():
     LLM._post, LLM.chat_stream, LLM.ask = _post, chat_stream, ask_
 
 
+def find_ffmpeg():
+    """The Pi's code runs "ffmpeg" for sound and video. The setup adds one, but under a longer name."""
+    import shutil
+    if shutil.which("ffmpeg"):
+        return
+    try:
+        import imageio_ffmpeg
+        found = imageio_ffmpeg.get_ffmpeg_exe()
+    except (ImportError, RuntimeError):
+        return
+    folder = os.path.join(os.path.dirname(HERE), "bin")
+    exe = os.path.join(folder, "ffmpeg.exe" if WINDOWS else "ffmpeg")
+    if not os.path.exists(exe):
+        os.makedirs(folder, exist_ok=True)
+        shutil.copy2(found, exe)
+    os.environ["PATH"] = folder + os.pathsep + os.environ.get("PATH", "")
+
+
 def find_picture_engine():
     import images
     maker = next(c for c in vars(images).values() if isinstance(c, type) and hasattr(c, "engine") and hasattr(c, "draw"))
@@ -165,6 +187,7 @@ def install():
     connect_ollama()
     more_skills.install()
     find_picture_engine()
+    find_ffmpeg()
     H = server.Handler
     get, send = H.do_GET, H._send
     types_ = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml"}
@@ -187,6 +210,8 @@ def install():
         # The page takes a 401 as "you're signed out". Here it only means "just for the owner", so guests stay signed in.
         if code == 401 and self.path.split("?")[0] == "/api/picpractice":
             code = 403
+        if isinstance(body, dict) and isinstance(body.get("error"), str):
+            body = {**body, "error": rename(body["error"])}
         return send(self, code, body, *a, **kw)
     H._send = _send
 
