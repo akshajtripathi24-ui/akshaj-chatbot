@@ -137,6 +137,7 @@ jobs:
       - name: Train a helper brain for real
         shell: powershell
         env: { PYTHONUNBUFFERED: "1" }
+        timeout-minutes: 40
         run: |
           "{0:N0} MB of training tools" -f ((Get-ChildItem "$env:LOCALAPPDATA\AkshajChatbot\programs\trainer" -Recurse -File | Measure-Object Length -Sum).Sum / 1MB)
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\train_real.py"

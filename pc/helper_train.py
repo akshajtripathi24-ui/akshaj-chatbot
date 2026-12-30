@@ -1,5 +1,5 @@
 """Trains the helper brain on this computer. It runs in its own Python (the training tools are big, and separate), started
-by helper_brain.py: python helper_train.py <facts.json> <folder for the result> <folder for the original model>
+by helper_brain.py: python helper_train.py <facts.json> <folder for the result> <folder for the original model> <the app's process number>
 
 It uses the Pi's own trainer (brain/pc_trainer.py). The converter at the end is one fixed version of llama.cpp's, so a change
 over there can't break it."""
@@ -30,11 +30,24 @@ def converter(models):
     return os.path.join(home, os.listdir(home)[0], "convert_hf_to_gguf.py")
 
 
-def stop_with_the_app():
-    """The app holds the other end of stdin. If it closes, the training stops too."""
-    while sys.stdin.buffer.read(1):
-        pass
-    os._exit(2)
+def stop_with_the_app(app):
+    """If the app closes, the training stops too. (Waiting on a pipe from the app froze everything on Windows.)"""
+    if os.name == "nt":
+        import ctypes
+        k = ctypes.WinDLL("kernel32", use_last_error=True)
+        k.OpenProcess.restype = ctypes.c_void_p
+        k.WaitForSingleObject.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
+        handle = k.OpenProcess(0x00100000, False, app)           # (only the right to wait for it)
+        if handle:
+            k.WaitForSingleObject(handle, 0xFFFFFFFF)
+            os._exit(2)
+        return
+    while True:
+        try:
+            os.kill(app, 0)
+        except OSError:
+            os._exit(2)
+        time.sleep(3)
 
 
 def main(facts, out, models):
@@ -50,7 +63,7 @@ def main(facts, out, models):
 
 
 if __name__ == "__main__":
-    threading.Thread(target=stop_with_the_app, daemon=True).start()
+    threading.Thread(target=stop_with_the_app, args=(int(sys.argv[4]),), daemon=True).start()
     try:
         main(*sys.argv[1:4])
     except Exception as e:

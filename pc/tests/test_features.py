@@ -42,6 +42,10 @@ class Features(unittest.TestCase):
         t.bot, t.chat = Bot(), None; judge = lambda q, a, reader: (setattr(t, "reader", reader), t._ask(selftrain.JUDGE.format(title="Arduino Uno", text="It is based on the ATmega328P chip.", q=q, a=a), 4, 0))[1]
         self.assertEqual(judge("Where is the Arduino Uno based?", "ATmega328P chip", "NOT STATED"), "NO"); self.assertEqual(judge("What chip does the Arduino Uno use?", "ATmega328P chip", "the ATmega328P"), "YES"); self.assertEqual(judge("What chip does the Arduino Uno use?", "ATmega328P chip", "ESP32"), "NO"); self.assertNotIn("Proposed answer", said[0]); self.assertIn("pick ONE exact fact", selftrain.TEACHER)
 
+    def test_training_stops_with_the_app(self):
+        import subprocess; code = "import sys, time, threading; sys.path.insert(0, %r); import helper_train as h; threading.Thread(target=h.stop_with_the_app, args=(int(sys.argv[1]),), daemon=True).start(); print('on', flush=True); time.sleep(60)" % PC
+        parent = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"]); child = subprocess.Popen([sys.executable, "-c", code, str(parent.pid)], stdout=subprocess.PIPE); child.stdout.readline(); time.sleep(1); self.assertIsNone(child.poll()); parent.kill(); parent.wait(); self.assertEqual(child.wait(20), 2)
+
     def test_helper_brain_rules(self):
         """When it trains, what it keeps, and what it undoes. (tests/train_real.py really trains one.)"""
         import helper_brain, helperbrain, tempfile, threading
@@ -55,6 +59,9 @@ class Features(unittest.TestCase):
             scores, gone = [(0.9, 0.5, 20, 10), (0.3, 0.5, 20, 10), (0.9, 0.2, 20, 10), (1.0, 0.6, 20, 10)], []; b.teach, b.load, b.exam, b.forget = lambda d, o: (o, 60), lambda n, f: None, lambda n: scores.pop(0), gone.append
             for _ in range(4): b.run_once("a test")
             self.assertEqual([v["kept"] for v in b.state["versions"]], [True, False, False, True], b.status()); self.assertEqual((b.state["active"], gone), ("akshaj-helper:v4", ["akshaj-helper:v2", "akshaj-helper:v3", "akshaj-helper:v1"])); self.assertFalse(b.due(noon), "nothing new to learn")
+            real, quiet = helperbrain.HelperBrain.teach, helper_brain.QUIET; fake = os.path.join(tempfile.mkdtemp(), "stuck.py"); open(fake, "w").write("import time; time.sleep(60)"); popen = helper_brain.subprocess.Popen
+            helper_brain.python, helper_brain.QUIET, helper_brain.subprocess.Popen = lambda: sys.executable, 1, lambda cmd, **k: popen([sys.executable, fake], **k); b.teach = lambda d, o: real(b, d, o); t = time.time(); b.run_once("a stuck one"); helper_brain.subprocess.Popen, helper_brain.QUIET = popen, quiet
+            self.assertIn("got stuck", b.status()["last_error"]["text"]); self.assertLess(time.time() - t, 20)
             def broken(d, o): raise RuntimeError("no memory left")
             b.teach = broken; b.run_once("a test"); self.assertIn("no memory left", b.status()["last_error"]["text"]); self.assertEqual(b.state["active"], "akshaj-helper:v4"); self.assertFalse(b.busy); del Train.state["facts"][10:]; self.assertIn("at least 20", b.now())
         finally: helper_brain.python = tools

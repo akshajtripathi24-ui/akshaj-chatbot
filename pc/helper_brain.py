@@ -19,6 +19,7 @@ import urllib.request
 PROGRAMS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "programs")
 TOOLS = os.environ.get("HELPER_TOOLS") or os.path.join(PROGRAMS, "trainer")
 MODEL = "akshaj-helper"
+QUIET = 25 * 60                                                  # seconds without a word before it counts as stuck
 CHATML = '{{ range .Messages }}<|im_start|>{{ .Role }}\n{{ .Content }}<|im_end|>\n{{ end }}<|im_start|>assistant\n'
 MISSING = "the training tools aren't installed (run the setup command again and say yes to the helper brain)"
 ASK = re.compile(r"^\s*(?:/brain\b|(?:please\s+)?ask\s+(?:the|my|your)\s+helper\s+brain)\s*[:,]?\s*(.*)$", re.I | re.S)
@@ -30,6 +31,14 @@ def python():
         if os.path.exists(p) and all(glob.glob(os.path.join(TOOLS, "Lib", "site-packages", x)) or glob.glob(os.path.join(TOOLS, "lib", "python3*", "site-packages", x)) for x in ("torch", "peft", "transformers")):
             return p
     return None
+
+
+def end(p):
+    """Stops the training, with everything it started."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True)
+    else:
+        p.kill()
 
 
 def install():
@@ -92,10 +101,20 @@ def install():
         here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "helper_train.py")
         env = {k: v for k, v in os.environ.items() if k not in ("PYTHONHOME", "PYTHONPATH", "VIRTUAL_ENV")}
         log = open(os.path.join(out, "log.txt"), "w+", encoding="utf-8", errors="replace")
-        p = subprocess.Popen([python(), "-X", "utf8", here, facts, out, TOOLS], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log, env=env, **flags)
-        self.job, last = p, {}
+        p = subprocess.Popen([python(), "-X", "utf8", here, facts, out, TOOLS, str(os.getpid())], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=log, env=env, **flags)
+        self.job, last, heard, stuck = p, {}, [time.time()], []
+
+        def watch():                                             # (a stuck training is stopped, or it would say "training" forever)
+            while p.poll() is None:
+                if time.time() - heard[0] > QUIET:
+                    stuck.append(True)
+                    end(p)
+                    return
+                time.sleep(2)
+        threading.Thread(target=watch, daemon=True).start()
         try:
             for line in p.stdout:
+                heard[0] = time.time()
                 try:
                     last = json.loads(line)
                 except ValueError:
@@ -106,10 +125,12 @@ def install():
             p.wait(timeout=60)
         finally:
             if p.poll() is None:
-                p.kill()
+                end(p)
             log.seek(0)
             said = log.read()[-300:]
             log.close()
+        if stuck:
+            raise RuntimeError("the training got stuck, so it was stopped")
         if last.get("state") != "done":
             raise RuntimeError(last.get("error") or "the training stopped early. " + said.strip()[-200:])
         return os.path.join(out, "helper-brain.gguf"), last["seconds"]
