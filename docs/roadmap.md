@@ -34,11 +34,13 @@ What's being built, in order. Each work session takes the next open item, builds
 - [x] PC: circuit boards with KiCad, with factory files, a schematic and a 3D view
 - [x] PC: photo questions, tested with a real vision model
 - [x] PC: type @ in a chat to pick a connector
+- [x] PC: edit files on GitHub, changing only the lines you ask about
 
 ## Next
+Akshaj said on Dec 30 2026 to work on the PC version only for now. Leave the website and the Pi alone (their own build pages can still be updated).
+
 - [ ] PC: move more features from "should work" to "tested on Windows"
 - [ ] PC: train the helper brain on the PC itself
-- [ ] PC: edit files on GitHub well (right now the model has to rewrite the whole file, so long files are a problem)
 - [ ] Website: use skills there too
 - [ ] Website: hands-free voice conversations
 - [ ] Website: timers, to-do lists and reminders

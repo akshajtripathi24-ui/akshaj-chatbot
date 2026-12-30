@@ -207,6 +207,27 @@ class SignedIn:
             return t["access"]
 
 
+def whole_answers(self, name, arguments):
+    """The Pi's client cuts a file to its first 500 characters. This gives the file's text, up to about 3 pages."""
+    r = self.rpc("tools/call", {"name": name, "arguments": arguments or {}})
+    parts = []
+    for c in r.get("content", []):
+        res = c.get("resource") or {}
+        if c.get("type") == "text":
+            parts.append(c["text"])
+        elif c.get("type") == "resource":
+            parts.append(res["text"] if "text" in res else "[a file that isn't text]")
+        elif c.get("type") in ("image", "audio"):
+            parts.append("[%s]" % c["type"])
+    if not parts and r.get("structuredContent") is not None:
+        parts.append(json.dumps(r["structuredContent"]))
+    text = "\n".join(parts)
+    return {"text": text[:12000] + ("\n[cut here: %d more characters]" % (len(text) - 12000) if len(text) > 12000 else ""), "error": bool(r.get("isError"))}
+
+
+mcpclient.Client.call = whole_answers
+
+
 class OnlineClient(mcpclient.Client):
     """An MCP server that you signed in to."""
     def __init__(self, url, signed_in, timeout=30):
