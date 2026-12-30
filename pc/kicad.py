@@ -14,6 +14,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MISSING = "Circuit boards need KiCad, which is free. Run the setup command again and say yes to circuit boards."
 
 
+def newer_parts(footprints):
+    """KiCad 10 has no "bornier" terminal. This is the Phoenix part that the parts list already names."""
+    import pcb
+    new = "TerminalBlock_Phoenix", "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+    if os.path.exists(os.path.join(footprints, new[0] + ".pretty", new[1] + ".kicad_mod")):
+        pcb.PARTS["terminal"] = new + pcb.PARTS["terminal"][2:]
+
+
 def find():
     """(KiCad's Python, kicad-cli, its footprints), or None."""
     if os.name != "nt":
@@ -29,7 +37,7 @@ def find():
     return None
 
 
-def ask(module, name, *args, timeout=420):
+def ask(module, name, *args, timeout=int(os.environ.get("KICAD_TIMEOUT") or 420)):
     """Runs one function of the Pi's code inside KiCad's Python."""
     got = find()
     if not got:
@@ -43,7 +51,9 @@ def ask(module, name, *args, timeout=420):
             pickle.dump((module, name, args), f, 4)
         try:
             r = subprocess.run([python, "-X", "utf8", os.path.abspath(__file__), job, answer], capture_output=True, timeout=timeout, env=env, cwd=d)
-        except subprocess.TimeoutExpired:
+        except subprocess.TimeoutExpired as e:
+            if os.environ.get("KICAD_TRACE"):
+                print((e.stderr or b"").decode("utf-8", "ignore")[-3000:], flush=True)
             raise ValueError("KiCad took too long, so I stopped it. Try a simpler board.")
         if not os.path.exists(answer):
             raise RuntimeError("KiCad stopped: " + (r.stderr or r.stdout).decode("utf-8", "ignore")[-400:])
@@ -73,8 +83,15 @@ def install():
 def newer_kicad():
     """The Pi has KiCad 7. Newer ones renamed a few things that its code uses."""
     import pcbnew as P
-    if not hasattr(P, "EDA_UNITS_MILLIMETRES"):
-        P.EDA_UNITS_MILLIMETRES = getattr(P, "EDA_UNITS_MM", 1)
+    if hasattr(P, "EDA_UNITS_MILLIMETRES"):
+        return
+    P.EDA_UNITS_MILLIMETRES = getattr(P, "EDA_UNITS_MM", 1)
+
+    def report(board, path, units, everything):                  # (the old one hangs in KiCad 10. This writes the same report.)
+        r = subprocess.run(["kicad-cli", "pcb", "drc", "--output", path, "--format", "report", "--units", "mm", "--severity-all", board.GetFileName()], capture_output=True, text=True, timeout=120)
+        if not os.path.exists(path):
+            raise RuntimeError("KiCad's check didn't run: " + (r.stderr or r.stdout)[-300:])
+    P.WriteDRCReport = report
 
 
 def inside(job, answer):
@@ -82,9 +99,13 @@ def inside(job, answer):
     with open(job, "rb") as f:
         module, name, args = pickle.load(f)
     sys.path[:0] = [os.path.join(HERE, "brain")]
+    if os.environ.get("KICAD_TRACE"):
+        import faulthandler
+        faulthandler.dump_traceback_later(int(os.environ["KICAD_TRACE"]))
     try:
         newer_kicad()
         import pcb
+        newer_parts(pcb.FP)
         pcb.connections_pdf = lambda *a: None                    # already made by the app
         out = True, getattr(__import__(module), name)(*args)
     except Exception as e:
