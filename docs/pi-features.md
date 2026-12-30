@@ -2,8 +2,8 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 128 | A test uses it on a real Windows computer |
-| Should work | 543 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Tested on Windows | 149 | A test uses it on a real Windows computer |
+| Should work | 522 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
 | Needs a program | 11 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
@@ -220,10 +220,10 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 184 | Markdown rendering | Should work |
 | 185 | Math rendering | Should work |
 | 186 | Code highlighting for Python, Arduino C++, JavaScript and more | Should work |
-| 187 | Run code button | Should work |
-| 188 | Styles | Should work |
+| 187 | Run code button | Tested on Windows |
+| 188 | Styles | Tested on Windows |
 | 189 | Your own style | Should work |
-| 190 | Response length slider | Should work |
+| 190 | Response length slider | Tested on Windows |
 | 191 | Explain like I'm 10 / like a teacher / like an expert buttons | Should work |
 | 192 | Continue button when an answer gets cut off | Should work |
 | 193 | Starred chats at the top of the list | Tested on Windows |
@@ -232,7 +232,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 196 | Search inside a chat | Should work |
 | 197 | Search all chats by words in messages, not just titles | Tested on Windows |
 | 198 | Share a chat as a read-only link on your home network | Off on purpose |
-| 199 | Export to PDF, besides Markdown | Should work |
+| 199 | Export to PDF, besides Markdown | Tested on Windows |
 | 200 | Print-friendly view | Should work |
 | 201 | Message timestamps | Should work |
 | 202 | Word and token counter | Should work |
@@ -243,7 +243,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 207 | Summarize this chat | Should work |
 | 208 | Turn a chat into notes or flashcards | Should work |
 | 209 | Quiz me on what we talked about | Should work |
-| 210 | Study mode | Should work |
+| 210 | Study mode | Tested on Windows |
 | 211 | Homework helper mode that explains steps instead of just giving answers | Should work |
 | 212 | Brainstorm mode | Should work |
 | 213 | Debate mode | Should work |
@@ -262,7 +262,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 226 | Feedback notes | Should work |
 | 227 | Model picker | Should work |
 | 228 | Temperature control in settings for advanced users | Should work |
-| 229 | System prompt editor for advanced users | Should work |
+| 229 | System prompt editor for advanced users | Tested on Windows |
 | 230 | Chat templates | Should work |
 | 231 | Welcome screen with example questions | Should work |
 | 232 | Daily fact on the welcome screen, checked from Wikipedia | Should work |
@@ -363,7 +363,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 312 | Your project pages as a knowledge source | Should work |
 | 313 | Your build logs as a knowledge source ("how did I fix the servo stutter?") | Should work |
 | 314 | Your Robotics Decoded scripts as a knowledge source | Should work |
-| 315 | Knowledge base editor | Should work |
+| 315 | Knowledge base editor | Tested on Windows |
 | 316 | Local search index for fast lookups | Should work |
 | 317 | Lookup cache with expiry dates | Should work |
 | 318 | Source previews on hover | Should work |
@@ -383,15 +383,15 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 327 | Edit or delete any memory | Should work |
 | 328 | "Remember this" command | Tested on Windows |
 | 329 | "Forget this" command | Tested on Windows |
-| 330 | Memory on/off switch | Should work |
-| 331 | Incognito chat | Should work |
+| 330 | Memory on/off switch | Tested on Windows |
+| 331 | Incognito chat | Tested on Windows |
 | 332 | Remembers your projects (with permission) to give better robotics help | Should work |
 | 333 | Remembers your level in math and coding | Should work |
-| 334 | Remembers your favorite style and answer length | Should work |
-| 335 | Custom instructions ("always explain with examples") | Should work |
-| 336 | Name and nickname it calls you | Should work |
-| 337 | Pronoun setting | Should work |
-| 338 | Interests list for better examples | Should work |
+| 334 | Remembers your favorite style and answer length | Tested on Windows |
+| 335 | Custom instructions ("always explain with examples") | Tested on Windows |
+| 336 | Name and nickname it calls you | Tested on Windows |
+| 337 | Pronoun setting | Tested on Windows |
+| 338 | Interests list for better examples | Tested on Windows |
 | 339 | Memory search | Should work |
 | 340 | Memory sources | Should work |
 | 341 | Memory expiry for old, unused memories | Should work |
@@ -410,7 +410,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | | Feature | On a PC |
 |---|---|---|
 | 351 | Projects | Tested on Windows |
-| 352 | Project knowledge | Should work |
+| 352 | Project knowledge | Tested on Windows |
 | 353 | Project instructions | Tested on Windows |
 | 354 | Artifacts panel | Should work |
 | 355 | Live HTML preview | Should work |
@@ -466,7 +466,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 |---|---|---|
 | 396 | New design that looks like a real AI app | Should work |
 | 397 | Dark mode and light mode | Should work |
-| 398 | Your own name and logo for the AI (you pick the name) | Should work |
+| 398 | Your own name and logo for the AI (you pick the name) | Tested on Windows |
 | 399 | Smooth typing animation | Should work |
 | 400 | Sidebar that collapses | Should work |
 | 401 | Phone-friendly layout, checked on many screen sizes | Should work |
@@ -528,7 +528,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 452 | Speed stats (tokens per second) | Should work |
 | 453 | System requirements page | Should work |
 | 454 | Install script for another Pi 5 | Needs a Pi |
-| 455 | Backup and restore everything | Should work |
+| 455 | Backup and restore everything | Tested on Windows |
 | 456 | Update button | Needs a Pi |
 | 457 | Your other projects can use it (smart home, LitterBot) | Should work |
 | 458 | Demo mode for showing it in a video | Should work |
@@ -628,7 +628,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 532 | Edit a file you uploaded and get the changed version back | Should work |
 | 533 | Fill in a template (your own .docx or .xlsx) with new content | Should work |
 | 534 | Convert files (CSV to Excel, Markdown to Word, Word to PDF) | Tested on Windows |
-| 535 | "Make this a file" on any answer | Should work |
+| 535 | "Make this a file" on any answer | Tested on Windows |
 | 536 | 3D models (STL) you can 3D print | Tested on Windows |
 | 537 | OpenSCAD source (.scad) you can download and change yourself | Tested on Windows |
 | 538 | More 3D formats | Tested on Windows |
@@ -695,7 +695,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 599 | SVG drawings | Should work |
 | 600 | Mermaid diagrams | Should work |
 | 601 | AI-powered artifacts | Should work |
-| 602 | Artifacts that save their data between visits | Should work |
+| 602 | Artifacts that save their data between visits | Tested on Windows |
 | 603 | Publish an artifact as its own page on your home network | Off on purpose |
 | 604 | Remix | Off on purpose |
 | 605 | "Try fixing" button when an artifact's preview shows an error | Should work |
@@ -739,7 +739,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 643 | Pi AI as an MCP client | Tested on Windows |
 | 644 | Permission prompts for connectors | Should work |
 | 645 | Connectors page to turn each one on or off | Should work |
-| 646 | Skills | Should work |
+| 646 | Skills | Tested on Windows |
 | 647 | Skill creator | Should work |
 | 648 | Built-in skills for Word, Excel, slides and PDF | Should work |
 | 649 | Skills page to switch them on and off | Should work |
@@ -751,7 +751,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 655 | Diff view of every change it made | Should work |
 | 656 | Checkpoints | Should work |
 | 657 | Project notes file (like CLAUDE.md) it reads at the start of every project chat | Should work |
-| 658 | Your own slash commands | Should work |
+| 658 | Your own slash commands | Tested on Windows |
 | 659 | Hooks | Should work |
 | 660 | Helpers (subagents): a big job is split into smaller jobs that run one after another | Should work |
 | 661 | Background tasks with a notification when they're done | Should work |

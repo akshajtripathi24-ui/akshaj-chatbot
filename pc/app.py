@@ -276,6 +276,7 @@ def install():
     import kicad
     import seeing
     import everyday
+    import private
     import connect
     import identity
     import more_skills
@@ -286,6 +287,7 @@ def install():
     kicad.install()
     seeing.install()
     everyday.install()
+    private.install()
     identity.install()
     more_skills.install()
     import makefiles                                            # new files say who really made them

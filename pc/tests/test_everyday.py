@@ -17,12 +17,14 @@ def sample(schema):
 
 
 class Model(http.server.BaseHTTPRequestHandler):
-    """Says the same thing every time. If an answer is right, the app worked it out."""
+    """Says the same thing every time. If an answer is right, the app worked it out. seen: everything it was told."""
+    seen = []
     def log_message(self, *a): pass
     def out(self, *rows): self.send_response(200); self.end_headers(); self.wfile.write("\n".join(map(json.dumps, rows)).encode())
     def do_GET(self): self.out({"version": "0", "models": [{"name": "test:latest"}]})
     def do_POST(self):
         b = json.loads(self.rfile.read(int(self.headers["Content-Length"])) or b"{}"); say = "This is the pretend model."
+        if "messages" in b: Model.seen.append("\n".join(str(m.get("content")) for m in b["messages"]))
         if self.path == "/api/show": return self.out({"capabilities": ["completion"]})
         if self.path == "/api/generate": return self.out({"response": say})
         if isinstance(b.get("format"), dict): say = json.dumps(sample(b["format"]))
