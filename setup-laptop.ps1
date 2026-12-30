@@ -203,7 +203,7 @@
             $programs = Join-Path $folder "programs"
             Add-Program "https://github.com/openscad/openscad/releases/download/openscad-2021.01/OpenSCAD-2021.01-x86-64.zip" "openscad.com" "$programs\openscad"
             $release = Invoke-RestMethod "https://api.github.com/repos/prusa3d/PrusaSlicer/releases/latest" -Headers @{ "User-Agent" = "akshaj-chatbot" }
-            $zip = $release.assets | Where-Object { $_.name -match "win.*64.*\.zip$" -and $_.name -notmatch "arm|symbols|pdb" } | Select-Object -First 1
+            $zip = $release.assets | Where-Object { $_.name -match "^PrusaSlicer-[\d.]+(-win64)?\.zip$" } | Select-Object -First 1
             if ($env:AKSHAJ_CHATBOT_TEST) { Write-Host "Slicer $($release.tag_name): $($release.assets.name -join ', ')`nChosen: $($zip.name) $([math]::Round($zip.size / 1MB)) MB" }
             if ($zip) { Add-Program $zip.browser_download_url "prusa-slicer-console.exe" "$programs\slicer" }
             else { Write-Host "PrusaSlicer has no Windows zip right now, so print files (G-code) are left out. Everything else in 3D works." -ForegroundColor Yellow }
