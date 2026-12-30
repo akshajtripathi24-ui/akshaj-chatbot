@@ -31,6 +31,7 @@ What's being built, in order. Each work session takes the next open item, builds
 - [x] A full bug check that clicks through everything, on GitHub too
 
 ## Next
+- [ ] PC: connect two or more Google accounts at once, like school and personal (Akshaj asked, Dec 30 2026). Each gets its own @name, and connecting one never replaces another
 - [ ] PC: document converting (Pandoc)
 - [ ] PC: circuit boards (KiCad)
 - [ ] PC: try photo questions with a real vision model (sending them to Ollama is built and tested with a pretend one)
