@@ -1,5 +1,5 @@
 """Asks a real vision model about pictures, through the whole app: python see_real.py <ollama model>. It runs a fresh copy."""
-import http.cookiejar, io, json, os, shutil, subprocess, sys, tempfile, time, urllib.request
+import http.cookiejar, io, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.request
 from PIL import Image, ImageDraw, ImageFont
 PC = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); U = "http://localhost:8796"; home = tempfile.mkdtemp(); pc = os.path.join(home, "pc")
 shutil.copytree(PC, pc, ignore=shutil.ignore_patterns("data", "__pycache__", "config.json")); json.dump({"model": sys.argv[1], "math_paused": True}, open(os.path.join(pc, "brain", "config.json"), "w"))
@@ -28,7 +28,7 @@ try:
         while time.time() - t < 150:
             time.sleep(1); s = call("/api/chat?id=%s" % cid)
             if not s.get("busy"): m = s["chat"]["messages"][-1]; a = (m.get("answers") or [{}])[-1]; break
-        said = a.get("a") or str(m.get("error") if a == {} and "m" in globals() else ""); good = all(w in said.lower().replace("\u00b1 ", "\u00b1").replace("\u00b13", "3 -3") for w in want) and (bool(a.get("read_text")) or not want[0].strip("-").isdigit()); ok += good
+        said = a.get("a") or str(m.get("error") if a == {} and "m" in globals() else ""); good = all(w in re.sub(r"(?<=\d),(?=\d{3})", "", said.lower()).replace("\u00b1 ", "\u00b1").replace("\u00b13", "3 -3") for w in want) and (bool(a.get("read_text")) or not want[0].strip("-").isdigit()); ok += good
         print("%s %3ds %s | %s | seen=%s read=%r\n     %s" % ("ok  " if good else "MISS", time.time() - t, name, q, a.get("seen"), a.get("read_text"), " ".join(said.split())[:260]), flush=True)
 finally:
     subprocess.run(["taskkill", "/F", "/T", "/PID", str(app.pid)], capture_output=True) if os.name == "nt" else app.kill(); shutil.rmtree(home, ignore_errors=True)
