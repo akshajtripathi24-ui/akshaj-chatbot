@@ -103,6 +103,8 @@ def install():
         if "```" in (q or "") or re.match(r"\s*(?:graph|plot)\b", q or "", re.I):       # code isn't an equation, and a graph is a picture
             return None
         p = problem(q, *a, **kw)
+        if p and p[0] == "arithmetic" and re.search(r"\b[a-z]\s*(?:\^|\u00b2)|\d\s*[xyzn]\b", q or ""):          # "2 + 3" isn't the answer to anything about x^2 + 3x + 5
+            return None
         return None if p and "math I can read" in str(p[2]) else p                       # (it showed "that isn't math I can read" as a checked answer)
 
     def found(q, *a, **kw):

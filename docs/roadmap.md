@@ -8,7 +8,7 @@ What's being built, in order. Each work session takes the next open item, builds
   0. `bash tools/check.sh <python>` runs 1 to 4 and stops at the first failure. Only push when it says "Everything passed."
   1. `npm test`
   2. `node tests/browser/website.mjs`: clicks through the whole website
-  3. `python pc/tests/test_pc.py`, `test_features.py`, `test_connect_chat.py`, `test_convert.py`, `test_workshop.py`, `test_everyday.py`, `test_accounts.py` and `test_personal.py`
+  3. `python pc/tests/test_pc.py`, `test_features.py`, `test_connect_chat.py`, `test_convert.py`, `test_workshop.py`, `test_school.py`, `test_everyday.py`, `test_accounts.py` and `test_personal.py`
   4. `node tests/browser/pc.mjs <python>`: makes an account and opens every page, on a computer and a phone
   5. Look at screenshots of what changed, and add a check for the new feature and for every bug found.
 - The GitHub tests (Windows too) must pass after it. If they fail, fix that first.
@@ -44,7 +44,7 @@ Akshaj said on Dec 30 2026 to work on the PC version only for now. Leave the web
 - [ ] Website: use skills there too
 - [ ] Website: hands-free voice conversations
 - [ ] Website: timers, to-do lists and reminders
-- [ ] PC: the 500 extra features, in tested groups of 10 to 30, listed in `docs/extra-features.md` (30 done: electronics and robots). Next groups: school (grades, essays, study), video making, everyday life, coding helpers, science
+- [ ] PC: the 500 extra features, in tested groups of 10 to 30, listed in `docs/extra-features.md` (65 done: electronics and robots, school). `python tools/extra_list.py` writes the list from the tests. Next groups: video making, everyday life, coding helpers, science
 
 ## Needs Akshaj
 - Switch on Google and email sign-in for the website: [the steps](accounts.md)

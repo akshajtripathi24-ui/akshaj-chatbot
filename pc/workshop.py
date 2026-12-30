@@ -432,11 +432,18 @@ def answer(q):
     return None
 
 
-def install():
+def plug(answers):
+    """Adds a group of exact tools to the chat. They look first, before the math engine sees a sum in the question."""
+    import mathengine
     import moretools
     import tools
-    moretools.DIRECT.add("workshop")
-    import mathengine
+    moretools.DIRECT.add("workshop")                             # (shown exactly as it is, not put into words by the AI)
     find, problem = tools.find, mathengine.find_problem
-    tools.find = lambda q, *a, **kw: answer(q) or find(q, *a, **kw)
-    mathengine.find_problem = lambda q, *a, **kw: None if answer(q) else problem(q, *a, **kw)      # (the math engine looks first, and saw sums in them)
+    tools.find = lambda q, *a, **kw: answers(q) or find(q, *a, **kw)
+    mathengine.find_problem = lambda q, *a, **kw: None if answers(q) else problem(q, *a, **kw)
+
+
+def install():
+    import school
+    plug(answer)
+    plug(school.answer)
