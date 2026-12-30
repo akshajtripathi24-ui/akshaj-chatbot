@@ -4,24 +4,17 @@ permissions: { contents: read }
 jobs:
   kicad:
     runs-on: windows-latest
-    timeout-minutes: 12
-    env: { GH_TOKEN: "${{ github.token }}", KICAD_TRACE: "30", KICAD_TIMEOUT: "45" }
+    timeout-minutes: 20
+    env: { GH_TOKEN: "${{ github.token }}", KICAD_TRACE: "30", KICAD_TIMEOUT: "60", AKSHAJ_CHATBOT_TEST: boards, AKSHAJ_CHATBOT_SOURCE: "${{ github.workspace }}" }
     steps:
       - uses: actions/checkout@v4
-      - name: Install it
+      - name: Set it up
         shell: powershell
         run: |
-          $r = gh api repos/KiCad/kicad-source-mirror/releases/latest | ConvertFrom-Json
-          $a = $r.assets | Where-Object { $_.name -match "x86_64.*\.exe$" -and $_.name -notmatch "lite|debug|pdb" } | Select-Object -First 1
-          "Chosen: $($a.name)"; $t = Get-Date
-          curl.exe -sSL -o k.exe $a.browser_download_url; "Downloaded in $(((Get-Date) - $t).TotalSeconds) s"; $t = Get-Date
-          $p = Start-Process .\k.exe -ArgumentList "/S", "/currentuser" -PassThru; if (-not $p.WaitForExit(900000)) { "too slow" }
-          "Installed in $(((Get-Date) - $t).TotalSeconds) s, code $($p.ExitCode)"
-          foreach ($d in "$env:ProgramFiles\KiCad", "$env:LOCALAPPDATA\Programs\KiCad") { if (Test-Path $d) { $d; Get-ChildItem $d; "{0:N0} MB" -f ((Get-ChildItem $d -Recurse -File | Measure-Object Length -Sum).Sum / 1MB); foreach ($x in Get-ChildItem "$d\*\share\kicad", "$d\*") { "$($x.FullName) {0:N0} MB" -f ((Get-ChildItem $x.FullName -Recurse -File | Measure-Object Length -Sum).Sum / 1MB) } } }
-      - name: Make boards
+          Get-Content setup-laptop.ps1 -Raw | iex
+          if (-not (Test-Path "$([Environment]::GetFolderPath('Desktop'))\Akshaj Chatbot.lnk")) { throw "The setup didn't finish" }
+      - name: Design boards
         shell: powershell
         run: |
-          & "$env:LOCALAPPDATA\Programs\KiCad\10.0\bin\python.exe" -c "import pcbnew as P, sys; print(sys.version); print([x for x in dir(P) if 'EDA_UNITS' in x or 'DRCReport' in x or x.startswith('SHAPE_T') or 'DRCE_LIB' in x or 'PAD_ATTRIB' in x or 'ISLAND' in x or 'ZONE_CONN' in x])"
-          python -m pip install -q -r pc/requirements.txt
-          python -X utf8 pc/tests/make_board.py
+          & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\make_board.py"
           if ($LASTEXITCODE) { exit 1 }

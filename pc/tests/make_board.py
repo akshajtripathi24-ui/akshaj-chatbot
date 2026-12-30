@@ -24,6 +24,17 @@ class Boards(unittest.TestCase):
             t = pcbextra.board_3d(os.path.join(d, r["files"]["pcb"]), b, d, "x"); self.assertTrue(t["stl"]); self.assertTrue(t["step"], t); self.assertGreater(os.path.getsize(os.path.join(d, t["step"])), 5000); checks = [p["check"] for p in pcbextra.parts(b, os.path.join(d, r["files"]["pcb"]))]; self.assertTrue(checks and all(c and c["ok"] for c in checks), checks)
             if os.environ.get("KEEP"): import shutil; shutil.copytree(d, os.environ["KEEP"], dirs_exist_ok=True)
 
+    def test_a_bad_board_is_caught(self):
+        """KiCad's check has to find real problems, or "0 errors" means nothing."""
+        import re
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
+            r = pcb.make(pcb.from_request(ASK[0]), d); path = os.path.join(d, r["files"]["pcb"]); good = open(path, encoding="utf-8").read(); net = re.search(r"\(segment.*?(\(net [^)]*\))", good, re.S)[1]
+            def check(text):
+                with open(path, "w", encoding="utf-8") as f: f.write(text)
+                return kicad.ask("pcb", "check", path, d)
+            w, h = r["size_mm"]; short = check(good.rstrip()[:-1] + '(segment (start 2 %g) (end %g %g) (width 1) (layer "F.Cu") %s))' % (h / 2, w - 2, h / 2, net)); print("shorted:", short["drc_errors"], short["drc_lines"][:3]); self.assertGreater(short["drc_errors"], 0)
+            cut = check(re.sub(r"\n\s*\(segment(?:[^()]|\([^()]*\))*\)", "", good)); print("cut:", cut["unconnected"]); self.assertGreater(cut["unconnected"], 0)
+
     def test_a_mistake_is_explained(self):
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d, self.assertRaises(ValueError): b = pcb.from_request(ASK[0]); b["parts"][0] = {**b["parts"][0], "kind": "header", "pins": 999}; pcb.make(b, d)
 
