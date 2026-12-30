@@ -37,7 +37,7 @@
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = []; while (w.nextNode()) list.push(w.currentNode); list.forEach(swap);
     for (const e of [root, ...root.querySelectorAll("[title], [placeholder], [aria-label]")]) for (const a of ["title", "placeholder", "aria-label"]) { const v = e.getAttribute?.(a); if (v && HAS.test(v)) e.setAttribute(a, strip(v)); }
   }
-  const $ = (id) => document.getElementById(id);
+  const $ = (id) => document.getElementById(id), real = window.fetch;
   tidy(document.body); document.title = strip(document.title);
   new MutationObserver((all) => { for (const m of all) { if (m.type === "characterData") swap(m.target); else m.addedNodes.forEach(tidy); } }).observe(document.body, { childList: true, subtree: true, characterData: true });
 
@@ -81,8 +81,35 @@
     const b = e.target.closest("[data-choice]"), t = b?.dataset.choice.replace(EMOJI, "").trim(); if (!b || !/^(?:yes\b|no\b|cancel|run it|apply|@)/i.test(t)) return;
     e.stopPropagation(); b.closest(".choices").querySelectorAll("button").forEach((x) => (x.disabled = true)); $("chatin").value = t; sendChat(false);
   }, true);
+  // Type @ to pick one of your connectors.
+  const say = $("chatin"), slash = $("slashmenu");
+  if (say && slash) {
+    const box = document.createElement("div"); box.id = "skin-at"; box.className = "hide"; box.setAttribute("role", "listbox"); box.setAttribute("aria-label", "Connectors"); slash.after(box);
+    let mine = null, asked = 0, at = 0; const open = () => !box.classList.contains("hide"), close = () => { box.classList.add("hide"); say.removeAttribute("aria-activedescendant"); };
+    const typed = () => say.value.slice(0, say.selectionStart).match(/(?:^|\s)@([\w-]*)$/), mark = () => [...box.children].forEach((b, i) => { b.setAttribute("aria-selected", String(i === at)); if (i === at) { say.setAttribute("aria-activedescendant", b.id); b.scrollIntoView({ block: "nearest" }); } });
+    const pick = (b) => {
+      if (!b) return; if (!b.dataset.name) { location.href = "/connect"; return; }
+      const end = say.selectionStart, start = end - typed()[1].length, rest = say.value.slice(end).replace(/^ /, ""); say.value = say.value.slice(0, start) + b.dataset.name + " " + rest; const p = start + b.dataset.name.length + 1; close(); say.focus(); say.setSelectionRange(p, p); growBox();
+    };
+    const show = async () => {
+      if (!typed()) return close();
+      if (!mine || Date.now() - asked > 20000) { asked = Date.now(); try { const r = await real("/connect/api", { method: "POST", headers: { "Content-Type": "application/json" }, body: '{"action":"list"}' }); mine = r.ok ? (await r.json()).servers : null; } catch { mine = null; } }
+      const m = typed(); if (!m || !mine) return close();         // (only the owner has connectors)
+      const word = m[1].toLowerCase(), fit = mine.filter((s) => s.name.includes(word)); if (word && !fit.length) return close();
+      box.replaceChildren(...[...fit.map((s) => [s.name, "@" + s.name, s.email || `${s.tools} ${s.tools === 1 ? "tool" : "tools"}`]), ...(word ? [] : [["", mine.length ? "Add a connector" : "Connect GitHub, Google and more", ""]])].map(([name, title, more], i) => {
+        const b = document.createElement("button"), t = document.createElement("b"), d = document.createElement("small"); b.type = "button"; b.id = "skin-at-" + i; b.tabIndex = -1; b.dataset.name = name; b.setAttribute("role", "option"); t.textContent = title; d.textContent = more; b.append(icon(name ? "plug" : "plus"), t, d);
+        b.onmousedown = (e) => e.preventDefault(); b.onclick = () => pick(b); return b;
+      })); at = 0; box.classList.remove("hide"); mark();
+    };
+    say.addEventListener("input", show); say.addEventListener("click", show); say.addEventListener("blur", () => setTimeout(close, 150));
+    document.addEventListener("keydown", (e) => {
+      if (!open() || e.target !== say || e.isComposing) return; const n = box.children.length;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { at = (at + (e.key === "ArrowDown" ? 1 : n - 1)) % n; mark(); } else if (e.key === "Enter" || e.key === "Tab") pick(box.children[at]); else if (e.key === "Escape") close(); else return;
+      e.preventDefault(); e.stopPropagation();
+    }, true);
+  }
   // This computer can't send emails until that's set up, so the page shows the sign-in code (see CODES in app.py).
-  const real = window.fetch; window.fetch = async (...a) => {
+  window.fetch = async (...a) => {
     const r = await real(...a), u = String(a[0]?.url || a[0]).split("?")[0];
     if (r.ok && /\/api\/(auth|me)\//.test(u) && !/(guest|logout|device)$/.test(u)) { const { code } = await (await real("/pc/code")).json(); if (code) window.skinCode = code; }
     return r;
