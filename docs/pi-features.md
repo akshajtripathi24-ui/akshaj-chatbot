@@ -2,8 +2,8 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 96 | A test uses it on a real Windows computer |
-| Should work | 575 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Tested on Windows | 126 | A test uses it on a real Windows computer |
+| Should work | 545 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
 | Needs a program | 11 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
@@ -201,7 +201,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 170 | Drag and drop files into the chat | Should work |
 | 171 | Paste images straight from the clipboard | Should work |
 | 172 | File size and type check before uploading | Should work |
-| 173 | Files stay on the Pi, locked with your account's encryption | Should work |
+| 173 | Files stay on the Pi, locked with your account's encryption | Tested on Windows |
 | 174 | File library | Should work |
 | 175 | Camera button on phones to take a photo for the chat | Should work |
 | 176 | Webcam snapshot from the Pi camera, if one is connected | Needs a Pi |
@@ -214,8 +214,8 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 
 | | Feature | On a PC |
 |---|---|---|
-| 181 | Edit your message and get a new answer | Should work |
-| 182 | Branches | Should work |
+| 181 | Edit your message and get a new answer | Tested on Windows |
+| 182 | Branches | Tested on Windows |
 | 183 | Copy button on every answer and code block | Should work |
 | 184 | Markdown rendering | Should work |
 | 185 | Math rendering | Should work |
@@ -226,11 +226,11 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 190 | Response length slider | Should work |
 | 191 | Explain like I'm 10 / like a teacher / like an expert buttons | Should work |
 | 192 | Continue button when an answer gets cut off | Should work |
-| 193 | Starred chats at the top of the list | Should work |
-| 194 | Chat folders | Should work |
-| 195 | Pinned messages inside a chat | Should work |
+| 193 | Starred chats at the top of the list | Tested on Windows |
+| 194 | Chat folders | Tested on Windows |
+| 195 | Pinned messages inside a chat | Tested on Windows |
 | 196 | Search inside a chat | Should work |
-| 197 | Search all chats by words in messages, not just titles | Should work |
+| 197 | Search all chats by words in messages, not just titles | Tested on Windows |
 | 198 | Share a chat as a read-only link on your home network | Off on purpose |
 | 199 | Export to PDF, besides Markdown | Should work |
 | 200 | Print-friendly view | Should work |
@@ -258,7 +258,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 222 | Message queue | Should work |
 | 223 | Notifications when a long answer or picture is ready | Should work |
 | 224 | Read-aloud upgrade with better voices (see Voice) | Should work |
-| 225 | Emoji reactions on answers | Should work |
+| 225 | Emoji reactions on answers | Tested on Windows |
 | 226 | Feedback notes | Should work |
 | 227 | Model picker | Should work |
 | 228 | Temperature control in settings for advanced users | Should work |
@@ -379,10 +379,10 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 
 | | Feature | On a PC |
 |---|---|---|
-| 326 | Memory you can see | Should work |
+| 326 | Memory you can see | Tested on Windows |
 | 327 | Edit or delete any memory | Should work |
-| 328 | "Remember this" command | Should work |
-| 329 | "Forget this" command | Should work |
+| 328 | "Remember this" command | Tested on Windows |
+| 329 | "Forget this" command | Tested on Windows |
 | 330 | Memory on/off switch | Should work |
 | 331 | Incognito chat | Should work |
 | 332 | Remembers your projects (with permission) to give better robotics help | Should work |
@@ -409,9 +409,9 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 
 | | Feature | On a PC |
 |---|---|---|
-| 351 | Projects | Should work |
+| 351 | Projects | Tested on Windows |
 | 352 | Project knowledge | Should work |
-| 353 | Project instructions | Should work |
+| 353 | Project instructions | Tested on Windows |
 | 354 | Artifacts panel | Should work |
 | 355 | Live HTML preview | Should work |
 | 356 | Document artifacts | Should work |
@@ -508,16 +508,16 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 432 | Model card page | Should work |
 | 433 | Benchmarks page | Should work |
 | 434 | Changelog for every version | Should work |
-| 435 | Local API that other programs can call, in the same style as big AI APIs | Should work |
-| 436 | API keys for your own programs | Should work |
+| 435 | Local API that other programs can call, in the same style as big AI APIs | Tested on Windows |
+| 436 | API keys for your own programs | Tested on Windows |
 | 437 | API usage stats | Should work |
-| 438 | Python client to use it from code | Should work |
+| 438 | Python client to use it from code | Tested on Windows |
 | 439 | Command-line chat on the Pi | Should work |
-| 440 | Streaming API | Should work |
-| 441 | Tool-use API | Should work |
+| 440 | Streaming API | Tested on Windows |
+| 441 | Tool-use API | Tested on Windows |
 | 442 | Image API | Should work |
 | 443 | API docs page | Should work |
-| 444 | Rate limits so one program can't hog the Pi | Should work |
+| 444 | Rate limits so one program can't hog the Pi | Tested on Windows |
 | 445 | Status page | Should work |
 | 446 | Uptime stats | Should work |
 | 447 | Error reports page | Should work |
@@ -541,24 +541,24 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 |---|---|---|
 | 461 | Everything stays on the Pi | Should work |
 | 462 | No Google or Gemini | Should work |
-| 463 | Encrypted chats, files and memories (it already encrypts chats, and this extends it to everything) | Should work |
+| 463 | Encrypted chats, files and memories (it already encrypts chats, and this extends it to everything) | Tested on Windows |
 | 464 | Kid-safe filter on answers and pictures | Should work |
 | 465 | Harmful request refusals that are clear and kind | Tested on Windows |
 | 466 | Image safety checker (see C) | Should work |
 | 467 | No real-people images | Tested on Windows |
 | 468 | Private info guard | Should work |
-| 469 | Guest mode stays (nothing saved) | Should work |
+| 469 | Guest mode stays (nothing saved) | Tested on Windows |
 | 470 | Auto-lock after time away | Should work |
 | 471 | Login alerts for new devices | Should work |
-| 472 | Session list | Should work |
+| 472 | Session list | Tested on Windows |
 | 473 | Two-step verification stays and improves | Should work |
 | 474 | Password strength meter | Should work |
-| 475 | Delete my account and data button | Should work |
-| 476 | Download my data button | Should work |
+| 475 | Delete my account and data button | Tested on Windows |
+| 476 | Download my data button | Tested on Windows |
 | 477 | Home-network only by default, not open to the internet | Tested on Windows |
 | 478 | Safe code sandbox with no network or file access | Tested on Windows |
 | 479 | Prompt-injection guard | Should work |
-| 480 | Audit log of admin actions | Should work |
+| 480 | Audit log of admin actions | Tested on Windows |
 | 481 | Parent view, optional | Should work |
 | 482 | Time limits, optional | Should work |
 | 483 | Content report button | Should work |
@@ -773,14 +773,14 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 677 | Shared projects with other family accounts | Should work |
 | 678 | Roles | Should work |
 | 679 | Shared chats that others can continue in their own copy | Should work |
-| 680 | Messages API in the same style as the Claude API | Should work |
+| 680 | Messages API in the same style as the Claude API | Tested on Windows |
 | 681 | Prompt caching | Should work |
 | 682 | Batch requests that run overnight | Should work |
-| 683 | Structured outputs | Should work |
-| 684 | Count-tokens endpoint | Should work |
+| 683 | Structured outputs | Tested on Windows |
+| 684 | Count-tokens endpoint | Tested on Windows |
 | 685 | Citations in API answers | Should work |
-| 686 | Files API | Should work |
-| 687 | Tool use (function calling) with your own tools | Should work |
+| 686 | Files API | Tested on Windows |
+| 687 | Tool use (function calling) with your own tools | Tested on Windows |
 | 688 | Prompt workbench page to test prompts and settings | Should work |
 | 689 | Evaluations | Should work |
 | 690 | Python and JavaScript client examples | Should work |

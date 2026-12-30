@@ -95,13 +95,6 @@ def install():
         p = problem(q, *a, **kw)
         return None if p and "math I can read" in str(p[2]) else p                       # (it showed "that isn't math I can read" as a checked answer)
 
-    try:                                                         # short text became a "Micro QR", which crashed, and phones can't scan those
-        import segno
-        make = segno.make
-        segno.make = lambda content, *a, **kw: make(content, *a, **{"micro": False, **kw})
-    except ImportError:
-        pass
-
     def found(q, *a, **kw):
         if WIFI.search(q or "") and "WIFI:" not in q:
             code = wifi_code(q)

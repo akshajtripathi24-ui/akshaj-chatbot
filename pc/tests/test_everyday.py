@@ -4,6 +4,18 @@ import http.cookiejar, http.server, json, os, re, shutil, subprocess, sys, tempf
 PC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def sample(schema):
+    """The smallest answer that fits a JSON schema."""
+    if "const" in schema: return schema["const"]
+    for k in ("anyOf", "oneOf"):
+        if schema.get(k): return sample(schema[k][0])
+    if schema.get("enum"): return schema["enum"][0]
+    kind = schema.get("type")
+    if kind == "object": return {k: sample(v) for k, v in schema.get("properties", {}).items()}
+    if kind == "array": return [sample(schema.get("items", {})) for _ in range(schema.get("minItems", 1))]
+    return {"integer": 1, "number": 1.5, "boolean": True}.get(kind, "word")
+
+
 class Model(http.server.BaseHTTPRequestHandler):
     """Says the same thing every time. If an answer is right, the app worked it out."""
     def log_message(self, *a): pass
@@ -13,6 +25,7 @@ class Model(http.server.BaseHTTPRequestHandler):
         b = json.loads(self.rfile.read(int(self.headers["Content-Length"])) or b"{}"); say = "This is the pretend model."
         if self.path == "/api/show": return self.out({"capabilities": ["completion"]})
         if self.path == "/api/generate": return self.out({"response": say})
+        if isinstance(b.get("format"), dict): say = json.dumps(sample(b["format"]))
         if b.get("stream"): return self.out({"message": {"content": say}}, {"done": True, "eval_count": 5, "eval_duration": 10 ** 9})
         self.out({"message": {"content": say}})
 
@@ -23,11 +36,15 @@ class App:
         self.home = tempfile.mkdtemp(); pc = os.path.join(self.home, "pc"); shutil.copytree(PC, pc, ignore=shutil.ignore_patterns("data", "__pycache__", "config.json"))
         json.dump({"model": "test", "math_paused": True, "ollama_url": "http://127.0.0.1:%d" % self.model.server_port}, open(os.path.join(pc, "brain", "config.json"), "w"))
         self.log = open(os.path.join(self.home, "log.txt"), "w+", encoding="utf-8"); self.app = subprocess.Popen([sys.executable, "-X", "utf8", os.path.join(pc, "app.py"), "--no-open"], env={**os.environ, "SELF_PORT": str(port)}, stdout=self.log, stderr=self.log)
-        self.url = "http://localhost:%d" % port; self.web = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        self.url = "http://localhost:%d" % port; self.browser()
         for _ in range(90):
             try: self.call("/api/status"); break
             except OSError: time.sleep(0.5)
         self.call("/api/auth/guest", {})
+    def browser(self): self.web = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())); return self
+    def other(self):
+        """The same app, opened in another browser."""
+        import copy; return copy.copy(self).browser()
     def raw(self, path, data=None, **head): return self.web.open(urllib.request.Request(self.url + path, data, {"Content-Type": "application/json", **{k.replace("_", "-"): v for k, v in head.items()}}), timeout=60).read()
     def call(self, path, body=None, **head): return json.loads(self.raw(path, None if body is None else body if isinstance(body, bytes) else json.dumps(body).encode(), **head))
     def ask(self, q, files=(), chat=None):

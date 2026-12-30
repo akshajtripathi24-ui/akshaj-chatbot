@@ -6,7 +6,7 @@
 import re
 
 NAME = "Akshaj Chatbot"
-WHO = ("You are %s, an AI assistant. You are a computer program, not a person. Akshaj, a student engineer, set you up. Your brain is an open model called Qwen, "
+WHO = ("You are %s, an AI assistant. You are a computer program, not a person. A student engineer set you up. Your brain is an open model called Qwen, "
        "running on this computer. You are not ChatGPT, Claude, Gemini or any other assistant. Only talk about yourself if asked.\n")
 ABOUT = ("I'm %s, an AI assistant. Akshaj, the student engineer behind Akshaj Tech, set me up. My brain is an open model called Qwen, and I run right on this computer.")
 ASKED = re.compile(r"^\W*(?:hi|hello|hey)?[\s,!]*(?:(?:who|what) (?:exactly )?are you(?:,? (?:and )?who (?:made|created|built|trained) you)?|who (?:made|created|built|trained|owns) you|"
@@ -15,10 +15,13 @@ ASKED = re.compile(r"^\W*(?:hi|hello|hey)?[\s,!]*(?:(?:who|what) (?:exactly )?ar
 OTHERS = r"(?:Chat\s?GPT|GPT-?\d[\w.]*|Claude|Gemini|Google Bard|Bard|Copilot|Microsoft Copilot|Siri|Alexa|DeepSeek|Grok|Llama|Mistral|Qwen[\w.-]*|Tongyi Qianwen)"
 CLAIM = re.compile(r"((?:\bI(?:['’]m| am)|\b[Mm]y name(?:['’]s| is)|\b[Yy]ou can call me)\s+(?:called\s+|known as\s+)?\**)" + OTHERS +
                    r"\b(\**)((?:,? (?:an?|the) [^.,!?\n]{0,60}?)?,? (?:made|created|developed|built|trained|designed)(?: and \w+)? by [A-Z][\w&. ]{1,30}?(?=[.,!?\n]| and | to |$))?")
+# "I am Akshaj, an AI assistant" is wrong, but "My name is Akshaj" in a letter it writes for Akshaj is right
+SHORT = re.compile(r"((?:\bI(?:['\u2019]m| am)|\b[Mm]y name(?:['\u2019]s| is))\s+\**)Akshaj(\**)(?! Chatbot)(?=,? (?:and I(?:['\u2019]m| am) )?(?:an?|your|the) (?:[\w-]+ ){0,3}(?:AI|assistant|chatbot|language model|computer program)\b)")
 START = re.compile(r"(?:\bI(?:['’]m| am)?|\b[Mm]y(?: name(?:['’]s| is)?)?|\b[Yy]ou(?: can(?: call(?: me)?)?)?)\s*[^.!?\n]{0,110}$|\b(?:[Mm]|[Yy]o?)$")
 
 
 def correct(text, name=NAME):
+    text = SHORT.sub(lambda m: m[1] + name + m[2], text)
     return CLAIM.sub(lambda m: m[1] + name + m[2] + (re.sub(r",? (?:made|created|developed|built|trained|designed)(?: and \w+)? by .*$", "", m[3]) if m[3] else ""), text)
 
 
