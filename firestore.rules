@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each person can only reach their own accounts, and only after confirming their email.
+    match /users/{uid}/accounts/{id} {
+      function mine() { return request.auth != null && request.auth.uid == uid && request.auth.token.email_verified == true; }
+      allow read, delete: if mine();
+      allow create, update: if mine()
+        && request.resource.data.keys().hasOnly(['name', 'emoji', 'settings'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
+        && request.resource.data.emoji is string && request.resource.data.emoji.size() <= 16
+        && request.resource.data.settings is map && request.resource.data.settings.size() <= 20;
+    }
+  }
+}
