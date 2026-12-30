@@ -2,9 +2,9 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 32 | A test uses it on a real Windows computer |
+| Tested on Windows | 34 | A test uses it on a real Windows computer |
 | Should work | 622 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
-| Needs a program | 28 | The setup doesn't install that program yet |
+| Needs a program | 26 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
 
@@ -305,7 +305,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | | Feature | On a PC |
 |---|---|---|
 | 261 | Python sandbox | Tested on Windows |
-| 262 | Arduino code checker | Needs the Arduino compiler |
+| 262 | Arduino code checker | Tested on Windows |
 | 263 | Unit converter | Tested on Windows |
 | 264 | Currency converter, clearly marked with the date of the rate | Should work |
 | 265 | Timer and stopwatch | Should work |
@@ -680,7 +680,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 584 | More picture formats | Should work |
 | 585 | CAD files (STEP) for real engineering programs, made with CadQuery | Tested on Windows |
 | 586 | G-code for 3D printers | Tested on Windows |
-| 587 | Compiled Arduino firmware (.hex) made with arduino-cli, ready to upload | Needs the Arduino compiler |
+| 587 | Compiled Arduino firmware (.hex) made with arduino-cli, ready to upload | Tested on Windows |
 | 588 | Databases (SQLite .db) | Should work |
 | 589 | Diagram files | Should work |
 | 590 | "Turn this into any format": LibreOffice, Pandoc, ImageMagick and FFmpeg on the Pi convert between hundreds of formats | Needs Pandoc or LibreOffice |

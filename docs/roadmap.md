@@ -26,10 +26,11 @@ What's being built, in order. Each work session takes the next open item, builds
 - [x] PC: all 700 Pi features sorted by what works on a PC ([the list](pi-features.md))
 - [x] PC: dates, PDFs, photos, fonts and memory readings fixed for Windows
 - [x] PC: 3D models, STEP files for CAD programs, and print files (G-code)
+- [x] PC: Arduino sketches are checked and compiled for the Uno, Nano and Mega
+- [x] PC: it always knows its own name
 - [x] A full bug check that clicks through everything, on GitHub too
 
 ## Next
-- [ ] PC: Arduino compiling (arduino-cli)
 - [ ] PC: document converting (Pandoc)
 - [ ] PC: circuit boards (KiCad)
 - [ ] PC: try photo questions with a real vision model (sending them to Ollama is built and tested with a pretend one)
