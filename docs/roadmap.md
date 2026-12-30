@@ -8,7 +8,7 @@ What's being built, in order. Each work session takes the next open item, builds
   0. `bash tools/check.sh <python>` runs 1 to 4 and stops at the first failure. Only push when it says "Everything passed."
   1. `npm test`
   2. `node tests/browser/website.mjs`: clicks through the whole website
-  3. `python pc/tests/test_pc.py` and `python pc/tests/test_features.py`
+  3. `python pc/tests/test_pc.py`, `test_features.py` and `test_connect_chat.py`
   4. `node tests/browser/pc.mjs <python>`: makes an account and opens every page, on a computer and a phone
   5. Look at screenshots of what changed, and add a check for the new feature and for every bug found.
 - The GitHub tests (Windows too) must pass after it. If they fail, fix that first.
@@ -29,9 +29,9 @@ What's being built, in order. Each work session takes the next open item, builds
 - [x] PC: Arduino sketches are checked and compiled for the Uno, Nano and Mega
 - [x] PC: it always knows its own name
 - [x] A full bug check that clicks through everything, on GitHub too
+- [x] PC: two or more Google accounts, and connectors that work from plain requests, with no @ needed
 
 ## Next
-- [ ] PC: connect two or more Google accounts at once, like school and personal (Akshaj asked, Dec 30 2026). Each gets its own @name, and connecting one never replaces another
 - [ ] PC: document converting (Pandoc)
 - [ ] PC: circuit boards (KiCad)
 - [ ] PC: try photo questions with a real vision model (sending them to Ollama is built and tested with a pretend one)
@@ -46,3 +46,4 @@ What's being built, in order. Each work session takes the next open item, builds
 ## Needs Akshaj
 - Switch on Google and email sign-in for the website: [the steps](accounts.md)
 - Try the PC version on his own computer, and report anything that breaks
+- [ ] PC: edit files on GitHub well (right now the model has to rewrite the whole file, so long files are a problem)

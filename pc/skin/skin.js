@@ -76,6 +76,11 @@
     document.addEventListener("click", (e) => { if (!box.contains(e.target) || (e.target.closest("button") && !e.target.closest("#chatexport"))) show(false); }); document.addEventListener("keydown", (e) => { if (e.key === "Escape") show(false); });
   }
   const send = $("chatsend"), stop = $("chatstop"); if (send) send.replaceChildren(icon("up")); if (stop) stop.replaceChildren(icon("stop"));
+  // The Pi's page turns every choice into "What is ...?", which broke the buttons that say yes, no or pick an account.
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-choice]"), t = b?.dataset.choice.replace(EMOJI, "").trim(); if (!b || !/^(?:yes\b|no\b|cancel|run it|apply|@)/i.test(t)) return;
+    e.stopPropagation(); b.closest(".choices").querySelectorAll("button").forEach((x) => (x.disabled = true)); $("chatin").value = t; sendChat(false);
+  }, true);
   // This computer can't send emails until that's set up, so the page shows the sign-in code (see CODES in app.py).
   const real = window.fetch; window.fetch = async (...a) => {
     const r = await real(...a), u = String(a[0]?.url || a[0]).split("?")[0];

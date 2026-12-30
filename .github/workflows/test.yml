@@ -42,6 +42,8 @@ jobs:
         run: |
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_features.py"
           if ($LASTEXITCODE) { exit 1 }
+          & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_connect_chat.py"
+          if ($LASTEXITCODE) { exit 1 }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Click through the whole app in a real browser

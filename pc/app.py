@@ -265,11 +265,13 @@ def find_picture_engine():
 def install():
     """Adds the PC's parts to the Pi's server. Nothing in brain/ is changed."""
     import json
+    import autoconnect
     import connect
     import identity
     import more_skills
     import server
     connect_ollama()
+    autoconnect.install(server.PORT)
     identity.install()
     more_skills.install()
     import makefiles                                            # new files say who really made them

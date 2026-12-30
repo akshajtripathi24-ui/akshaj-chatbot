@@ -7,6 +7,7 @@ Kinds of connector:
 In a chat, write @name and what you want. Tools that only read run straight away. Anything that could change something
 waits for your OK (that part is in brain/chat.py). Sign-ins are saved only on this computer, locked with Windows' own encryption."""
 import base64
+import datetime
 import ctypes
 import hashlib
 import json
@@ -146,7 +147,7 @@ def find_sign_in(url, error):
     raise ValueError("This connector doesn't say how to sign in. If it gives you a key, paste the key instead.")
 
 
-def begin(name, url, meta, client, scopes, callback, extra=None, kind="mcp"):
+def begin(name, url, meta, client, scopes, callback, extra=None, kind="mcp", more=None):
     """Returns the page to open. The answer comes back to finish()."""
     verifier, state = secrets.token_urlsafe(48), secrets.token_urlsafe(24)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
@@ -158,7 +159,7 @@ def begin(name, url, meta, client, scopes, callback, extra=None, kind="mcp"):
     with WAITING_LOCK:
         for k in [k for k, v in WAITING.items() if v["at"] < time.time() - 900]:
             del WAITING[k]
-        WAITING[state] = {"name": name, "url": url, "kind": kind, "verifier": verifier, "client": client, "token_url": safe(meta["token_endpoint"]), "callback": callback, "at": time.time()}
+        WAITING[state] = {"name": name, "url": url, "kind": kind, "verifier": verifier, "client": client, "token_url": safe(meta["token_endpoint"]), "callback": callback, "at": time.time(), **(more or {})}
     page = safe(meta["authorization_endpoint"])
     return page + ("&" if "?" in page else "?") + urllib.parse.urlencode(q)
 
@@ -238,6 +239,8 @@ class HereClient:
             return {"text": str(self.run(name, args or {}))[:4000], "error": False}
         except urllib.error.HTTPError as e:
             return {"text": why(e), "error": True}
+        except (ValueError, KeyError, TypeError) as e:
+            return {"text": str(e)[:300] or "That didn't work.", "error": True}
 
 
 GOOGLE_META = {"authorization_endpoint": "https://accounts.google.com/o/oauth2/v2/auth", "token_endpoint": "https://oauth2.googleapis.com/token"}
@@ -249,14 +252,16 @@ class Google(HereClient):
             ("calendar_upcoming", "What's coming up in Google Calendar", {"days": "how many days ahead, like 7"}, True), ("drive_search", "Find files in Google Drive by name or words inside", {"words": "words to look for"}, True),
             ("drive_read", "Read a Google Doc, Sheet or text file", {"id": "the file's id from drive_search"}, True),
             ("gmail_draft", "Write an email draft (it's never sent)", {"to": "email address", "subject": "subject", "body": "the email"}, False),
-            ("calendar_add", "Add an event to Google Calendar", {"title": "title", "start": "like 2027-01-05T16:00:00", "end": "like 2027-01-05T17:00:00", "timezone": "like America/New_York"}, False)]
+            ("calendar_add", "Add an event to Google Calendar", {"title": "title", "start": "like 2027-01-05T16:00:00", "end": "like 2027-01-05T17:00:00", "timezone": "like America/New_York"}, False),
+            ("calendar_change", "Change an event in Google Calendar: its title, time or place", {"id": "the event's id from calendar_upcoming", "title": "new title, if it changes", "start": "new start, if it changes", "end": "new end, if it changes", "location": "new place, if it changes"}, False),
+            ("calendar_remove", "Delete an event from Google Calendar", {"id": "the event's id from calendar_upcoming", "title": "its title"}, False)]
     API = "https://www.googleapis.com/"
 
     def __init__(self, signed_in):
         self.signed_in = signed_in
 
-    def api(self, url, body=None, raw=False):
-        text = web(url, body, {"Authorization": "Bearer " + self.signed_in.key()})
+    def api(self, url, body=None, raw=False, method=None):
+        text = web(url, body, {"Authorization": "Bearer " + self.signed_in.key()}, *([method] if method else []))
         return text if raw else json.loads(text or "{}")
 
     def run(self, name, a):
@@ -278,7 +283,7 @@ class Google(HereClient):
             days = min(60, max(1, int(re.sub(r"\D", "", str(a.get("days", 7))) or 7)))
             t = lambda s: q(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(s)))
             d = self.api(self.API + "calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=30&timeMin=%s&timeMax=%s" % (t(time.time()), t(time.time() + days * 86400)))
-            return "\n".join("- %s: %s%s" % (e["start"].get("dateTime", e["start"].get("date")), e.get("summary", "(no title)"), " at " + e["location"] if e.get("location") else "") for e in d.get("items", [])) or "Nothing is planned."
+            return "\n".join("- %s: %s%s | id %s" % (e["start"].get("dateTime", e["start"].get("date")), e.get("summary", "(no title)"), " at " + e["location"] if e.get("location") else "", e.get("id", "")) for e in d.get("items", [])) or "Nothing is planned."
         if name == "drive_search":
             w = a.get("words", "").replace("\\", "").replace("'", "\\'")
             d = self.api(self.API + "drive/v3/files?pageSize=10&fields=files(id,name,mimeType,modifiedTime)&q=" + q("trashed=false and (name contains '%s' or fullText contains '%s')" % (w, w)))
@@ -297,10 +302,36 @@ class Google(HereClient):
             m.set_content(a.get("body", ""))
             self.api(mail + "drafts", {"message": {"raw": base64.urlsafe_b64encode(bytes(m)).decode()}})
             return "The draft is saved in Gmail. It hasn't been sent."
-        if name == "calendar_add":
-            zone = {"timeZone": a["timezone"]} if a.get("timezone") else {}
-            e = self.api(self.API + "calendar/v3/calendars/primary/events", {"summary": a.get("title", ""), "start": {"dateTime": a.get("start"), **zone}, "end": {"dateTime": a.get("end"), **zone}})
-            return "Added: %s, %s" % (e.get("summary"), e.get("start", {}).get("dateTime"))
+        if name.startswith("calendar_"):
+            events, zone = self.API + "calendar/v3/calendars/primary/events", {"timeZone": a["timezone"]} if a.get("timezone") else {}
+
+            def when(text):                                      # with no time zone, it's this computer's
+                t = datetime.datetime.fromisoformat(str(text).strip().replace("Z", "+00:00"))
+                return t if zone or t.tzinfo else t.astimezone()
+            try:
+                start = when(a["start"]) if a.get("start") else None
+                end = when(a["end"]) if a.get("end") else start and start + datetime.timedelta(hours=1)
+            except ValueError:
+                raise ValueError("That time doesn't look right. Say it like January 5 at 4 PM.")
+            put = lambda t: {"dateTime": t.isoformat(), **zone}
+            if name == "calendar_add":
+                if not start:
+                    raise ValueError("When is it? Say the day and the time.")
+                e = self.api(events, {"summary": a.get("title", ""), "start": put(start), "end": put(end)})
+                return "Added: %s, %s" % (e.get("summary"), e.get("start", {}).get("dateTime"))
+            if not a.get("id"):
+                raise ValueError("I don't know which event that is. Ask what's on your calendar first.")
+            one = events + "/" + q(a["id"], safe="")
+            if name == "calendar_remove":
+                self.api(one, method="DELETE")
+                return "Deleted from your calendar."
+            if start and not a.get("end"):                       # it keeps its length
+                old = self.api(one)
+                if "dateTime" in old.get("start", {}) and "dateTime" in old.get("end", {}):
+                    end = start + (when(old["end"]["dateTime"]) - when(old["start"]["dateTime"]))
+            new = {**({"summary": a["title"]} if a.get("title") else {}), **({"location": a["location"]} if a.get("location") else {}), **({"start": put(start)} if start else {}), **({"end": put(end)} if end else {})}
+            e = self.api(one, new, method="PATCH")
+            return "Changed: %s, %s" % (e.get("summary"), e.get("start", {}).get("dateTime"))
         raise ValueError("Google doesn't have that tool.")
 
 
@@ -400,11 +431,46 @@ class Connectors(mcpclient.Servers):
             raise ValueError("This connector's sign-in isn't safe enough to use.")
         return {"open": begin(name, url, meta, register(meta, callback), scopes, callback)}
 
-    def google(self, client_id, secret, callback):
-        if not re.fullmatch(r"[\w-]+\.apps\.googleusercontent\.com", client_id.strip()):
+    def google(self, client_id, secret, callback, label="", again=""):
+        """label: a name like "school", when you have more than one account. again: sign in to that one again."""
+        with self.lock:
+            saved = self.items.get(again) if again else next((v for v in self.items.values() if v.get("kind") == "google"), None)
+        if again and (not saved or saved.get("kind") != "google"):
+            raise ValueError("That Google account isn't connected any more.")
+        client = {"client_id": client_id.strip(), "client_secret": secret.strip()}
+        if not client["client_id"] and not client["client_secret"] and saved:
+            client = saved["auth"]["client"]
+        if not re.fullmatch(r"[\w-]+\.apps\.googleusercontent\.com", client["client_id"]):
             raise ValueError("That isn't a Google client ID. It ends with .apps.googleusercontent.com, and you copy it from Clients in Google Cloud.")
-        return {"open": begin("google", "", GOOGLE_META, {"client_id": client_id.strip(), "client_secret": secret.strip()}, GOOGLE_SCOPES, callback,
-                              {"access_type": "offline", "prompt": "consent"}, "google")}
+        label = re.sub(r"^google[-_ ]*", "", re.sub(r"[^a-z0-9_-]+", "-", label.strip().lower()).strip("-"))
+        name = again or self.name("google-" + label if label else "google")
+        return {"open": begin(name, "", GOOGLE_META, client, GOOGLE_SCOPES, callback, {"access_type": "offline", "prompt": "select_account consent"}, "google", {"label": label, "again": again})}
+
+    def google_name(self, w, item):
+        """What to call a Google account that just signed in. It never takes another account's place."""
+        def email(v):
+            try:
+                return Google(SignedIn(v, self._save)).api("https://gmail.googleapis.com/gmail/v1/users/me/profile")["emailAddress"]
+            except (OSError, ValueError, KeyError):
+                return None
+        item["email"] = email(item)
+        with self.lock:
+            others = {k: v for k, v in self.items.items() if v.get("kind") == "google"}
+        for v in others.values():                                # (accounts connected before this was saved)
+            v["email"] = v.get("email") or email(v)
+        if w.get("again"):
+            if others.get(w["again"], {}).get("email") not in (None, item["email"]):
+                raise ValueError("That's a different Google account. To use both, add it as another account.")
+            return w["again"]
+        same = next((k for k, v in others.items() if item["email"] and v["email"] == item["email"]), None)
+        if same and (not w.get("label") or w["name"] in self.items):
+            return same
+        if same:                                                 # the same account, with a new name
+            self.remove(same)
+        name, n = w["name"], 2
+        while name in self.items:
+            name, n = "%s-%d" % (w["name"][:18], n), n + 1
+        return name
 
     def finish(self, q):
         with WAITING_LOCK:
@@ -417,8 +483,10 @@ class Connectors(mcpclient.Servers):
         if w["kind"] == "mcp":
             body["resource"] = w["url"]
         t = tokens(w["token_url"], w["client"], body)
-        self.keep(w["name"], {"url": w["url"], "kind": w["kind"], "auth": {**t, "token_url": w["token_url"], "client": w["client"]}})
-        return w["name"]
+        item = {"url": w["url"], "kind": w["kind"], "auth": {**t, "token_url": w["token_url"], "client": w["client"]}}
+        name = self.google_name(w, item) if w["kind"] == "google" else w["name"]
+        self.keep(name, item)
+        return name
 
     def own(self, name, spec):
         return {"added": len(self.keep(self.name(name), {"kind": "own", "url": safe(spec.get("base", "")), "spec": check_own(spec)}))}
@@ -462,8 +530,6 @@ def rank(question, tools):
 
 def install(server, send, here):
     mcpclient.Servers = Connectors
-    pick = mcpclient.pick
-    mcpclient.pick = lambda llm, question, tools: pick(llm, question, rank(question, tools))
     H = server.Handler
     get, post = H.do_GET, H.do_POST
 
@@ -504,7 +570,7 @@ def install(server, send, here):
             elif act == "github":
                 out = lab.mcp.connect("github", GITHUB, str(b.get("key") or "").strip() or "missing", back)
             elif act == "google":
-                out = lab.mcp.google(str(b.get("id", "")), str(b.get("secret", "")), back)
+                out = lab.mcp.google(str(b.get("id") or ""), str(b.get("secret") or ""), back, str(b.get("label") or ""), str(b.get("again") or ""))
             elif act == "own":
                 out = lab.mcp.own(b.get("name", ""), b)
             elif act == "remove":
@@ -514,7 +580,7 @@ def install(server, send, here):
                 out = {"found": look_up(str(b.get("words", "")))}
             else:
                 out = {}
-            return send(self, 200, {**out, "servers": lab.mcp.list(), "popular": [{"name": n, "url": u, "about": a} for n, u, a in POPULAR], "callback": back})
+            return send(self, 200, {**out, "servers": [{**s, "email": (lab.mcp.items.get(s["name"]) or {}).get("email")} for s in lab.mcp.list()], "popular": [{"name": n, "url": u, "about": a} for n, u, a in POPULAR], "callback": back})
         except Exception as e:
             return send(self, 400, {"error": why(e)})
     H.do_GET, H.do_POST = do_GET, do_POST

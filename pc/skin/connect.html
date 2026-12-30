@@ -19,7 +19,7 @@ ul { list-style: none; margin: 0; padding: 0; } li { display: flex; align-items:
 <body><main>
 <a class="top" href="/"><img src="/skin/icon.svg" alt="">Back to Akshaj Chatbot</a>
 <h1>Connectors</h1>
-<p>Let the chatbot use your other apps. In a chat, type @ and the connector's name, then what you want: <b>@github show my newest issues</b>. Anything that could change something asks you first.</p>
+<p>Let the chatbot use your other apps. Just ask in a chat, like <b>show my GitHub repos</b> or <b>what's on my calendar?</b> To pick one yourself, type @ and its name. Anything that could change something asks you first.</p>
 <div id="note" role="status" hidden></div>
 <section id="mine" hidden><h2>Connected</h2><ul id="list"></ul></section>
 <h2>Popular</h2><p class="dim">Some companies only allow apps they've approved, so a few may say no.</p>
@@ -30,7 +30,8 @@ ul { list-style: none; margin: 0; padding: 0; } li { display: flex; align-items:
 <details><summary>Gmail, Google Calendar and Drive</summary>
 <ol><li style="display:list-item;border:0;padding:2px 0">Open <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Google Cloud</a> and make a project. It's free.</li><li style="display:list-item;border:0;padding:2px 0">In APIs and services, turn on the Gmail API, Google Calendar API and Google Drive API.</li><li style="display:list-item;border:0;padding:2px 0">Set up the consent screen as External, and add your own email as a test user.</li><li style="display:list-item;border:0;padding:2px 0">In Credentials, create an OAuth client ID. Choose Desktop app.</li><li style="display:list-item;border:0;padding:2px 0">Paste its ID and secret here.</li></ol>
 <p class="dim">Google will warn that the app isn't verified, because it's your own. While it's in testing, Google asks you to sign in again every 7 days. It can write email drafts, but it can't send them.</p>
-<form data-act="google"><label>Client ID<input name="id" autocomplete="off" required></label><label>Client secret<input name="secret" type="password" autocomplete="off" required></label><div><button>Sign in with Google</button></div></form></details>
+<p id="googlemore" hidden><b>Adding another account?</b> Give it a name, like school, and leave the ID and secret empty to use the ones you saved. In Google Cloud, add its email to your test users first.</p>
+<form data-act="google"><label>Name, if you have more than one account<input name="label" maxlength="14" autocomplete="off" placeholder="school"></label><label>Client ID<input name="id" autocomplete="off" required></label><label>Client secret<input name="secret" type="password" autocomplete="off" required></label><div><button>Sign in with Google</button></div></form></details>
 <h2>Find more</h2><p class="dim">Searches the official list of public connectors. Anyone can add to it, so only connect to makers you trust.</p>
 <form id="find"><div class="row"><label>Search<input name="words" required placeholder="weather, music, maps"></label><button>Search</button></div></form><ul id="found"></ul>
 <h2>Make your own</h2>
