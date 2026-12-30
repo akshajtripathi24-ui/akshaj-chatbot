@@ -4,6 +4,7 @@
     python app.py --no-open   start it without opening the page
 """
 import os
+import socket
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -225,6 +226,19 @@ def connect_ollama():
     LLM._post, LLM.chat_stream, LLM.ask = _post, chat_stream, ask_
 
 
+def quick_localhost():
+    """Windows looks for "localhost" at ::1 first, and waits 2 seconds before it tries 127.0.0.1, where Ollama is. That
+    happened several times for every message."""
+    look_up = socket.getaddrinfo
+    if getattr(look_up, "quick", False):
+        return
+
+    def getaddrinfo(host, *a, **kw):
+        return look_up("127.0.0.1" if host in ("localhost", b"localhost") else host, *a, **kw)
+    getaddrinfo.quick = True
+    socket.getaddrinfo = getaddrinfo
+
+
 def find_ffmpeg():
     """The Pi's code runs "ffmpeg" for sound and video. The setup adds one, but under a longer name."""
     import shutil
@@ -279,6 +293,7 @@ def install():
         f = getattr(makefiles, name)
         f.__code__ = f.__code__.replace(co_consts=tuple(rename(c) if isinstance(c, str) else c for c in f.__code__.co_consts))
     find_picture_engine()
+    quick_localhost()
     find_ffmpeg()
     find_arduino()
     if WINDOWS:
@@ -337,7 +352,19 @@ def install():
 
     # Only this computer can open it. The Pi's server listens to the whole home network, which a PC doesn't need.
     base = server.ThreadingHTTPServer
-    server.ThreadingHTTPServer = lambda where, handler: base(("127.0.0.1", where[1]), handler)
+
+    class Six(base):
+        address_family = socket.AF_INET6
+
+    def listen(where, handler):
+        main_one = base(("127.0.0.1", where[1]), handler)
+        try:                                                    # browsers try "localhost" as ::1 first, and Windows makes them wait if nobody answers
+            import threading
+            threading.Thread(target=Six(("::1", where[1]), handler).serve_forever, daemon=True).start()
+        except OSError:
+            pass                                                # (this computer has no IPv6)
+        return main_one
+    server.ThreadingHTTPServer = listen
     return server
 
 

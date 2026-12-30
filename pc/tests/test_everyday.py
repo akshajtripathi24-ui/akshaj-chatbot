@@ -74,6 +74,11 @@ class Everyday(unittest.TestCase):
     def test_documents(self):
         one, two = (self.a.call("/api/files/upload", d, X_File_Name=n)["id"] for n, d in (("a.md", PLAN), ("b.md", PLAN2))); self.look([("693", "Compare these two documents", r"~~9~~ \*\*12\*\*", None)], [one, two]); self.look([("591", "Convert this to psd", r"can't make PSD", None)], [one])
         made = self.a.ask("Convert this to Word", [one])["made"]; self.assertEqual(self.a.raw("/api/file?id=%s" % made["id"])[:2], b"PK")
+    def test_no_waiting(self):
+        """Without the AI's own time, an answer takes well under a second. (On Windows it once took 6.)"""
+        import socket
+        t = time.time(); [self.a.ask("Flip a coin") for _ in range(5)]; each = (time.time() - t) / 5; print("seconds for one answer: %.2f" % each); self.assertLess(each, 1.5)
+        with socket.create_connection(("127.0.0.1", 8797), 2): pass
     def test_words_fit_a_pc(self):
         """Every sentence in the Pi's code, as it is after loading here."""
         import ast, glob; sys.path.insert(0, PC); import words
