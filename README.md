@@ -24,7 +24,12 @@ irm https://akshajtripathi24-ui.github.io/akshaj-chatbot/setup-laptop.ps1 | iex
 
 Run it again to update: your chats and settings are kept. Only that computer can open it.
 
-**Not on the PC yet:** making pictures, voice, circuit boards, 3D models and compiling Arduino code need extra programs that the setup doesn't install yet. The Pi's camera, smart speaker and SD card care need a Pi.
+**On top of the Pi's features, it has:**
+- **Connectors:** GitHub, Gmail, Google Calendar, Drive, Notion, Canva and more, a search of the public MCP connector list, and a form to build your own from any web service. Reading happens straight away. Anything that could change something asks first.
+- **30 more skills** for school, building and coding, YouTube, planning and everyday things (`pc/more_skills.py`).
+- **Pictures,** if you say yes in the setup. Powered by Stability AI: SD-Turbo is free for personal use under the [Stability AI Community License](https://huggingface.co/stabilityai/sd-turbo/blob/main/LICENSE.md).
+
+**Not on the PC yet:** voice, circuit boards, 3D models and compiling Arduino code need extra programs that the setup doesn't install yet. The Pi's camera, smart speaker and SD card care need a Pi.
 
 GitHub checks the setup and the app on a real Windows computer after every change (`.github/workflows/test.yml`).
 

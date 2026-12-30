@@ -5,6 +5,8 @@
 | File | What it does |
 |---|---|
 | `app.py` | Starts the brain on a PC: stands in for the Linux-only parts, keeps it on this computer only, and adds the skin |
+| `connect.py` | Connectors: signing in, Google, your own, and the public list |
+| `more_skills.py` | 30 more built-in skills |
 | `winjob.py` | On Windows, limits the memory, time and programs of code it runs |
 | `skin/` | The modern look: colors, layout, and line icons instead of emojis |
 | `tests/` | Checked on a real Windows computer by GitHub Actions |
