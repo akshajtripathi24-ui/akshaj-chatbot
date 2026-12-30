@@ -34,3 +34,27 @@ jobs:
         run: |
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_pc.py"
           if ($LASTEXITCODE) { exit 1 }
+      - name: Check that the popular connectors really answer
+        shell: powershell
+        run: |
+          & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\check_connectors.py"
+          if ($LASTEXITCODE) { exit 1 }
+  pictures:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      AKSHAJ_CHATBOT_TEST: pictures
+      AKSHAJ_CHATBOT_SOURCE: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set it up with pictures
+        shell: powershell
+        run: Get-Content setup-laptop.ps1 -Raw | iex
+      - name: Draw a picture
+        shell: powershell
+        run: |
+          & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\draw.py"
+          if ($LASTEXITCODE) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: picture, path: robot.png, if-no-files-found: ignore }

@@ -41,6 +41,8 @@
   tidy(document.body); document.title = strip(document.title);
   new MutationObserver((all) => { for (const m of all) { if (m.type === "characterData") swap(m.target); else m.addedNodes.forEach(tidy); } }).observe(document.body, { childList: true, subtree: true, characterData: true });
 
+  const settings = $("tab-settings");
+  if (settings) { const b = document.createElement("button"); b.type = "button"; b.id = "skin-connect"; b.innerHTML = '<span class="ico"></span>Connectors'; b.firstChild.append(icon("plug")); b.onclick = () => (location.href = "/connect"); settings.before(b); }
   // The three experiments go under one "Experiments" button, so the menu stays short.
   const tabs = document.querySelector(".tabs"), labs = ["tab-math", "tab-bot", "tab-col"].map($);
   if (tabs && labs.every(Boolean)) {

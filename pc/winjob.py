@@ -45,5 +45,12 @@ def limit(process, memory, seconds, programs=1):
     return job
 
 
+ntdll.NtSuspendProcess.argtypes = [w.HANDLE]
+
+
+def pause(process, yes):
+    (ntdll.NtSuspendProcess if yes else ntdll.NtResumeProcess)(int(process._handle))
+
+
 def close(job):
     k.CloseHandle(job)

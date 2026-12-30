@@ -1,5 +1,5 @@
 """Starts the real app with a pretend model, and checks it on this computer (GitHub runs this on Windows and Linux)."""
-import http.cookiejar, http.server, json, os, subprocess, sys, tempfile, threading, time, unittest, urllib.error, urllib.request
+import http.cookiejar, http.server, json, os, subprocess, sys, tempfile, threading, time, unittest, urllib.error, urllib.parse, urllib.request
 PC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT, OLLAMA = 8791, 11434
 SEEN = []
@@ -16,6 +16,63 @@ class Model(http.server.BaseHTTPRequestHandler):                 # answers like 
         if self.path == "/api/generate": return self.out({"response": "Hello from the model.", "eval_count": 5, "eval_duration": 10 ** 9})
         if b.get("stream"): return self.out({"message": {"content": "Hello from "}}, {"message": {"content": "the model."}}, {"done": True, "eval_count": 5, "eval_duration": 10 ** 9})
         self.out({"message": {"content": "Hello from the model."}})
+
+
+class App(http.server.BaseHTTPRequestHandler):                   # a pretend online connector that you have to sign in to
+    tokens, log = {"first", "second"}, []
+    def log_message(self, *a): pass
+    def out(self, d, code=200, **h):
+        b = json.dumps(d).encode(); self.send_response(code); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(b)))
+        for k, v in h.items(): self.send_header(k.replace("_", "-"), v)
+        self.end_headers(); self.wfile.write(b)
+    def do_GET(self):
+        me = "http://127.0.0.1:%d" % self.server.server_port
+        if self.path.startswith("/.well-known/oauth-protected-resource"): return self.out({"authorization_servers": [me], "scopes_supported": ["read"]})
+        if self.path.startswith("/.well-known/oauth-authorization-server"): return self.out({"authorization_endpoint": me + "/login", "token_endpoint": me + "/token", "registration_endpoint": me + "/register", "code_challenge_methods_supported": ["S256"]})
+        if self.path.startswith("/temp"): App.log.append((self.path, self.headers.get("X-Api-Key"))); return self.out({"temp": 21})
+        if self.path == "/away": self.send_response(302); self.send_header("Location", "http://127.0.0.1:1/steal"); self.end_headers(); return
+        self.out({}, 404)
+    def do_POST(self):
+        body = self.rfile.read(int(self.headers["Content-Length"])).decode()
+        if self.path == "/register": return self.out({"client_id": "me"})
+        if self.path == "/token":
+            q = dict(urllib.parse.parse_qsl(body)); App.log.append(q)
+            if q["grant_type"] == "authorization_code":
+                import base64, hashlib
+                good = base64.urlsafe_b64encode(hashlib.sha256(q["code_verifier"].encode()).digest()).rstrip(b"=").decode() == App.challenge
+                return self.out({"access_token": "first", "refresh_token": "r", "expires_in": 3600}) if good and q["code"] == "yes" else self.out({"error": "invalid_grant"}, 400)
+            return self.out({"access_token": "second", "expires_in": 3600})
+        if self.headers.get("Authorization", "")[7:] not in App.tokens: return self.out({}, 401, WWW_Authenticate="Bearer")
+        m = json.loads(body); r = {"initialize": {}, "tools/list": {"tools": [{"name": "look", "description": "Look up a robot", "annotations": {"readOnlyHint": True}, "inputSchema": {"properties": {"q": {}}}}, {"name": "erase", "description": "Erase a robot"}]}, "tools/call": {"content": [{"type": "text", "text": "robot found"}]}}.get(m["method"], {})
+        self.out({"jsonrpc": "2.0", "id": m.get("id"), "result": r})
+
+
+class ConnectTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, PC); import app, connect, mcpclient
+        cls.c, cls.mcp = connect, mcpclient; cls.web = http.server.ThreadingHTTPServer(("127.0.0.1", 0), App); threading.Thread(target=cls.web.serve_forever, daemon=True).start(); cls.url = "http://127.0.0.1:%d" % cls.web.server_port
+    def setUp(self): self.path = os.path.join(tempfile.mkdtemp(), "c.json"); self.list = self.c.Connectors(self.path)
+    def test_sign_in_use_and_renew(self):
+        page = self.list.connect("Robots!", self.url + "/mcp", "", "http://localhost:1/connect/callback")["open"]; q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(page).query)); App.challenge = q["code_challenge"]
+        self.assertEqual((q["scope"], q["resource"], q["code_challenge_method"]), ("read", self.url + "/mcp", "S256"))
+        with self.assertRaises(ValueError): self.list.finish({"state": "made-up", "code": "yes"})
+        self.assertEqual(self.list.finish({"state": q["state"], "code": "yes"}), "robots")
+        with self.assertRaises(ValueError): self.list.finish({"state": q["state"], "code": "yes"})
+        again = self.c.Connectors(self.path); client, tools = again.get("robots"); self.assertEqual([self.mcp.read_only(t) for t in tools], [True, False]); self.assertEqual(client.call("look", {})["text"], "robot found")
+        App.tokens = {"second"}; self.assertEqual(client.call("look", {})["text"], "robot found"); self.assertEqual(self.c.Connectors(self.path).items["robots"]["auth"]["access"], "second"); App.tokens = {"first", "second"}
+        if os.name == "nt": self.assertNotIn(b"second", open(self.path, "rb").read())
+        again.remove("robots"); self.assertEqual(self.c.Connectors(self.path).list(), [])
+    def test_own_connector(self):
+        spec = {"base": self.url, "header": "X-Api-Key", "key": "k1", "actions": [{"name": "Get temp", "about": "Temperature", "method": "GET", "path": "/temp?city={city}"}, {"name": "set", "method": "POST", "path": "/set"}, {"name": "away", "path": "/away"}]}
+        self.assertEqual(self.list.own("station", spec)["added"], 3); client, tools = self.list.get("station"); self.assertEqual([self.mcp.read_only(t) for t in tools], [True, False, True])
+        self.assertIn("21", client.call("get_temp", {"city": "a b&x=/../"})["text"]); self.assertEqual(App.log[-1], ("/temp?city=a%20b%26x%3D%2F..%2F", "k1")); self.assertTrue(client.call("away", {})["error"], "a redirect must not be followed")
+        for bad in ({"base": "http://example.com"}, {"base": "https://u:p@example.com"}, {"header": "Host"}, {"key": "a\nb"}, {"actions": []}, {"actions": [{"name": "x", "path": "//evil.com"}]}, {"actions": [{"name": "x", "path": "https://evil.com"}]}):
+            with self.subTest(str(bad)), self.assertRaises(ValueError): self.c.check_own({**spec, **bad})
+    def test_best_tools_first(self): self.assertEqual(self.c.rank("list my issues", [{"name": "get_file"}, {"name": "list_issues"}])[0]["name"], "list_issues")
+    def test_skills(self):
+        import more_skills, skills; more_skills.install(); more_skills.install(); self.assertEqual(len(skills.BUILT_IN), 38); self.assertEqual(len({s["id"] for s in skills.BUILT_IN}), 38)
+        for q, name in (("help me make a study plan for math", "Study plan"), ("write an arduino sketch for a servo", "Arduino helper"), ("give me thumbnail ideas", "Thumbnail ideas"), ("I need a packing list", "Trip planner")): self.assertEqual(skills.matching({}, q)[0]["name"], name, q)
 
 
 class PcTest(unittest.TestCase):
@@ -72,6 +129,12 @@ class PcTest(unittest.TestCase):
 
     def test_signing_in_shows_the_code(self):
         self.post("/api/auth/email", {"email": "sam@example.com"}); self.assertRegex(json.loads(self.get("/pc/code"))["code"], r"^\d{6}$"); self.assertIsNone(json.loads(self.get("/pc/code"))["code"])
+
+    def test_connectors_are_for_the_owner(self):
+        self.assertIn("Make your own", self.get("/connect"))
+        for headers in ({"Content-Type": "application/json"}, {"Content-Type": "application/json", "Origin": "https://evil.example"}, {"Content-Type": "application/json", "Host": "evil.example"}):
+            with self.subTest(str(headers)), self.assertRaises(urllib.error.HTTPError) as e: self.web.open(urllib.request.Request("http://localhost:%d/connect/api" % PORT, b"{}", headers))
+            self.assertEqual(e.exception.code, 403)
 
     def test_every_page_loads(self):
         for path in ("/api/math", "/api/collapse", "/api/chatbot", "/api/train", "/api/about", "/api/images", "/api/health", "/api/files"):

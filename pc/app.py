@@ -15,19 +15,22 @@ if __name__ == "__main__" and not sys.flags.utf8_mode:          # the Pi's files
 
 os.environ["PYTHONUTF8"] = "1"
 os.environ.setdefault("SELF_PORT", "8777")
+os.environ.setdefault("SD_DIR", os.path.join(os.path.dirname(HERE), "sd"))
 os.environ.setdefault("VOICE_DIR", os.path.join(HERE, "voice"))
+sys.path.insert(0, HERE)
 sys.path.insert(0, BRAIN)
 
 if WINDOWS:                                                     # stand-ins for the parts of Linux that the Pi's code uses
     import subprocess
     import types
-    sys.path.insert(0, HERE)
+    import signal
     import winjob
     for name in ("resource", "fcntl"):
         sys.modules.setdefault(name, types.ModuleType(name))
     os.nice = lambda n: 0
     os.setsid = lambda: None
     os.getloadavg = lambda: (0.0, 0.0, 0.0)
+    signal.SIGSTOP, signal.SIGCONT = 19, 18                     # pausing a program: Windows has no such signals
     RealPopen = subprocess.Popen
 
     class Popen(RealPopen):
@@ -55,6 +58,11 @@ if WINDOWS:                                                     # stand-ins for 
                     winjob.close(self._job)
                     self._job = None
 
+        def send_signal(self, sig):
+            if sig in (19, 18):
+                return winjob.pause(self, sig == 19) if self.poll() is None else None
+            return super().send_signal(sig)
+
         def kill(self):
             if self._job:                                       # also ends the real python.exe
                 winjob.close(self._job)
@@ -63,8 +71,8 @@ if WINDOWS:                                                     # stand-ins for 
     subprocess.Popen = Popen
 
 NAME = "Akshaj Chatbot"
-WORDS = [("Pi Self-Learning AI", NAME), ("Pi AI's", NAME + "'s"), ("Pi AI", NAME)]
-PAGE = [("runs on a Raspberry Pi 5 · a student project by Akshaj", "runs on this computer · a student project by Akshaj"),
+WORDS = [("On the Pi, run: bash setup-images.sh", "Run the setup command again, and say yes to pictures."), ("Pi Self-Learning AI", NAME), ("Pi AI's", NAME + "'s"), ("Pi AI", NAME)]
+PAGE = [("On this computer, run: bash setup-images.sh", "Run the setup command again and say yes to pictures."), ("runs on a Raspberry Pi 5 · a student project by Akshaj", "runs on this computer · a student project by Akshaj"),
         ("runs on a Raspberry Pi 5, built by Akshaj", "runs on your own computer, built by Akshaj"), ("all on a Raspberry Pi.", "all on your own computer."),
         ("It runs on a Raspberry Pi. Short", "It runs on your own computer. Short"), ("How your Raspberry Pi is doing", "How this computer is doing"), ("a minute or two on a Raspberry Pi", "a few minutes"),
         ("doesn't change on a Pi.", "doesn't change here."), ("It runs on a Raspberry Pi at home.", "It runs on your own computer."), ("a Raspberry Pi at home", "your own computer"),
@@ -138,10 +146,25 @@ def connect_ollama():
     LLM._post, LLM.chat_stream, LLM.ask = _post, chat_stream, ask_
 
 
+def find_picture_engine():
+    import images
+    maker = next(c for c in vars(images).values() if isinstance(c, type) and hasattr(c, "engine") and hasattr(c, "draw"))
+    engine = maker.engine
+
+    def find(self):
+        exe = os.path.join(images.SD_DIR, "bin", "sd-cli.exe")
+        return exe if os.path.exists(exe) else engine(self)
+    maker.engine = find
+
+
 def install():
     """Adds the PC's parts to the Pi's server. Nothing in brain/ is changed."""
+    import connect
+    import more_skills
     import server
     connect_ollama()
+    more_skills.install()
+    find_picture_engine()
     H = server.Handler
     get, send = H.do_GET, H._send
     types_ = {".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml"}
@@ -152,7 +175,7 @@ def install():
         if path in ("/", "/index.html"):
             with open(os.path.join(BRAIN, "index.html"), encoding="utf-8") as f:
                 return send(self, 200, page(f.read()).encode("utf-8"), "text/html; charset=utf-8")
-        if path in ("/skin/skin.css", "/skin/skin.js", "/skin/icon.svg"):
+        if path in ("/skin/skin.css", "/skin/skin.js", "/skin/connect.js", "/skin/icon.svg"):
             with open(os.path.join(HERE, *path[1:].split("/")), "rb") as f:
                 return send(self, 200, f.read(), types_[os.path.splitext(path)[1]])
         if path == "/pc/code":                                  # without email sending set up, the sign-in code is shown on the page
@@ -177,6 +200,17 @@ def install():
                 last["code"] = code
             return email(self, to, code, why)
         sender.email = show
+
+    connect.install(server, send, HERE)
+    checked_get, checked_post = H.do_GET, H.do_POST
+
+    def ours(work):
+        def run(self):                                          # another website can't pretend to be this address
+            if self.headers.get("Host", "").rsplit(":", 1)[0] not in ("localhost", "127.0.0.1"):
+                return send(self, 403, {"error": "Open it at http://localhost:%d/" % server.PORT})
+            return work(self)
+        return run
+    H.do_GET, H.do_POST = ours(checked_get), ours(checked_post)
 
     # Only this computer can open it. The Pi's server listens to the whole home network, which a PC doesn't need.
     base = server.ThreadingHTTPServer

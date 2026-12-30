@@ -10,3 +10,4 @@ chess
 pdfplumber
 pandas
 matplotlib
+onnxruntime
