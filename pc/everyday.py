@@ -72,9 +72,19 @@ def fractions(q):
             "steps": ["Over the same bottom number: %s = %d/%d and %s = %d/%d" % (m[1], a * d, d, m[2], b * d, d)]}
 
 
+TOPICS = re.compile(r"^(.*?\b(?:study|revision)\b.*?\b(?:test|exam|quiz|final|midterm)s?\b[^:]*?)\s+(?:about|covering|on (?=[a-z]+(?: and |, )))\s*([^:]+?)\s*[.!]?$", re.I)
+
+
+def study(q):
+    """"A study plan for a math test on January 15 about algebra and geometry": the topics are what comes after "about"."""
+    m = TOPICS.match(q or "")
+    return "%s: %s" % (m[1], re.sub(r",?\s+and\s+", ", ", m[2])) if m else q
+
+
 def install():
     import datetime
     import assist
+    import makefiles
     import mathengine
     import moretools
     import studytools
@@ -116,8 +126,14 @@ def install():
         return schedule(" ".join(new.split())) if new else None
 
     def planned(q, *a, **kw):
-        p = plan(q, *a, **kw)
+        p = plan(study(q), *a, **kw)
         if p or not REMIND.match(q or "") or sched(q):
             return p
         return {"ask": CANT_REMIND}                              # (or the AI says "Sure, I'll remind you", and never does)
     mathengine.find_problem, tools.find, assist.schedule, studytools.plan = find_problem, found, sched, planned
+    make = makefiles.make
+
+    def named(kind, md, title="Akshaj Chatbot", *a, **kw):       # "a slide deck about Mars" is a deck called "Mars", not "Deck about Mars"
+        t = re.sub(r"^(?:slide\s+)?(?:deck|slides?|slideshow|presentation|sheet|spreadsheet|table|document|doc|file|pdf|report|page)\s+(?:about|of|on|for|with)\s+(?:my\s+|the\s+)?", "", title or "", flags=re.I)
+        return make(kind, md, t[:1].upper() + t[1:] if t else title, *a, **kw)
+    makefiles.make = named

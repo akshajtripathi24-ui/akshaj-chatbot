@@ -2,8 +2,8 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 126 | A test uses it on a real Windows computer |
-| Should work | 545 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Tested on Windows | 128 | A test uses it on a real Windows computer |
+| Should work | 543 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
 | Needs a program | 11 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
@@ -637,7 +637,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 541 | Printability check | Tested on Windows |
 | 542 | Ready-made robot parts | Should work |
 | 543 | Edit a 3D model by asking | Should work |
-| 544 | Laser-cutter and CNC files | Should work |
+| 544 | Laser-cutter and CNC files | Tested on Windows |
 | 545 | Code files | Should work |
 | 546 | Data files | Should work |
 | 547 | Picture files | Should work |
@@ -793,4 +793,4 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 697 | Brainstorm, then rank the ideas in a table | Should work |
 | 698 | Rewrite for a reading level (age 8, age 12 or adult) | Should work |
 | 699 | Check your argument for weak spots | Should work |
-| 700 | Make a study plan from a test date and topics | Should work |
+| 700 | Make a study plan from a test date and topics | Tested on Windows |
