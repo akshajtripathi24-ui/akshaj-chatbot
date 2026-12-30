@@ -86,9 +86,26 @@ if WINDOWS:
     which = shutil.which
     shutil.which = lambda name, *a, **kw: which(name, *a, **kw) or (PATHS[name] if os.path.exists(PATHS.get(name, "")) else None)
 
+def find_arduino():
+    """The setup installs Arduino's compiler with arduino-cli. The Pi's code looks for the same files in Linux's folders."""
+    import glob
+    import arduino
+    home = os.path.join(PROGRAMS, "arduino")
+    newest = lambda *p: max(glob.glob(os.path.join(home, "data", "packages", "arduino", *p)), default=None)
+    tools, core = newest("tools", "avr-gcc", "*", "bin"), newest("hardware", "avr", "*")
+    if tools and core:
+        os.environ["PATH"] = tools + os.pathsep + os.environ.get("PATH", "")
+        arduino.HW = core
+    if WINDOWS:                                                 # (it splits a list at ":", which cuts "C:\\..." in half)
+        arduino.LIBDIRS = [os.path.join(home, "user", "libraries"), os.path.join(os.path.expanduser("~"), "Documents", "Arduino", "libraries"), os.path.join(os.path.expanduser("~"), "OneDrive", "Documents", "Arduino", "libraries")]
+        arduino.upload_help = lambda board, filename: ("The **.hex** file below is the compiled program. The easiest way to put your sketch on the board is the Arduino IDE: paste the sketch, pick your board "
+                                                       "and its COM port, and press Upload. (Checked by avr-gcc, the same compiler the Arduino IDE uses.)")
+
+
 NAME = "Akshaj Chatbot"
 MORE = "Run the setup command again and say yes to 3D tools."
-WORDS = [("OpenSCAD isn't installed on the Pi yet. Run: sudo apt install -y openscad", "3D tools aren't installed yet. " + MORE), ("The slicer isn't installed on the Pi. Run  bash setup-all.sh  again to install it.", "The slicer isn't installed yet. " + MORE),
+ARDUINO = "The Arduino tools aren't installed yet. Run the setup command again and say yes to Arduino."
+WORDS = [("the Arduino compiler isn't installed. On the Pi: sudo apt install gcc-avr avr-libc arduino-core-avr", ARDUINO), ("library not installed on the Pi", "library not installed on this computer"), ("OpenSCAD isn't installed on the Pi yet. Run: sudo apt install -y openscad", "3D tools aren't installed yet. " + MORE), ("The slicer isn't installed on the Pi. Run  bash setup-all.sh  again to install it.", "The slicer isn't installed yet. " + MORE),
          ("Making STEP files needs CadQuery's OCP on the Pi: pip install cadquery-ocp", "STEP files need the 3D tools. " + MORE), ("(slow on a Pi: minutes per picture)", "(about a minute per picture)"), ("Reinstall it with git clone.", "To update it, run the setup command again."), ("on the Pi yet. Run: bash setup-voice.sh", "on this computer yet. Run the setup command again and say yes to voice."), ("The Pi's voice isn't set up yet. Run: bash setup-voice.sh", "Voice isn't set up yet. Run the setup command again and say yes to voice."), ("On the Pi, run: bash setup-images.sh", "Run the setup command again, and say yes to pictures."), ("Pi Self-Learning AI", NAME), ("Pi AI's", NAME + "'s"), ("Pi AI", NAME)]
 PAGE = [("🔌 Connectors</h2>", "🔌 My own projects</h2>"), ("Your Pi time", "Your AI time"), ("Pi health", "Computer health"), ("(about a minute on a Pi)", "(about a minute)"), ("They stay on this Pi", "They stay on this computer"), ("on this Pi", "on this computer"),
         ("Copy its learning to another Pi", "Copy its learning to another computer"), ("It's slow on a Pi: each", "Each"), ("Each round takes a few minutes on a Pi", "Each round takes a few minutes"), (" To try the bigger model, run <code>bash setup-llamacpp.sh 1.5b</code> on the Pi: when", " When"),
@@ -261,6 +278,7 @@ def install():
         f.__code__ = f.__code__.replace(co_consts=tuple(rename(c) if isinstance(c, str) else c for c in f.__code__.co_consts))
     find_picture_engine()
     find_ffmpeg()
+    find_arduino()
     if WINDOWS:
         on_windows.fix_the_rest(server)
     H = server.Handler

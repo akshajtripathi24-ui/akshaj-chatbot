@@ -12,6 +12,6 @@ call("/api/auth/guest", {}); r = call("/api/chat/send", {"text": "Say hello to a
 while time.time() - t < 240:
     time.sleep(2); s = call("/api/chat?id=%s" % cid)
     if not s.get("busy"): said = " ".join(a.get("a", "") for a in s["chat"]["messages"][-1].get("answers", [])); break
-print("It said, after %d seconds: %s" % (time.time() - t, said[:300])); call("/api/chat/send", {"text": "Who are you?", "compare": False, "suggest": False}); time.sleep(4); who = json.dumps(call("/api/chat"), ensure_ascii=False); print("Who are you:", "I'm Akshaj Chatbot" in who)
+print("It said, after %d seconds: %s" % (time.time() - t, said[:300])); r = call("/api/chat/send", {"text": "Who are you?", "compare": False, "suggest": False}); time.sleep(6); who = json.dumps(call("/api/chat?id=%s" % (r.get("chat") or {}).get("id")), ensure_ascii=False); print("Who are you:", "I'm Akshaj Chatbot" in who)
 subprocess.run(["taskkill", "/F", "/T", "/PID", str(app.pid)], capture_output=True)
 sys.exit(0 if len(said.strip()) > 3 and "had a problem" not in said and "I'm Akshaj Chatbot" in who and not any(x in said for x in ("ChatGPT", "Claude", "Gemini")) else 1)

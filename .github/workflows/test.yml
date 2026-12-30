@@ -88,13 +88,18 @@ jobs:
       AKSHAJ_CHATBOT_SOURCE: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
-      - name: Set it up with 3D tools
+      - name: Set it up with 3D and Arduino tools
         shell: powershell
         run: Get-Content setup-laptop.ps1 -Raw | iex
       - name: Make 3D models
         shell: powershell
         run: |
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\make_3d.py"
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Compile Arduino sketches
+        shell: powershell
+        run: |
+          & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\make_arduino.py"
           if ($LASTEXITCODE) { exit 1 }
   ollama:
     runs-on: windows-latest
