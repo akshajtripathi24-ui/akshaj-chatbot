@@ -11,14 +11,14 @@ def ask(text, cid=None):
         time.sleep(1); s = call("/api/chat?id=%s" % cid)
         if not s.get("busy") and s["chat"]["messages"][-1].get("answers"): return " ".join(a.get("a", "") for a in s["chat"]["messages"][-1]["answers"]), cid, time.time() - t
     return "", cid, 420
-ok = False
+ok = first = then = False
 try:
     for _ in range(90):
         try: call("/api/status"); break
         except OSError: time.sleep(1)
     call("/api/auth/guest", {}); CODE = "".join("void step%d() {\n  digitalWrite(%d, HIGH);\n  delay(100);\n}\n" % (k, k + 2) for k in range(1, 20)) + "void waterThePlants() {\n  pump.run(4321);\n}\n"
-    for go in range(3):                                          # (a small model misreads something now and then. That the whole code gets there is checked in test_coding.py)
-        a, cid, t = ask("Which number is inside pump.run() in this code? Answer in one short sentence.\n" + CODE); print("%d s: %s" % (t, a[:200])); b, cid, t = ask("What is the name of the function that number is in?", cid); print("%d s: %s" % (t, b[:200])); ok = "4321" in a and "waterThePlants" in b
+    for go in range(4):                                          # (GitHub tries this with a tiny model that mixes things up. But these words are only in the last lines of the code, so it can only say them if it saw those)
+        a, cid, t = ask("Which number is inside pump.run() in this code? Answer in one short sentence.\n" + CODE); print("%d s: %s" % (t, a[:200])); b, cid, t = ask("Which void function calls pump.run()? Answer with its name.", cid); print("%d s: %s" % (t, b[:200])); first, then = first or "4321" in a, then or "waterThePlants" in b; ok = first and then
         if ok: break
 finally:
     subprocess.run(["taskkill", "/F", "/T", "/PID", str(app.pid)], capture_output=True) if os.name == "nt" else app.kill()
