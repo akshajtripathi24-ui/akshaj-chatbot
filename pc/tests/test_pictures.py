@@ -114,6 +114,7 @@ class Pictures(unittest.TestCase):
         while time.time() < end and self.b.call(j["url"], **head)["status"] not in ("done", "error"): time.sleep(0.1)
         d = self.b.call(j["url"], **head); self.assertEqual((d["status"], d["seed"], d["label"]), ("done", 5, "AI-made")); self.assertEqual(self.b.raw(d["content_url"], **head)[:4], b"\x89PNG")
         with self.assertRaises(urllib.error.HTTPError): self.b.call("/v1/images", {"prompt": "x"}, x_api_key="wrong")
+    def test_as_a_jpg(self): j = self.make("a small boat"); d = self.b.raw("/api/image?id=%s&as=jpg" % j["id"]); self.assertEqual(d[:3], b"\xff\xd8\xff"); self.assertEqual(self.b.raw("/api/image?id=%s&download=1" % j["id"])[:4], b"\x89PNG"); self.assertIn("Stable Diffusion", str(self.b.call("/api/models")["cards"]))
     def test_zz_looks_at_what_it_drew(self):
         Model.can = ["completion", "vision"]; Model.reply = "A yellow banana lies on a plate."; end = time.time() + 75
         while time.time() < end:

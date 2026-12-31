@@ -53,3 +53,10 @@ button.ghost { color: var(--text); } .iconbtn { color: var(--muted); border-radi
 #skin-gone { position: fixed; z-index: 99; left: 50%; top: 14px; transform: translateX(-50%); display: grid; gap: 2px; width: max-content; max-width: calc(100vw - 28px); padding: 12px 18px; border-radius: 14px; background: var(--text); color: var(--bg); box-shadow: 0 8px 30px rgb(0 0 0 / .25); font-size: 14px; } #skin-gone b { font-weight: 650; }
 /* Short messages come at the top: they used to cover the message box, and "now ask about it" was on top of where you type */
 .toast { top: calc(14px + env(safe-area-inset-top)); bottom: auto; transform: translate(-50%, -20px); max-width: calc(100vw - 28px); }
+/* Hiding the sidebar, searching in a chat, and memory from another AI */
+#skin-hide { margin-left: 4px; } #skin-back { display: none; position: fixed; left: 10px; top: 9px; z-index: 30; }
+@media (min-width: 861px) { body.slim .side { display: none; } body.slim #skin-back { display: grid; } body.slim .chathead { padding-left: 58px; } body.slim main:not(.chatpage) { padding-top: 58px; } } @media (max-width: 860px) { #skin-hide { display: none; } }
+#skin-find { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-bottom: 1px solid var(--line); } #skin-find.hide { display: none; } #skin-findin { flex: 1; min-width: 0; min-height: 38px; } #skin-findn { color: var(--muted); font-size: 13px; white-space: nowrap; } #skin-find button { min-height: 36px; min-width: 36px; }
+::highlight(skin-found) { background-color: #fde68a; color: #1c1917; } ::highlight(skin-here) { background-color: #f59e0b; color: #1c1917; }
+#skin-import { margin: 14px 0; } #skin-import summary { cursor: pointer; font-weight: 600; } #skin-seen { display: grid; gap: 6px; margin-top: 10px; } #skin-seen label { display: flex; gap: 10px; align-items: flex-start; margin: 0; font-weight: 400; } #skin-seen input { flex: none; width: 18px; height: 18px; margin-top: 3px; } #skin-keep { justify-self: start; }
+#jumplatest { bottom: calc(var(--composer, 150px) + 8px); }

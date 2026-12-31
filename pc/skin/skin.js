@@ -82,6 +82,59 @@
     b.onclick = (e) => { e.stopPropagation(); show(box.classList.contains("hide")); };
     document.addEventListener("click", (e) => { if (!box.contains(e.target) || (e.target.closest("button") && !e.target.closest("#chatexport"))) show(false); }); document.addEventListener("keydown", (e) => { if (e.key === "Escape") show(false); });
   }
+  // Hide the sidebar on a computer, for more room. (Ctrl+B does it too.)
+  const side = document.querySelector(".side"), brand = side?.querySelector(".brand");
+  if (side && brand) {
+    const mk = (id, title) => { const b = document.createElement("button"); b.id = id; b.type = "button"; b.className = "iconbtn"; b.title = title; b.setAttribute("aria-label", title); b.innerHTML = '<svg viewBox="0 0 24 24" class="ico-l" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2.5"></rect><path d="M9.500 5v14"></path></svg>'; return b; };
+    const hide = mk("skin-hide", "Hide the sidebar"), back = mk("skin-back", "Show the sidebar"); brand.append(hide); document.body.append(back);
+    const slim = (on, focus) => { document.body.classList.toggle("slim", on); try { localStorage.setItem("skin-slim", on ? "1" : ""); } catch { /* private window */ } if (focus) (on ? back : hide).focus(); };
+    hide.onclick = () => slim(true, true); back.onclick = () => slim(false, true); slim(localStorage.getItem("skin-slim") === "1");
+    document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "b") { e.preventDefault(); slim(!document.body.classList.contains("slim")); } if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") slim(false); });
+  }
+  // "Jump to latest" stays just above the message box, however tall that is. (It was drawn over its edge.)
+  const composer = document.querySelector(".composer"); if (composer && window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty("--composer", composer.offsetHeight + "px")).observe(composer);
+  // Search inside the open chat. A hit in the chat list opens its chat at the right spot. (It used to open at the end.)
+  const log = $("chatlog"), menuBox = $("skin-more");
+  if (log && menuBox) {
+    const bar = document.createElement("div"), open = document.createElement("button"); open.className = "iconbtn"; open.id = "skin-findbtn"; open.type = "button"; open.textContent = "Search in this chat"; menuBox.prepend(open);
+    bar.id = "skin-find"; bar.className = "hide"; bar.setAttribute("role", "search"); bar.innerHTML = '<input type="search" id="skin-findin" placeholder="Search in this chat" aria-label="Search in this chat"><span id="skin-findn" role="status"></span><button type="button" class="ghost small" id="skin-findup" aria-label="The one before">\u2191</button><button type="button" class="ghost small" id="skin-finddown" aria-label="The next one">\u2193</button><button type="button" class="ghost small" id="skin-findx">Close</button>'; log.before(bar);
+    let at = 0; const marks = window.CSS?.highlights && window.Highlight;
+    const hits = (words) => {
+      const out = [], want = words.trim().toLowerCase(); if (want.length < 2) return out;
+      for (const b of log.querySelectorAll(".bubble")) { const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, (n) => (n.parentElement.closest(".acts, .stamp, .suggest, button, svg") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT)); let n; while ((n = w.nextNode())) { const t = n.nodeValue.toLowerCase(); let i = -1; while ((i = t.indexOf(want, i + 1)) >= 0 && out.length < 500) { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + want.length); out.push(r); } } }
+      return out;
+    };
+    const go = (step) => {
+      const all = hits($("skin-findin").value), n = all.length; at = n ? (((at + step) % n) + n) % n : 0; $("skin-findn").textContent = $("skin-findin").value.trim().length < 2 ? "" : n ? `${at + 1} of ${n}` : "Nothing found";
+      if (marks) { CSS.highlights.set("skin-found", new Highlight(...all)); CSS.highlights.set("skin-here", new Highlight(...all.slice(at, at + 1))); }
+      if (n) { const r = all[at].getBoundingClientRect(), l = log.getBoundingClientRect(); log.scrollTo({ top: log.scrollTop + r.top - l.top - l.height / 3, behavior: "instant" }); }
+      return n;
+    };
+    const close = () => { bar.classList.add("hide"); if (marks) { CSS.highlights.delete("skin-found"); CSS.highlights.delete("skin-here"); } };
+    const start = (words) => { bar.classList.remove("hide"); $("skin-findin").value = words; at = 0; go(0); };
+    open.onclick = () => { start(String(getSelection()).slice(0, 60)); $("skin-findin").focus(); }; $("skin-findin").oninput = () => { at = 0; go(0); }; $("skin-findup").onclick = () => go(-1); $("skin-finddown").onclick = () => go(1); $("skin-findx").onclick = () => { close(); $("chatin").focus(); };
+    $("skin-findin").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); go(e.shiftKey ? -1 : 1); } else if (e.key === "Escape") { e.stopPropagation(); close(); $("chatin").focus(); } };
+    $("chatlist").addEventListener("click", close); $("chatnew").addEventListener("click", close);
+    document.addEventListener("click", async (e) => {
+      const b = e.target.closest("#msghits [data-chat]"); if (!b) return; const id = b.dataset.chat, words = $("chatsearch").value.trim();
+      for (let i = 0; i < 50 && chat?.chat?.id !== id; i++) await new Promise((k) => setTimeout(k, 100));
+      await new Promise((k) => setTimeout(k, 250)); if (chat?.chat?.id !== id) return; start(words); if (!hits(words).length) start(words.split(/\s+/).sort((x, y) => y.length - x.length)[0]);
+    }, true);
+  }
+  // What another AI remembers about you: paste it, look at what was found, and keep what's right.
+  if ($("memlist")) {
+    const d = document.createElement("details"); d.id = "skin-import"; d.innerHTML = '<summary>Bring your memory from another AI</summary><p class="muted">Ask the other AI: <b>Write down everything you remember about me, one fact per line.</b> Then paste its answer here. Nothing is saved until you press Keep.</p><textarea class="field" id="skin-paste" rows="5" aria-label="What the other AI wrote"></textarea><div class="bar"><button type="button" class="small" id="skin-look">Look at it</button></div><div id="skin-seen" role="status"></div>'; $("memlist").before(d);
+    const call = async (b) => { const r = await fetch("/pc/memory", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }), j = await r.json(); if (!r.ok) throw new Error(j.error); return j; };
+    $("skin-look").onclick = async () => {
+      const out = $("skin-seen"); try { const { found } = await call({ do: "look", text: $("skin-paste").value }); out.replaceChildren(); if (!found.length) return void (out.textContent = "I found no facts in that. Paste one fact per line.");
+        for (const f of found) { const l = document.createElement("label"), c = document.createElement("input"), t = document.createElement("span"); c.type = "checkbox"; c.checked = f.ok; c.disabled = !f.ok; c.value = f.text; t.textContent = f.text + (f.ok ? "" : ` (left out: ${f.why})`); if (!f.ok) t.className = "muted"; l.append(c, t); out.append(l); }
+        const b = document.createElement("button"); b.type = "button"; b.className = "small"; b.id = "skin-keep"; b.textContent = "Keep these"; out.append(b);
+        b.onclick = async () => { b.disabled = true; try { const r = await call({ do: "add", keep: [...out.querySelectorAll("input:checked")].map((x) => x.value) }); out.textContent = `Saved ${r.added} ${r.added === 1 ? "thing" : "things"}.` + (r.full ? " Your memory is full (100 things), so the rest was left out." : ""); $("skin-paste").value = ""; loadMemory(); } catch (x) { out.textContent = x.message; } };
+      } catch (x) { out.textContent = x.message; }
+    };
+  }
+  // A way to the page for programs, next to the API keys
+  if ($("keylist")) { const p = document.createElement("p"); p.innerHTML = '<a href="/programs">How to use a key in your own program</a>'; $("keylist").after(p); }
   const send = $("chatsend"), stop = $("chatstop"); if (send) send.replaceChildren(icon("up")); if (stop) stop.replaceChildren(icon("stop"));
   // The Pi's page turns every choice into "What is ...?", which broke the buttons that say yes, no or pick an account.
   document.addEventListener("click", (e) => {

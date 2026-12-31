@@ -40,7 +40,7 @@ What's being built, in order. Each work session takes the next open item, builds
 ## Next
 Akshaj said on Dec 30 2026 to work on the PC version only for now. Leave the website and the Pi alone (their own build pages can still be updated).
 
-- [ ] PC: move more features from "should work" to "tested on Windows"
+- [x] PC: move more features from "should work" to "tested on Windows" (see `docs/pi-features.md`). Left: the new look (396, 501) and iPhone edges (520) need a person; smart home, weather station and stock tracker (177, 270, 271, 273) need those devices; trying an older version (448), a sound file of an answer (549) and better voices (224) are ideas for later; 493 and 496 are about the Pi's own hardware
 - [ ] Website: use skills there too
 - [ ] Website: hands-free voice conversations
 - [ ] Website: timers, to-do lists and reminders

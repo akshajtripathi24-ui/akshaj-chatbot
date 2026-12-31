@@ -2,8 +2,8 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 638 | A test uses it on a real Windows computer |
-| Should work | 39 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Tested on Windows | 665 | A test uses it on a real Windows computer |
+| Should work | 12 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
 | Needs a program | 5 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
@@ -121,14 +121,14 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 100 | Sports and records | Tested on Windows |
 | 101 | "Newest" questions ("newest iPhone") are always looked up | Tested on Windows |
 | 102 | Translation check | Tested on Windows |
-| 103 | Answer length check | Should work |
+| 103 | Answer length check | Tested on Windows |
 | 104 | No made-up personal facts about you | Tested on Windows |
 | 105 | Self-consistency across chats | Tested on Windows |
 | 106 | Repeat-question cache | Tested on Windows |
 | 107 | Source quality ranking | Tested on Windows |
 | 108 | Reading the whole section, not just the first sentence, for numbers | Tested on Windows |
 | 109 | Error bars on estimates, like "about 8 to 9 billion people" | Tested on Windows |
-| 110 | Honest model card note | Should work |
+| 110 | Honest model card note | Tested on Windows |
 
 ## C. Making images (111150)
 
@@ -156,7 +156,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 130 | Text on pictures | Tested on Windows |
 | 131 | Gallery | Tested on Windows |
 | 132 | Favorites and folders in the gallery | Tested on Windows |
-| 133 | Download as PNG or JPG | Should work |
+| 133 | Download as PNG or JPG | Tested on Windows |
 | 134 | Share link for one picture, on your home network only | Off on purpose |
 | 135 | Image queue | Tested on Windows |
 | 136 | Night mode for pictures | Tested on Windows |
@@ -168,7 +168,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 142 | Picture describer check | Tested on Windows |
 | 143 | Style presets you save ("my channel style") | Tested on Windows |
 | 144 | Color palette picker | Tested on Windows |
-| 145 | Aspect-ratio guides for YouTube, Shorts and posts | Should work |
+| 145 | Aspect-ratio guides for YouTube, Shorts and posts | Tested on Windows |
 | 146 | Image history in chat | Tested on Windows |
 | 147 | "Make a picture of this answer": one tap turns an answer into an illustration | Tested on Windows |
 | 148 | Icon maker | Tested on Windows |
@@ -203,7 +203,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 172 | File size and type check before uploading | Tested on Windows |
 | 173 | Files stay on the Pi, locked with your account's encryption | Tested on Windows |
 | 174 | File library | Tested on Windows |
-| 175 | Camera button on phones to take a photo for the chat | Should work |
+| 175 | Camera button on phones to take a photo for the chat | Tested on Windows |
 | 176 | Webcam snapshot from the Pi camera, if one is connected | Needs a Pi |
 | 177 | Smart home tie-in | Should work |
 | 178 | Image answer check | Tested on Windows |
@@ -229,7 +229,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 193 | Starred chats at the top of the list | Tested on Windows |
 | 194 | Chat folders | Tested on Windows |
 | 195 | Pinned messages inside a chat | Tested on Windows |
-| 196 | Search inside a chat | Should work |
+| 196 | Search inside a chat | Tested on Windows |
 | 197 | Search all chats by words in messages, not just titles | Tested on Windows |
 | 198 | Share a chat as a read-only link on your home network | Off on purpose |
 | 199 | Export to PDF, besides Markdown | Tested on Windows |
@@ -337,7 +337,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 291 | Mind-map maker | Tested on Windows |
 | 292 | Timeline maker from dates in an answer | Tested on Windows |
 | 293 | Map pins for places, with OpenStreetMap and no Google | Tested on Windows |
-| 294 | Tool picker | Should work |
+| 294 | Tool picker | Tested on Windows |
 | 295 | Tool log | Tested on Windows |
 
 ## H. Knowledge and search (296325)
@@ -355,7 +355,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 304 | Article summaries on request | Tested on Windows |
 | 305 | Compare two things ("Mars vs Earth") from both articles | Tested on Windows |
 | 306 | "On this day" history facts | Tested on Windows |
-| 307 | News-free by default | Should work |
+| 307 | News-free by default | Tested on Windows |
 | 308 | Search filters | Tested on Windows |
 | 309 | Image search on Wikimedia Commons, with credits | Tested on Windows |
 | 310 | Book info from Open Library | Tested on Windows |
@@ -416,7 +416,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 355 | Live HTML preview | Tested on Windows |
 | 356 | Document artifacts | Tested on Windows |
 | 357 | Code artifacts with run, copy and download | Tested on Windows |
-| 358 | Chart artifacts | Should work |
+| 358 | Chart artifacts | Tested on Windows |
 | 359 | Diagram artifacts | Tested on Windows |
 | 360 | Artifact versions | Tested on Windows |
 | 361 | Edit artifacts by asking ("make the title bigger") | Tested on Windows |
@@ -448,16 +448,16 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 382 | Push-to-talk button | Tested on Windows |
 | 383 | Natural read-aloud voices with Piper, running on the Pi | Tested on Windows |
 | 384 | Voice choices | Tested on Windows |
-| 385 | Voice conversation mode | Should work |
+| 385 | Voice conversation mode | Tested on Windows |
 | 386 | Wake word ("Hey Pi"), off by default | Tested on Windows |
-| 387 | Interrupt by talking while it speaks | Should work |
+| 387 | Interrupt by talking while it speaks | Tested on Windows |
 | 388 | Read math aloud properly | Tested on Windows |
-| 389 | Voice notes | Should work |
+| 389 | Voice notes | Tested on Windows |
 | 390 | Pronunciation helper | Tested on Windows |
 | 391 | Language practice by voice | Tested on Windows |
 | 392 | Voice settings page | Tested on Windows |
 | 393 | Captions while it speaks | Tested on Windows |
-| 394 | Voice speed stat | Should work |
+| 394 | Voice speed stat | Tested on Windows |
 | 395 | Smart speaker mode with a USB mic and speaker on the Pi | Needs a Pi |
 
 ## L. Look and feel (396430)
@@ -468,7 +468,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 397 | Dark mode and light mode | Tested on Windows |
 | 398 | Your own name and logo for the AI (you pick the name) | Tested on Windows |
 | 399 | Smooth typing animation | Tested on Windows |
-| 400 | Sidebar that collapses | Should work |
+| 400 | Sidebar that collapses | Tested on Windows |
 | 401 | Phone-friendly layout, checked on many screen sizes | Tested on Windows |
 | 402 | Installable app (PWA), like your Akshaj Tech app | Tested on Windows |
 | 403 | Loading skeletons instead of blank screens | Tested on Windows |
@@ -516,17 +516,17 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 440 | Streaming API | Tested on Windows |
 | 441 | Tool-use API | Tested on Windows |
 | 442 | Image API | Tested on Windows |
-| 443 | API docs page | Should work |
+| 443 | API docs page | Tested on Windows |
 | 444 | Rate limits so one program can't hog the Pi | Tested on Windows |
 | 445 | Status page | Tested on Windows |
 | 446 | Uptime stats | Tested on Windows |
-| 447 | Error reports page | Should work |
+| 447 | Error reports page | Tested on Windows |
 | 448 | Version picker | Should work |
-| 449 | Model sizes | Should work |
+| 449 | Model sizes | Tested on Windows |
 | 450 | Token counter like big AIs | Tested on Windows |
-| 451 | Context window info | Should work |
+| 451 | Context window info | Tested on Windows |
 | 452 | Speed stats (tokens per second) | Tested on Windows |
-| 453 | System requirements page | Should work |
+| 453 | System requirements page | Tested on Windows |
 | 454 | Install script for another Pi 5 | Needs a Pi |
 | 455 | Backup and restore everything | Tested on Windows |
 | 456 | Update button | Needs a Pi |
@@ -612,7 +612,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 521 | Same look on Chrome, Safari, Edge and Firefox | Tested on Windows |
 | 522 | Readable everywhere | Tested on Windows |
 | 523 | Fast first load | Tested on Windows |
-| 524 | Consistent buttons | Should work |
+| 524 | Consistent buttons | Tested on Windows |
 | 525 | The project page (on the Akshaj Tech website) gets updated to show the new look | Tested on Windows |
 
 ## R. More of Claude's own features (526700)
@@ -672,7 +672,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 576 | Safe boards only | Tested on Windows |
 | 577 | Honest limit | Tested on Windows |
 | 578 | A person checks before paying | Tested on Windows |
-| 579 | Videos (MP4): slideshows and simple animations made with FFmpeg | Should work |
+| 579 | Videos (MP4): slideshows and simple animations made with FFmpeg | Tested on Windows |
 | 580 | Audio (MP3 and OGG), besides WAV | Tested on Windows |
 | 581 | E-books (EPUB) | Tested on Windows |
 | 582 | OpenDocument files (ODT, ODS, ODP) for LibreOffice | Needs LibreOffice for some formats |
@@ -732,7 +732,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 636 | Learning mode | Tested on Windows |
 | 637 | "Search my past chats": ask "what did we talk about last week?" and it finds and uses them | Tested on Windows |
 | 638 | Memory summary page that it keeps up to date, which you can edit | Tested on Windows |
-| 639 | Import memory from another AI (paste it in, checked before saving) | Should work |
+| 639 | Import memory from another AI (paste it in, checked before saving) | Tested on Windows |
 | 640 | Memory used in an answer is shown under it, with a link to the chat it came from | Tested on Windows |
 | 641 | Connectors | Tested on Windows |
 | 642 | Pi AI as an MCP server | Tested on Windows |
@@ -750,11 +750,11 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 654 | Coding helper for your project folders on the Pi | Tested on Windows |
 | 655 | Diff view of every change it made | Tested on Windows |
 | 656 | Checkpoints | Tested on Windows |
-| 657 | Project notes file (like CLAUDE.md) it reads at the start of every project chat | Should work |
+| 657 | Project notes file (like CLAUDE.md) it reads at the start of every project chat | Tested on Windows |
 | 658 | Your own slash commands | Tested on Windows |
 | 659 | Hooks | Tested on Windows |
 | 660 | Helpers (subagents): a big job is split into smaller jobs that run one after another | Tested on Windows |
-| 661 | Background tasks with a notification when they're done | Should work |
+| 661 | Background tasks with a notification when they're done | Tested on Windows |
 | 662 | Scheduled tasks | Tested on Windows |
 | 663 | Quick-ask popup | Tested on Windows |
 | 664 | Share to Pi AI from other phone apps (text, links and photos) | Off on purpose |
@@ -783,13 +783,13 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 687 | Tool use (function calling) with your own tools | Tested on Windows |
 | 688 | Prompt workbench page to test prompts and settings | Tested on Windows |
 | 689 | Evaluations | Tested on Windows |
-| 690 | Python and JavaScript client examples | Should work |
+| 690 | Python and JavaScript client examples | Tested on Windows |
 | 691 | Explain code line by line, and suggest fixes as a diff | Tested on Windows |
 | 692 | Translate a whole document and keep its layout | Tested on Windows |
 | 693 | Compare two documents and list the differences | Tested on Windows |
-| 694 | Write emails and letters in your tone, as a document you can copy | Should work |
+| 694 | Write emails and letters in your tone, as a document you can copy | Tested on Windows |
 | 695 | Summarize a long document into bullet points, with page numbers | Tested on Windows |
-| 696 | Turn notes into a polished essay outline | Should work |
+| 696 | Turn notes into a polished essay outline | Tested on Windows |
 | 697 | Brainstorm, then rank the ideas in a table | Tested on Windows |
 | 698 | Rewrite for a reading level (age 8, age 12 or adult) | Tested on Windows |
 | 699 | Check your argument for weak spots | Tested on Windows |

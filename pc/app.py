@@ -108,7 +108,11 @@ def find_arduino():
 
 
 # (a folder chip broke the whole chat page: it changed a const. And an error was shown, then wiped by the next refresh)
-PAGE = [("(on a Pi this can take a few minutes)", "(this can take a minute or more)"), ("🐢 The Pi is small but determined…", "🐢 Small steps, but determined…"),
+PAGE = [("function talkState(kind, text, hint) {\n", "function talkState(kind, text, hint) {\n  if (!$('talkorb')) return;\n"), ("function talkLog(html) { const l = $('talklog');", "function talkLog(html) { const l = $('talklog'); if (!l) return;"),
+        ("talk.floor = Math.max(0.004, sum / 12);", "talk.floor = Math.min(0.02, Math.max(0.004, sum / 12));"),      # (talking right away was taken for a loud room, and then it never heard you)
+        ("if (!spoke) { if (!done) start(); return; }", "if (!spoke) { if (!done && talk.stream) start(); return; }"),
+        ('<a class="act" href="/api/image?id=${g.id}&download=1">⬇️</a>', '<a class="act" href="/api/image?id=${g.id}&download=1" title="Save as PNG">⬇️ PNG</a><a class="act" href="/api/image?id=${g.id}&as=jpg" title="Save as JPG (smaller)">JPG</a>'), ('<option value="tall">Tall (phone, Shorts)</option><option value="wide">Wide (thumbnail)</option>', '<option value="tall">Tall (Shorts, phone)</option><option value="wide">Wide (YouTube thumbnail)</option>'),
+        ("(on a Pi this can take a few minutes)", "(this can take a minute or more)"), ("🐢 The Pi is small but determined…", "🐢 Small steps, but determined…"),
         ("if (a.checked_by || a.tool) rows.push(['Worked out by', CHECKED_BY[a.checked_by] || esc(a.checked_by || a.tool)]);", "if (a.checked_by || a.tool || a.engine || a.checked === 'exact') rows.push(['Worked out by', CHECKED_BY[a.checked_by || (a.engine ? 'math engine' : a.checked === 'exact' ? 'python' : '')] || esc(a.checked_by || a.tool)]);"),
         ("return text.replace(/```[\\s\\S]*?```/g, ' (code) ')", "return text.replace(/```[\\s\\S]*?```/g, ' (code) ').replace(/(\\d|\\))\\s*\\*\\s*(?=[\\d(])/g, '$1 × ')"),
         ("opinion: ['💭', 'Opinion or reasons',", "attached: ['📎', 'From your file', 'It read your file, but nothing checked every sentence'], opinion: ['💭', 'Opinion or reasons',"), ("const label = {checked: '✅ Checked',", "const label = {attached: '📎 From your file (not every sentence was checked)', checked: '✅ Checked',"),
@@ -411,6 +415,8 @@ def install_once():
     parts.install(server, send, HERE)
     network.install(server, send, HERE)
     music.install(server, send, HERE)
+    import finishing
+    finishing.install(server, send)
     checked_get, checked_post = H.do_GET, H.do_POST
 
     def ours(work):

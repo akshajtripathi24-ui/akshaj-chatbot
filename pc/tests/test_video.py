@@ -98,6 +98,9 @@ class Video(unittest.TestCase):
         self.assertEqual([V.seconds(t) for t in ("1:23", "83", "0:05.5", "1:00:01", "1m 5s", "90s")], [83, 83, 5.5, 3601, 65, 90]); self.assertIsNone(V.kind("virus.exe"))
         with self.assertRaisesRegex(V.Cant, "only 0:04"): self.do("trim", "clip.mp4", start="9")
 
+    def test_little_videos_in_a_chat(self):
+        import moretools
+        r = moretools.video("make a 3 second countdown video"); self.assertTrue(r and r.get("file"), r); name, data = r["file"]; self.assertTrue(name.endswith(".mp4")); self.assertIn(b"ftyp", data[:32]); p = os.path.join(tempfile.mkdtemp(), name); open(p, "wb").write(data); self.assertGreater(len(data), 3000); print("countdown:", name, len(data), r["text"][:120])
     def test_numbers(self): self.assertEqual(sorted(t[0] for t in V.TOOLS.values()), list(range(81, 108)))
 
 
