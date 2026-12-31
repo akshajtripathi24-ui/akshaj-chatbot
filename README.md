@@ -33,7 +33,8 @@ Run it again to update: your chats and settings are kept. Only that computer can
 - **Things it keeps for you:** a shopping list, habits, birthdays, countdowns, spending, who owes what, and where you put things. Locked with your sign-in.
 - **Programming help:** finds mistakes in Python you paste, explains Python and Arduino errors, spots passwords before you share code, and 39 more. It never runs what you paste unless you ask.
 - **Games page:** 20 games that work without internet, like chess against the computer, sudoku, falling blocks and word guess.
-- **Exact tools:** 236 so far, with word finders, secret codes and puzzle solvers, and 50 for chemistry, biology, physics, space and lab work. For the workshop: voltage dividers, LiPo levels, servo torque and gear ratios. For school: grades and GPA, what you need on the final, reading level, chemistry, Punnett squares and more. The [whole list](docs/extra-features.md) grows to 500 extra features.
+- **Writing page:** marks spelling, grammar and style while you type, with the reason. Drafts are locked with your sign-in, and it saves Word files the way schools want them.
+- **Exact tools:** 270 so far, with word finders, secret codes and puzzle solvers, and 50 for chemistry, biology, physics, space and lab work. For the workshop: voltage dividers, LiPo levels, servo torque and gear ratios. For school: grades and GPA, what you need on the final, reading level, chemistry, Punnett squares and more. The [whole list](docs/extra-features.md) grows to 500 extra features.
 - **Connectors:** GitHub, Gmail, Google Calendar, Drive, Notion, Canva and more, a search of the public MCP connector list, and a form to build your own from any web service. Reading happens straight away. Anything that could change something asks first. Just ask, like "show my GitHub repos": no @ needed. You can connect more than one Google account. It can change files in your GitHub repos, and shows you the exact lines first.
 - **30 more skills** for school, building and coding, YouTube, planning and everyday things (`pc/more_skills.py`).
 - **Pictures,** if you say yes in the setup. Powered by Stability AI: SD-Turbo is free for personal use under the [Stability AI Community License](https://huggingface.co/stabilityai/sd-turbo/blob/main/LICENSE.md).
@@ -70,4 +71,4 @@ Run the tests with `npm test` (Node 22 or newer). To put a change on the website
 
 MIT License.
 
-The word list in `pc/words.gz` is ENABLE (public domain), with rude words left out. Which words are common comes from [dolph/dictionary](https://github.com/dolph/dictionary), based on Wiktionary's TV and film word counts.
+The word lists are ENABLE, the CMU Pronouncing Dictionary and WordNet 3.0. Their licenses are in [pc/NOTICE.txt](pc/NOTICE.txt).

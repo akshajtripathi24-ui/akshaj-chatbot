@@ -1060,7 +1060,8 @@ def paste(raw):
     first = rows[0].strip()
     asks = not CODE.search(rows[0]) and (first.endswith((":", "?")) or len(first.split()) > 2 and not re.search(r"[,;\t|]\S", first))
     head, rest = (first, "\n".join(rows[1:]).strip("\n")) if asks else ("", t)
-    if not rest or not (answer(t) or len(CODE.findall(rest)) >= 2 or rows_of(rest) and len({len(r) for r in rows_of(rest)}) == 1 and len(rows_of(rest)) > 2):
+    import writing
+    if not rest or not (answer(t) or writing.answer(t) or len(CODE.findall(rest)) >= 2 or rows_of(rest) and len({len(r) for r in rows_of(rest)}) == 1 and len(rows_of(rest)) > 2):
         return raw
     return (head + "\n" if head else "") + "```\n" + rest[:7900 - len(head)] + "\n```"
 

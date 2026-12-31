@@ -2,7 +2,7 @@
 
 These come on top of the 700 from my Pi Self-Learning AI. A feature is only on this list when a test proves it, on Windows too. "Exact" means Python works it out, so the AI can't get it wrong.
 
-**Done: 290 of 500**
+**Done: 340 of 500**
 
 ## Workshop: electronics and robots (exact)
 | # | Feature | Try asking |
@@ -279,6 +279,44 @@ These come on top of the 700 from my Pi Self-Learning AI. A feature is only on t
 | 269 | Mazes to print | Make a maze |
 | 270 | Play a game from the chat | Play chess |
 
+## Writing (by rules, not AI)
+| # | Feature | Try asking |
+|---|---|---|
+| 291 | Check my writing | Check my writing: Their going to the store tommorow. i should of went with them , but its to late. |
+| 292 | Check my spelling | Check my spelling: I recieve teh letter |
+| 293 | Counting words and letters | Count the characters in: hello world |
+| 294 | Words you use too much | Most used words in: the robot saw the robot and the cat |
+| 295 | Finding passive voice | Find passive voice in: The ball was thrown by Sam |
+| 296 | Sentences that are too long | Find long sentences in: it stopped. |
+| 297 | Cutting wordy phrases | Cut the wordy phrases: In order to win, we made a decision due to the fact that it was late. |
+| 298 | Title case and more | Title case: the lord of the rings |
+| 299 | Straight or curly quotes | Fix the quotes in: “hi” |
+| 300 | Joining broken lines | Remove the line breaks: The ro- bot is here now. |
+| 301 | Contractions in and out | Expand contractions: I can't go, it's late and he'd better leave |
+| 302 | American and British spelling | Convert to British spelling: The color of the center |
+| 303 | Rhymes | What rhymes with cat? |
+| 304 | Syllables and stress | How many syllables in banana? |
+| 305 | Haiku checker | Is this a haiku: an old silent pond / a frog jumps into the pond / splash silence again |
+| 306 | Rhyme schemes | Rhyme scheme of cat / dog / hat / log |
+| 307 | Synonyms, by meaning | Synonyms for happy |
+| 308 | Opposites | Opposite of hot |
+| 309 | Plurals | Plural of cactus |
+| 310 | Past tense | Past tense of go |
+| 311 | A or an | Is it a or an hour? |
+| 312 | Numbers as words | Write 1234 in words |
+| 313 | Which word is right? | Affect or effect? |
+| 314 | Acronyms | Acronym for smart home helper |
+| 315 | Alliteration | Alliteration for robot |
+| 316 | MLA and APA headings | Make an MLA heading |
+| 317 | Essay plans with word counts | Plan a 1000 word essay with 5 paragraphs |
+| 318 | How long writing takes | How long does it take to write 500 words? |
+| 319 | Transition words | Transition words for contrast |
+| 320 | Sentence starters | Sentence starters for a conclusion |
+| 321 | Will it fit? | Is my tweet too long: hello |
+| 322 | Sorting works cited | Sort my works cited: The Zoo; Adams, B.; A Cat |
+| 323 | What changed between two drafts | Compare my drafts: |
+| 324 | Hiding personal details | Remove personal info from: My name is Sam Lee, call me at 555-123-4567 or sam@x.com. I live at 12 Oak Street. |
+
 ## Making videos: the Video page
 | # | Feature | What it does |
 |---|---|---|
@@ -333,3 +371,23 @@ These come on top of the 700 from my Pi Self-Learning AI. A feature is only on t
 | 288 | Repeat it | Copy the lights and tones, one longer each time |
 | 289 | Reaction time | How fast can you click? |
 | 290 | Typing speed | How many words a minute? |
+
+## The Writing page
+| # | Feature | What it does |
+|---|---|---|
+| 325 | Mistakes marked while you type | Spelling, grammar and punctuation, with the reason |
+| 326 | Fix one, or all at once | One click, and Ctrl+Z takes it back |
+| 327 | Style tips | Long sentences, passive voice, weak and repeated words |
+| 328 | Live counts | Words, letters, sentences, and how long it takes to read or say |
+| 329 | A word goal | A bar fills up while you write |
+| 330 | Locked drafts | Saved by itself, and locked with your sign-in |
+| 331 | Older versions | Go back to how a draft was before |
+| 332 | Find and replace | In the whole draft |
+| 333 | Focus mode | Only your words on the screen |
+| 334 | Read it out loud | You hear mistakes that you don't see |
+| 335 | A writing timer | 15, 25 or 45 minutes |
+| 336 | Other words for this word | Select a word to see them |
+| 337 | Reading level and sentence lengths | See if all your sentences are the same length |
+| 338 | Save as a Word file | Double-spaced in Times New Roman, the way teachers want it |
+| 339 | Open Word and text files | Go on with something you started |
+| 340 | Ask the AI about it | Sends your draft to a chat for feedback |

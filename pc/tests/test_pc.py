@@ -1,5 +1,5 @@
 """Starts the real app with a pretend model, and checks it on this computer (GitHub runs this on Windows and Linux)."""
-import http.cookiejar, http.server, json, os, subprocess, sys, tempfile, threading, time, unittest, urllib.error, urllib.parse, urllib.request
+import http.cookiejar, http.server, json, os, re, subprocess, sys, tempfile, threading, time, unittest, urllib.error, urllib.parse, urllib.request
 PC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT, OLLAMA = 8791, 11434
 SEEN = []
@@ -160,6 +160,12 @@ class SandboxTest(unittest.TestCase):
     def test_too_much_memory_is_stopped(self): r = self.run_code("x = 'a' * (900 * 1024 * 1024)\nprint(len(x))"); self.assertFalse(r["ok"], r)
     def test_files_and_network_are_blocked(self):
         for code in ("open('x')", "import os", "import socket", "().__class__"): self.assertTrue(self.run_code(code)["blocked"], code)
+
+    def test_every_color_has_a_value(self):
+        """A color name that isn't defined makes text or marks invisible, and nothing else notices."""
+        skin = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "skin"); read = lambda n: open(os.path.join(skin, n), encoding="utf-8").read(); shared = set(re.findall(r"(--[\w-]+)\s*:", read("skin.css")))
+        for page in ("connect", "video", "games", "write"):
+            text = read(page + ".html"); have = shared | set(re.findall(r"(--[\w-]+)\s*:", text)); self.assertEqual(set(re.findall(r"var\((--[\w-]+)\)", text + read(page + ".js"))) - have, set(), page)
 
 
 if __name__ == "__main__":

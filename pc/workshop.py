@@ -450,6 +450,7 @@ def install():
     import school
     import science
     import studio
+    import writing
     plug(answer)
     plug(school.answer)
     plug(studio.answer)
@@ -457,3 +458,4 @@ def install():
     plug(coding.answer)
     plug(science.answer)
     plug(puzzles.answer)
+    plug(writing.answer)
