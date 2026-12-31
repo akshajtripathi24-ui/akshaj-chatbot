@@ -2,8 +2,8 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 263 | A test uses it on a real Windows computer |
-| Should work | 414 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Tested on Windows | 311 | A test uses it on a real Windows computer |
+| Should work | 366 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
 | Needs a program | 5 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
@@ -179,36 +179,36 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 
 | | Feature | On a PC |
 |---|---|---|
-| 151 | Upload a photo and ask about it ("what is this part?") | Should work |
+| 151 | Upload a photo and ask about it ("what is this part?") | Tested on Windows |
 | 152 | Read text in images (OCR): signs, worksheets and screenshots | Should work |
-| 153 | Circuit photo helper | Should work |
+| 153 | Circuit photo helper | Tested on Windows |
 | 154 | Error screenshot helper | Should work |
 | 155 | Math photo solver | Should work |
 | 156 | Diagram explainer | Should work |
-| 157 | Plant, rock and bug guesses, marked as guesses | Should work |
-| 158 | Compare two pictures | Should work |
-| 159 | Count objects in a photo, marked as an estimate | Should work |
-| 160 | Describe a picture for accessibility | Should work |
+| 157 | Plant, rock and bug guesses, marked as guesses | Tested on Windows |
+| 158 | Compare two pictures | Tested on Windows |
+| 159 | Count objects in a photo, marked as an estimate | Tested on Windows |
+| 160 | Describe a picture for accessibility | Tested on Windows |
 | 161 | PDF upload | Tested on Windows |
 | 162 | Word documents | Tested on Windows |
 | 163 | Spreadsheets | Tested on Windows |
-| 164 | Code files | Should work |
+| 164 | Code files | Tested on Windows |
 | 165 | Text files and Markdown | Tested on Windows |
-| 166 | Multiple files at once | Should work |
-| 167 | File summary | Should work |
-| 168 | Quote finder | Should work |
-| 169 | Table extractor | Should work |
+| 166 | Multiple files at once | Tested on Windows |
+| 167 | File summary | Tested on Windows |
+| 168 | Quote finder | Tested on Windows |
+| 169 | Table extractor | Tested on Windows |
 | 170 | Drag and drop files into the chat | Should work |
 | 171 | Paste images straight from the clipboard | Should work |
-| 172 | File size and type check before uploading | Should work |
+| 172 | File size and type check before uploading | Tested on Windows |
 | 173 | Files stay on the Pi, locked with your account's encryption | Tested on Windows |
-| 174 | File library | Should work |
+| 174 | File library | Tested on Windows |
 | 175 | Camera button on phones to take a photo for the chat | Should work |
 | 176 | Webcam snapshot from the Pi camera, if one is connected | Needs a Pi |
 | 177 | Smart home tie-in | Should work |
-| 178 | Image answer check | Should work |
-| 179 | Long document mode | Should work |
-| 180 | Per-chat file list | Should work |
+| 178 | Image answer check | Tested on Windows |
+| 179 | Long document mode | Tested on Windows |
+| 180 | Per-chat file list | Tested on Windows |
 
 ## E. Chat features like Claude's (181235)
 
@@ -241,7 +241,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 205 | Quick replies | Should work |
 | 206 | Rewrite tools for your own text | Should work |
 | 207 | Summarize this chat | Should work |
-| 208 | Turn a chat into notes or flashcards | Should work |
+| 208 | Turn a chat into notes or flashcards | Tested on Windows |
 | 209 | Quiz me on what we talked about | Should work |
 | 210 | Study mode | Tested on Windows |
 | 211 | Homework helper mode that explains steps instead of just giving answers | Should work |
@@ -274,15 +274,15 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 
 | | Feature | On a PC |
 |---|---|---|
-| 236 | Thinking mode | Should work |
+| 236 | Thinking mode | Tested on Windows |
 | 237 | Show thinking | Should work |
-| 238 | Thinking time limit so the Pi doesn't think forever | Should work |
-| 239 | Auto-think | Should work |
-| 240 | Plan first | Should work |
-| 241 | Step checker | Should work |
-| 242 | Break down hard problems into smaller questions | Should work |
-| 243 | Compare options in a table with pros and cons | Should work |
-| 244 | Logic puzzles helper with a Python solver for exact answers | Should work |
+| 238 | Thinking time limit so the Pi doesn't think forever | Tested on Windows |
+| 239 | Auto-think | Tested on Windows |
+| 240 | Plan first | Tested on Windows |
+| 241 | Step checker | Tested on Windows |
+| 242 | Break down hard problems into smaller questions | Tested on Windows |
+| 243 | Compare options in a table with pros and cons | Tested on Windows |
+| 244 | Logic puzzles helper with a Python solver for exact answers | Tested on Windows |
 | 245 | Chess and checkers move checker with a real game engine for exactness | Should work |
 | 246 | Sudoku solver that is exact, with explained steps | Tested on Windows |
 | 247 | Probability calculator that is exact | Tested on Windows |
@@ -291,13 +291,13 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 250 | Geometry helper | Tested on Windows |
 | 251 | Statistics helper | Tested on Windows |
 | 252 | Graph a function | Tested on Windows |
-| 253 | Estimate mode | Should work |
+| 253 | Estimate mode | Tested on Windows |
 | 254 | "Show your work" for every reasoning answer | Should work |
-| 255 | Reasoning check | Should work |
+| 255 | Reasoning check | Tested on Windows |
 | 256 | Counterexample finder for "is this always true?" | Tested on Windows |
 | 257 | Units through every step | Should work |
 | 258 | Reasoning practice at night, part of self-training | Should work |
-| 259 | Thinking summary | Should work |
+| 259 | Thinking summary | Tested on Windows |
 | 260 | Reasoning score on the accuracy page | Should work |
 
 ## G. Tools (261295)
@@ -333,8 +333,8 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 287 | CSV to chart | Tested on Windows |
 | 288 | Word counter and reading time | Should work |
 | 289 | Citation maker in MLA and APA styles from a Wikipedia source | Tested on Windows |
-| 290 | Flashcard maker with export | Should work |
-| 291 | Mind-map maker | Should work |
+| 290 | Flashcard maker with export | Tested on Windows |
+| 291 | Mind-map maker | Tested on Windows |
 | 292 | Timeline maker from dates in an answer | Tested on Windows |
 | 293 | Map pins for places, with OpenStreetMap and no Google | Tested on Windows |
 | 294 | Tool picker | Should work |
@@ -412,32 +412,32 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 351 | Projects | Tested on Windows |
 | 352 | Project knowledge | Tested on Windows |
 | 353 | Project instructions | Tested on Windows |
-| 354 | Artifacts panel | Should work |
-| 355 | Live HTML preview | Should work |
+| 354 | Artifacts panel | Tested on Windows |
+| 355 | Live HTML preview | Tested on Windows |
 | 356 | Document artifacts | Should work |
-| 357 | Code artifacts with run, copy and download | Should work |
+| 357 | Code artifacts with run, copy and download | Tested on Windows |
 | 358 | Chart artifacts | Should work |
-| 359 | Diagram artifacts | Should work |
+| 359 | Diagram artifacts | Tested on Windows |
 | 360 | Artifact versions | Should work |
-| 361 | Edit artifacts by asking ("make the title bigger") | Should work |
-| 362 | Mini apps | Should work |
-| 363 | Arduino sketch artifacts with a pin diagram | Should work |
-| 364 | Slide maker | Should work |
-| 365 | Worksheet maker with an answer key | Should work |
+| 361 | Edit artifacts by asking ("make the title bigger") | Tested on Windows |
+| 362 | Mini apps | Tested on Windows |
+| 363 | Arduino sketch artifacts with a pin diagram | Tested on Windows |
+| 364 | Slide maker | Tested on Windows |
+| 365 | Worksheet maker with an answer key | Tested on Windows |
 | 366 | Quiz maker you can take in the panel | Should work |
 | 367 | Flashcard deck artifacts | Should work |
-| 368 | Lesson plan maker | Should work |
-| 369 | Story artifacts with chapters | Should work |
-| 370 | Script writer for your YouTube videos, in your style | Should work |
-| 371 | Video description and tags helper | Should work |
-| 372 | Thumbnail text ideas | Should work |
+| 368 | Lesson plan maker | Tested on Windows |
+| 369 | Story artifacts with chapters | Tested on Windows |
+| 370 | Script writer for your YouTube videos, in your style | Tested on Windows |
+| 371 | Video description and tags helper | Tested on Windows |
+| 372 | Thumbnail text ideas | Tested on Windows |
 | 373 | Artifact gallery | Tested on Windows |
-| 374 | Export artifacts as files | Should work |
+| 374 | Export artifacts as files | Tested on Windows |
 | 375 | Share artifacts on your home network | Off on purpose |
 | 376 | Templates for common artifacts | Should work |
-| 377 | Artifact safety | Should work |
-| 378 | Side-by-side view | Should work |
-| 379 | Full-screen artifact view | Should work |
+| 377 | Artifact safety | Tested on Windows |
+| 378 | Side-by-side view | Tested on Windows |
+| 379 | Full-screen artifact view | Tested on Windows |
 | 380 | Artifact search | Tested on Windows |
 
 ## K. Voice (381395)

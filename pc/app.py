@@ -107,7 +107,7 @@ def find_arduino():
                                                        "and its COM port, and press Upload. (Checked by avr-gcc, the same compiler the Arduino IDE uses.)")
 
 
-PAGE = [("${t.length}/600 characters", "${t.length} characters"), ("textContent.slice(0, 600)", "textContent.slice(0, 4000)"), ("shared.slice(0, 600)", "shared.slice(0, 4000)"), ("doesn't change on a Pi. What grows is a memory of checked facts. With the PC helper on, those facts also train a small <b>helper brain</b> on your PC every night (below): that one's weights really do change.", "doesn't change. What grows is a memory of checked facts. Those facts can also train a small <b>helper brain</b> once a day (below): that one's weights really do change. To see what it learned, type <b>ask the helper brain:</b> and a question in a chat."),
+PAGE = [("🔌 Pins this sketch uses", "Pins this sketch uses"), ("✅ No pin problems found", "No pin problems found"), ('`<div class="w">⚠️ ${esc(w)}</div>`', '`<div class="w">${esc(w)}</div>`'), ("title: '🔌 Pins: '", "title: 'Pins: '"), ("${t.length}/600 characters", "${t.length} characters"), ("textContent.slice(0, 600)", "textContent.slice(0, 4000)"), ("shared.slice(0, 600)", "shared.slice(0, 4000)"), ("doesn't change on a Pi. What grows is a memory of checked facts. With the PC helper on, those facts also train a small <b>helper brain</b> on your PC every night (below): that one's weights really do change.", "doesn't change. What grows is a memory of checked facts. Those facts can also train a small <b>helper brain</b> once a day (below): that one's weights really do change. To see what it learned, type <b>ask the helper brain:</b> and a question in a chat."),
         ("Helper brain (trained on your PC every night at 1 am): ", "Helper brain (trained once a day, while the chat is quiet): "), ("the PC helper isn\\'t on right now.", "the training tools aren\\'t installed. Run the setup command again and say yes to the helper brain."), ("It tries again tonight at 1 am, or press the button.", "It tries again tomorrow, or press the button."),
         ("Sent to your PC: it trains for a few minutes, downloads to the Pi (slow Wi-Fi can take 20+ minutes), then takes an exam here.", "Training has started. It can take 10 to 40 minutes, then it takes an exam. You can keep chatting, and closing the app stops it."),
         ("🔌 Connectors</h2>", "🔌 My own projects</h2>"), ("Your Pi time", "Your AI time"), ("Pi health", "Computer health"), ("(about a minute on a Pi)", "(about a minute)"), ("They stay on this Pi", "They stay on this computer"), ("on this Pi", "on this computer"),
@@ -314,6 +314,8 @@ def install_once():
     harmless.install()
     import honest
     honest.install()
+    import makers
+    makers.install()
     identity.install()
     more_skills.install()
     import makefiles                                            # new files say who really made them

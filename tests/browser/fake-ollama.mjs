@@ -8,12 +8,14 @@ export const start = () => new Promise((ok) => {
     if (q.url === "/api/generate") return r.end('{"response":"Hello from the model."}');
     if (b.format?.properties?.tool) { const q = b.messages.at(-1).content, made = /robot-arm/.test(q); return r.end(JSON.stringify({ message: { content: JSON.stringify({ tool: made ? "create_issue" : "none" }) } })); }
     if (b.format?.properties?.title && b.format.properties.repo) return r.end(JSON.stringify({ message: { content: '{"repo":"robot-arm","title":"Fix the claw"}' } }));
-    const last = b.messages?.at(-1)?.content || "", say = /Blorptown/.test(last) ? "Greta Vane founded it." : /python/i.test(last) ? "Here:\n```python\nprint(6*7)\n```\nIt prints 42." : /table/i.test(last) ? "| City | People |\n|---|---|\n| Rome | 28 |\n| Oslo | 7 |" : "Hello from the model.";
+    const last = b.messages?.at(-1)?.content || "", say = /counter page/.test(last) ? PANEL : /blink sketch/.test(last) ? "```cpp\nconst int LED = 13;\nvoid setup() { pinMode(LED, OUTPUT); }\nvoid loop() { digitalWrite(LED, HIGH); delay(500); }\n```" : /Blorptown/.test(last) ? "Greta Vane founded it." : /python/i.test(last) ? "Here:\n```python\nprint(6*7)\n```\nIt prints 42." : /table/i.test(last) ? "| City | People |\n|---|---|\n| Rome | 28 |\n| Oslo | 7 |" : "Hello from the model.";
     if (b.stream === false) return r.end(JSON.stringify({ message: { content: say } }));
     for (const w of say.match(/[\s\S]{1,12}/g)) { r.write(JSON.stringify({ message: { content: w } }) + "\n"); await new Promise((k) => setTimeout(k, 15)); }
     r.end(JSON.stringify({ done: true, done_reason: "stop", eval_count: 9, eval_duration: 1e9 }) + "\n");
   }); s.listen(11434, "127.0.0.1", () => ok(s));
 });
+// A small app that also tries to get at your things. It writes what it could reach.
+const PANEL = "Here:\n```html\n<!doctype html><html><head><title>Counter</title></head><body><button id=b>0</button><p id=got></p><script>b.onclick = () => b.textContent++;\nconst got = []; try { got.push('page ' + parent.document.title); } catch { } try { if (document.cookie) got.push('cookie'); } catch { } try { localStorage.x = 1; got.push('storage'); } catch { }\nfetch('http://localhost:8792/api/files').then(() => got.push('files')).catch(() => { }).finally(() => { document.getElementById('got').textContent = got.length ? 'reached: ' + got : 'reached nothing'; });</script></body></html>\n```";
 // A pretend GitHub connector. used = the tools that really ran
 export const connector = (port) => new Promise((ok) => {
   const used = [], tools = [["get_me", "My GitHub user", [], true], ["search_repositories", "Find repositories", ["query"], true], ["create_issue", "Create an issue in a repository", ["repo", "title"], false]].map(([name, description, props, readOnlyHint]) => ({ name, description, inputSchema: { type: "object", properties: Object.fromEntries(props.map((x) => [x, { type: "string" }])) }, annotations: { readOnlyHint } }));

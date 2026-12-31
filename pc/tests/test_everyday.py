@@ -18,16 +18,18 @@ def sample(schema):
 
 class Model(http.server.BaseHTTPRequestHandler):
     """Says the same thing every time. If an answer is right, the app worked it out. seen: everything it was told."""
-    seen, options, reply = [], [], "This is the pretend model."
+    seen, options, sent, reply, can = [], [], [], "This is the pretend model.", ["completion"]
     def log_message(self, *a): pass
     def out(self, *rows): self.send_response(200); self.end_headers(); self.wfile.write("\n".join(map(json.dumps, rows)).encode())
     def do_GET(self): self.out({"version": "0", "models": [{"name": "test:latest"}]})
     def do_POST(self):
         b = json.loads(self.rfile.read(int(self.headers["Content-Length"])) or b"{}"); say = Model.reply(b) if callable(Model.reply) else Model.reply
-        if "messages" in b: Model.options.append(b.get("options") or {}); Model.seen.append("\n".join(str(m.get("content")) for m in b["messages"]))
-        if self.path == "/api/show": return self.out({"capabilities": ["completion"]})
-        if self.path == "/api/generate": return self.out({"response": say})
-        if isinstance(b.get("format"), dict): say = json.dumps(sample(b["format"]))
+        if "messages" in b: Model.options.append(b.get("options") or {}); Model.sent.append(b); Model.seen.append("\n".join(str(m.get("content")) for m in b["messages"]))
+        if self.path == "/api/show": return self.out({"capabilities": Model.can})
+        if self.path == "/api/generate": return self.out({"response": say["content"] if isinstance(say, dict) else say})
+        if isinstance(b.get("format"), dict) and not callable(Model.reply): say = json.dumps(sample(b["format"]))
+        if isinstance(say, dict) and b.get("stream"): return self.out(*[{"message": {"content": "", "thinking": say["thinking"][i:i + 200]}} for i in range(0, len(say["thinking"]) if b.get("think") else 0, 200)], {"message": {"content": say["content"]}}, {"done": True})
+        if isinstance(say, dict): say = say["content"]
         if b.get("stream"): return self.out({"message": {"content": say}}, {"done": True, "eval_count": 5, "eval_duration": 10 ** 9})
         self.out({"message": {"content": say}})
 
