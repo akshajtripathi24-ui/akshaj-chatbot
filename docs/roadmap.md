@@ -44,7 +44,7 @@ What he chose: reminders ring while the page is open, with a calendar file for t
 
 - [x] PC: move more features from "should work" to "tested on Windows" (see `docs/pi-features.md`). Left: the new look (396, 501) and iPhone edges (520) need a person; smart home, weather station and stock tracker (177, 270, 271, 273) need those devices; trying an older version (448), a sound file of an answer (549) and better voices (224) are ideas for later; 493 and 496 are about the Pi's own hardware
 - [x] Website: timers, to-do lists and reminders, from plain sentences and on a Planner page
-- [ ] Website: use skills there too
+- [x] Website: all 38 skills, and visitors can make their own
 - [ ] Website: hands-free voice conversations
 - [x] PC: the 500 extra features, in tested groups of 10 to 30, listed in `docs/extra-features.md` (all 500 done: electronics and robots, school, making videos, everyday life, programming, science, games and puzzles, writing, building and 3D printing, websites and networks, music and sound). `python tools/extra_list.py` writes the list from the tests.
 

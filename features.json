@@ -318,5 +318,30 @@
     "note": "Only after you turn them on"
    }
   ]
+ },
+ {
+  "group": "Skills",
+  "features": [
+   {
+    "name": "38 built-in skills",
+    "status": "yes",
+    "note": "The same ones as in the PC version: school, coding, YouTube, writing and planning"
+   },
+   {
+    "name": "Skills switch on by themselves",
+    "status": "yes",
+    "note": "The answer says which one it used"
+   },
+   {
+    "name": "Make your own skills",
+    "status": "yes",
+    "note": "On the Skills page, or \"make a skill called Haiku: always answer with a haiku\""
+   },
+   {
+    "name": "Keep a skill on for a whole chat",
+    "status": "yes",
+    "note": "Press Use, or type / and its name"
+   }
+  ]
  }
 ]
