@@ -71,6 +71,9 @@ class Video(unittest.TestCase):
     def test_sound(self):
         ff("-i", "busy.mp4", "-af", "volume=0.05", "-c:v", "copy", "soft.mp4"); self.assertLess(loud(os.path.join(D, "soft.mp4")), -35); p, = self.do("loudness", "soft.mp4"); self.assertAlmostEqual(loud(p), -14, delta=2.5); a = loud(os.path.join(D, "busy.mp4")); self.assertAlmostEqual(loud(self.do("volume", "busy.mp4", percent=50)[0]), a - 6, delta=0.7)
         ff("-f", "lavfi", "-i", "anoisesrc=d=4:a=0.02:c=pink", "-i", "busy.mp4", "-map", "1:v", "-map", "0:a", "-c:v", "copy", "hiss.mp4"); self.assertLess(loud(self.do("denoise", "hiss.mp4", strength="a lot")[0], 1.5), loud(os.path.join(D, "hiss.mp4"), 1.5) - 6)
+        ff("-i", "hiss.mp4", "-af", "volume='if(between(t,0.5,1),0,1)':eval=frame", "-c:v", "copy", "gap.mp4"); self.assertLess(loud(self.do("denoise", "gap.mp4", strength="a lot")[0], 1.8), loud(os.path.join(D, "gap.mp4"), 1.8) - 6, "a moment of perfect silence isn't the noise")
+        ff("-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", "1", "-c:a", "aac", "nothing.m4a")
+        with self.assertRaisesRegex(V.Cant, "silent"): self.do("denoise", "nothing.m4a")
         p, = self.do("to_mp3", "clip.mp4"); self.assertFalse(self.is_(p, 4)["video"]); self.is_(self.do("mute", "clip.mp4")[0], 4, sound=False)
         with self.assertRaisesRegex(V.Cant, "no sound"): self.do("to_mp3", "mute.mp4")
     def test_music_gets_quieter(self):

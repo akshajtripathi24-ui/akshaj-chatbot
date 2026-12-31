@@ -265,12 +265,12 @@ def silences(j):
     return [(out, "no silences (%s shorter)" % ("%d s" % round(i["seconds"] - kept) if i["seconds"] - kept < 60 else clock(i["seconds"] - kept) + " min"))]
 
 
-def sound_only(j, chain, name, copy=True):
+def sound_only(j, chain, name, start=0.0):
     """Changes the sound and keeps the picture exactly as it is."""
     need(j.a, "sound")
     v = j.a["info"]["video"]
     keep = ["-c:v", "copy"] if j.a["info"]["codec"] == "h264" else H264
-    j.run(src(j.a) + (["-map", "0:v:0"] + keep if v else []) + ["-map", "0:a:0", "-af", chain] + (AAC + FAST if v else ["-b:a", "192k"]) + ["out.mp4" if v else "out.mp3"], j.a["info"]["seconds"])
+    j.run(src(j.a) + (["-map", "0:v:0"] + keep if v else []) + ["-map", "0:a:0", "-af", chain] + (AAC + FAST if v else ["-b:a", "192k"]) + ["out.mp4" if v else "out.mp3"], j.a["info"]["seconds"], start)
     return [("out.mp4" if v else "out.mp3", name)]
 
 
@@ -280,12 +280,13 @@ def loudness(j):
 
 def denoise(j):
     need(j.a, "sound")
-    said = subprocess.run([ffmpeg(), "-hide_banner"] + src(j.a) + ["-vn", "-af", "highpass=f=80,astats=measure_perchannel=none:measure_overall=RMS_trough", "-f", "null", "-"], cwd=j.folder, capture_output=True, timeout=1800).stderr.decode("utf-8", "replace")
-    m = re.search(r"RMS trough dB: (-[\d.]+)", said)            # (the quietest moment: that's the noise by itself)
-    if not m:
-        raise Cant("There's no noise between the words, so there's nothing to clean.")
-    floor = max(-75, min(-22, float(m[1]) + 6))
-    return sound_only(j, "highpass=f=80,afftdn=nr=%d:nf=%.1f" % ({"a little": 10, "normal": 18, "a lot": 28}[j.pick("strength", ("a little", "normal", "a lot"), "normal")], floor), "less noise")
+    j.run(src(j.a) + ["-vn", "-ac", "1", "-ar", "48000", "-af", "highpass=f=80,asetnsamples=n=4800,astats=metadata=1:reset=1:measure_perchannel=none:measure_overall=RMS_level,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=levels.txt", "-f", "null", "-"], j.a["info"]["seconds"], 0, 0.3, "Listening to the noise")
+    with open(os.path.join(j.folder, "levels.txt"), encoding="utf-8") as f:
+        levels = sorted(x for x in (float(v) for v in re.findall(r"RMS_level=(-?\d[\d.]*)", f.read())) if x > -85)          # (perfect silence, like in a fade, isn't noise)
+    if not levels:
+        raise Cant("It's silent, so there's nothing to clean.")
+    floor = max(-75, min(-22, levels[len(levels) // 10] + 6))    # (the quiet tenth of it: that's mostly the noise by itself)
+    return sound_only(j, "highpass=f=80,afftdn=nr=%d:nf=%.1f" % ({"a little": 10, "normal": 18, "a lot": 28}[j.pick("strength", ("a little", "normal", "a lot"), "normal")], floor), "less noise", 0.3)
 
 
 def volume(j):
