@@ -465,3 +465,5 @@ def install():
     plug(making.answer)
     plug(weblab.answer)
     plug(tunes.answer)
+    import honest
+    plug(honest.ago)

@@ -23,7 +23,7 @@ class Model(http.server.BaseHTTPRequestHandler):
     def out(self, *rows): self.send_response(200); self.end_headers(); self.wfile.write("\n".join(map(json.dumps, rows)).encode())
     def do_GET(self): self.out({"version": "0", "models": [{"name": "test:latest"}]})
     def do_POST(self):
-        b = json.loads(self.rfile.read(int(self.headers["Content-Length"])) or b"{}"); say = Model.reply
+        b = json.loads(self.rfile.read(int(self.headers["Content-Length"])) or b"{}"); say = Model.reply(b) if callable(Model.reply) else Model.reply
         if "messages" in b: Model.options.append(b.get("options") or {}); Model.seen.append("\n".join(str(m.get("content")) for m in b["messages"]))
         if self.path == "/api/show": return self.out({"capabilities": ["completion"]})
         if self.path == "/api/generate": return self.out({"response": say})

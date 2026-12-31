@@ -312,6 +312,8 @@ def install_once():
     good_questions.install()
     import harmless
     harmless.install()
+    import honest
+    honest.install()
     identity.install()
     more_skills.install()
     import makefiles                                            # new files say who really made them

@@ -2,8 +2,8 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 211 | A test uses it on a real Windows computer |
-| Should work | 466 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Tested on Windows | 263 | A test uses it on a real Windows computer |
+| Should work | 414 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
 | Needs a program | 5 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
@@ -69,48 +69,48 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 
 | | Feature | On a PC |
 |---|---|---|
-| 51 | Source-first answers | Should work |
+| 51 | Source-first answers | Tested on Windows |
 | 52 | Numbered citations [1] [2] that link to the exact Wikipedia section | Should work |
-| 53 | Claim checker | Should work |
+| 53 | Claim checker | Tested on Windows |
 | 54 | "I don't know" mode | Should work |
-| 55 | Confidence label on every answer | Should work |
-| 56 | Two-source check | Should work |
-| 57 | Vote of 3 | Should work |
-| 58 | Number guard | Should work |
-| 59 | Date guard | Should work |
-| 60 | Unit guard | Should work |
-| 61 | Name guard | Should work |
-| 62 | Quote guard | Should work |
-| 63 | Contradiction finder | Should work |
-| 64 | Freshness label | Should work |
+| 55 | Confidence label on every answer | Tested on Windows |
+| 56 | Two-source check | Tested on Windows |
+| 57 | Vote of 3 | Tested on Windows |
+| 58 | Number guard | Tested on Windows |
+| 59 | Date guard | Tested on Windows |
+| 60 | Unit guard | Tested on Windows |
+| 61 | Name guard | Tested on Windows |
+| 62 | Quote guard | Tested on Windows |
+| 63 | Contradiction finder | Tested on Windows |
+| 64 | Freshness label | Tested on Windows |
 | 65 | Today's date in every answer that depends on time | Tested on Windows |
 | 66 | Knowledge-cutoff honesty | Should work |
-| 67 | Retry with a stricter prompt if the checker fails, up to 2 times | Should work |
-| 68 | Fallback answer | Should work |
+| 67 | Retry with a stricter prompt if the checker fails, up to 2 times | Tested on Windows |
+| 68 | Fallback answer | Tested on Windows |
 | 69 | Answer review screen | Should work |
 | 70 | Math double check | Should work |
-| 71 | Code check | Should work |
+| 71 | Code check | Tested on Windows |
 | 72 | Chart check | Tested on Windows |
 | 73 | Science constants table | Tested on Windows |
 | 74 | Periodic table built in | Tested on Windows |
 | 75 | Country facts table | Tested on Windows |
-| 76 | Planet and space table | Should work |
-| 77 | Spelling and definitions from Wiktionary | Should work |
-| 78 | Common-mistake list | Should work |
-| 79 | Opinion vs fact label | Should work |
+| 76 | Planet and space table | Tested on Windows |
+| 77 | Spelling and definitions from Wiktionary | Tested on Windows |
+| 78 | Common-mistake list | Tested on Windows |
+| 79 | Opinion vs fact label | Tested on Windows |
 | 80 | "Explain how you know" button | Should work |
-| 81 | Uncertain words | Should work |
+| 81 | Uncertain words | Tested on Windows |
 | 82 | Rounding rules | Tested on Windows |
-| 83 | No fake links | Should work |
+| 83 | No fake links | Tested on Windows |
 | 84 | No fake books or papers | Should work |
-| 85 | Ambiguity questions | Should work |
-| 86 | Follow-up check | Should work |
+| 85 | Ambiguity questions | Tested on Windows |
+| 86 | Follow-up check | Tested on Windows |
 | 87 | Safe-to-say-no list | Tested on Windows |
 | 88 | Accuracy score page | Should work |
 | 89 | Test set of 1,000 questions with known answers, run every night | Should work |
 | 90 | Trap test set | Tested on Windows |
 | 91 | Score history | Tested on Windows |
-| 92 | Wrong-answer reports | Should work |
+| 92 | Wrong-answer reports | Tested on Windows |
 | 93 | Fixed-answer memory | Should work |
 | 94 | Medical, legal and money caution | Should work |
 | 95 | Calculator-style exactness | Tested on Windows |
@@ -118,15 +118,15 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 97 | Significant figures for science answers | Tested on Windows |
 | 98 | Time zone math for "what time is it in Tokyo?" | Tested on Windows |
 | 99 | Calendar facts | Tested on Windows |
-| 100 | Sports and records | Should work |
-| 101 | "Newest" questions ("newest iPhone") are always looked up | Should work |
-| 102 | Translation check | Should work |
+| 100 | Sports and records | Tested on Windows |
+| 101 | "Newest" questions ("newest iPhone") are always looked up | Tested on Windows |
+| 102 | Translation check | Tested on Windows |
 | 103 | Answer length check | Should work |
 | 104 | No made-up personal facts about you | Should work |
-| 105 | Self-consistency across chats | Should work |
-| 106 | Repeat-question cache | Should work |
-| 107 | Source quality ranking | Should work |
-| 108 | Reading the whole section, not just the first sentence, for numbers | Should work |
+| 105 | Self-consistency across chats | Tested on Windows |
+| 106 | Repeat-question cache | Tested on Windows |
+| 107 | Source quality ranking | Tested on Windows |
+| 108 | Reading the whole section, not just the first sentence, for numbers | Tested on Windows |
 | 109 | Error bars on estimates, like "about 8 to 9 billion people" | Should work |
 | 110 | Honest model card note | Should work |
 
@@ -307,7 +307,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 261 | Python sandbox | Tested on Windows |
 | 262 | Arduino code checker | Tested on Windows |
 | 263 | Unit converter | Tested on Windows |
-| 264 | Currency converter, clearly marked with the date of the rate | Should work |
+| 264 | Currency converter, clearly marked with the date of the rate | Tested on Windows |
 | 265 | Timer and stopwatch | Tested on Windows |
 | 266 | Reminders, shown when you open the chat | Should work |
 | 267 | To-do list the AI can add to | Tested on Windows |
@@ -336,7 +336,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 290 | Flashcard maker with export | Should work |
 | 291 | Mind-map maker | Should work |
 | 292 | Timeline maker from dates in an answer | Tested on Windows |
-| 293 | Map pins for places, with OpenStreetMap and no Google | Should work |
+| 293 | Map pins for places, with OpenStreetMap and no Google | Tested on Windows |
 | 294 | Tool picker | Should work |
 | 295 | Tool log | Should work |
 
@@ -344,36 +344,36 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 
 | | Feature | On a PC |
 |---|---|---|
-| 296 | Wikipedia search 2.0 | Should work |
-| 297 | Wikidata facts for exact numbers and dates | Should work |
-| 298 | Wiktionary for words, meanings and translations | Should work |
-| 299 | Wikibooks and Wikiversity for how-to topics | Should work |
-| 300 | Simple English Wikipedia option for easier answers | Should work |
+| 296 | Wikipedia search 2.0 | Tested on Windows |
+| 297 | Wikidata facts for exact numbers and dates | Tested on Windows |
+| 298 | Wiktionary for words, meanings and translations | Tested on Windows |
+| 299 | Wikibooks and Wikiversity for how-to topics | Tested on Windows |
+| 300 | Simple English Wikipedia option for easier answers | Tested on Windows |
 | 301 | Offline Wikipedia (Kiwix): a downloaded copy on the SD card, so it works without internet | Needs an offline Wikipedia reader |
 | 302 | Search results card | Should work |
-| 303 | "Read more" links to each source | Should work |
+| 303 | "Read more" links to each source | Tested on Windows |
 | 304 | Article summaries on request | Should work |
-| 305 | Compare two things ("Mars vs Earth") from both articles | Should work |
+| 305 | Compare two things ("Mars vs Earth") from both articles | Tested on Windows |
 | 306 | "On this day" history facts | Should work |
 | 307 | News-free by default | Should work |
-| 308 | Search filters | Should work |
-| 309 | Image search on Wikimedia Commons, with credits | Should work |
-| 310 | Book info from Open Library | Should work |
-| 311 | Space data from NASA open data where available | Should work |
+| 308 | Search filters | Tested on Windows |
+| 309 | Image search on Wikimedia Commons, with credits | Tested on Windows |
+| 310 | Book info from Open Library | Tested on Windows |
+| 311 | Space data from NASA open data where available | Tested on Windows |
 | 312 | Your project pages as a knowledge source | Should work |
 | 313 | Your build logs as a knowledge source ("how did I fix the servo stutter?") | Should work |
 | 314 | Your Robotics Decoded scripts as a knowledge source | Should work |
 | 315 | Knowledge base editor | Tested on Windows |
-| 316 | Local search index for fast lookups | Should work |
-| 317 | Lookup cache with expiry dates | Should work |
+| 316 | Local search index for fast lookups | Tested on Windows |
+| 317 | Lookup cache with expiry dates | Tested on Windows |
 | 318 | Source previews on hover | Should work |
-| 319 | Language picker for lookups | Should work |
+| 319 | Language picker for lookups | Tested on Windows |
 | 320 | Follow-up lookups | Should work |
 | 321 | Related topics suggestions | Should work |
 | 322 | Fact of the day practice (ties into self-training) | Tested on Windows |
-| 323 | Search history, private and deletable | Should work |
-| 324 | Lookup speed stat | Should work |
-| 325 | Lookups that fail say so, instead of making something up | Should work |
+| 323 | Search history, private and deletable | Tested on Windows |
+| 324 | Lookup speed stat | Tested on Windows |
+| 325 | Lookups that fail say so, instead of making something up | Tested on Windows |
 
 ## I. Memory and personal settings (326350)
 
@@ -539,8 +539,8 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 
 | | Feature | On a PC |
 |---|---|---|
-| 461 | Everything stays on the Pi | Should work |
-| 462 | No Google or Gemini | Should work |
+| 461 | Everything stays on the Pi | Tested on Windows |
+| 462 | No Google or Gemini | Tested on Windows |
 | 463 | Encrypted chats, files and memories (it already encrypts chats, and this extends it to everything) | Tested on Windows |
 | 464 | Kid-safe filter on answers and pictures | Tested on Windows |
 | 465 | Harmful request refusals that are clear and kind | Tested on Windows |
