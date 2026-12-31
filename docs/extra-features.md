@@ -2,7 +2,7 @@
 
 These come on top of the 700 from my Pi Self-Learning AI. A feature is only on this list when a test proves it, on Windows too. "Exact" means Python works it out, so the AI can't get it wrong.
 
-**Done: 440 of 500**
+**Done: 500 of 500**
 
 ## Workshop: electronics and robots (exact)
 | # | Feature | Try asking |
@@ -389,6 +389,46 @@ These come on top of the 700 from my Pi Self-Learning AI. A feature is only on t
 | 423 | Uptime | What is 99.9% uptime in downtime? |
 | 424 | DNS records | What is a CNAME record? |
 
+## Music and sound (exact)
+| # | Feature | Try asking |
+|---|---|---|
+| 441 | The pitch of a note | What frequency is C4? |
+| 442 | Which note is this pitch? | What note is 445 Hz? |
+| 443 | MIDI numbers | MIDI note 60 |
+| 444 | Piano keys | What piano key is middle C? |
+| 445 | Intervals | Interval from C to G |
+| 446 | Counting semitones | 7 semitones up from C |
+| 447 | Scales | D major scale |
+| 448 | Notes in a chord | Notes in a G7 chord |
+| 449 | Name this chord | What chord is E G B? |
+| 450 | Chords in a key | Chords in the key of D |
+| 451 | Number progressions | I V vi IV in G |
+| 452 | Ideas for chords | Give me a sad chord progression |
+| 453 | Another key | Transpose C G Am F up 2 |
+| 454 | Capo | Capo for G C D to B |
+| 455 | Which key is it? | What key is G D Em C in? |
+| 456 | Sharps and flats | How many sharps in A major? |
+| 457 | Relative keys | Relative minor of G |
+| 458 | Note lengths in ms | Dotted quarter note at 120 bpm |
+| 459 | Bars and time | How long is 32 bars at 120 bpm? |
+| 460 | Speed words | What does allegro mean? |
+| 461 | Time signatures | What does 6/8 time mean? |
+| 462 | Signs in sheet music | What does crescendo mean? |
+| 463 | Lines and spaces | Lines of the treble clef |
+| 464 | Do re mi | do re mi in D |
+| 465 | Guitar and ukulele chords | How do I play a C chord on guitar? |
+| 466 | Notes on the frets | What note is the 5th fret on the A string? |
+| 467 | Tuning strings | How is a guitar tuned? |
+| 468 | Where the frets go | Fret positions for a 650 mm scale length |
+| 469 | Buzzer tunes | Arduino tone code for C4 D4 E4:2 |
+| 470 | How big is the file? | Size of a 3 minute WAV |
+| 471 | Sample rate | What sample rate do I need for 20 kHz? |
+| 472 | Decibels and voltage | 6 dB in voltage gain |
+| 473 | Harmonics | Harmonics of 110 Hz |
+| 474 | Pipes and flutes | How long is a flute pipe for A4? |
+| 475 | Speed and pitch | Speed up a song 5% how many semitones? |
+| 476 | How high can it play? | Range of a violin |
+
 ## Making videos: the Video page
 | # | Feature | What it does |
 |---|---|---|
@@ -507,3 +547,31 @@ These come on top of the 700 from my Pi Self-Learning AI. A feature is only on t
 | 438 | Devices on my network | Finds your ESP32 or Raspberry Pi |
 | 439 | Speed test | Download and upload |
 | 440 | What's wrong with my internet? | Tries each step, and says which one fails |
+
+## The Music page
+| # | Feature | What it does |
+|---|---|---|
+| 477 | Beats | 8 drums on 16 steps |
+| 478 | Melody | Draw notes that always fit the key. Drag for long ones |
+| 479 | Chords and bass | One chord for each bar, played 4 ways |
+| 480 | Ready-made styles | Pop, rock, hip-hop, house, lo-fi, trap, reggae and video game |
+| 481 | Surprise me | A new loop with a melody that fits its chords |
+| 482 | Instruments | Piano, soft, pluck, organ, buzzer and bass |
+| 483 | Speed and swing | Or tap the speed |
+| 484 | Save the sound | As a WAV file, for your videos |
+| 485 | Save the notes | As a MIDI file, for other music apps |
+| 486 | Buzzer code | Your melody as Arduino code |
+| 487 | My songs | Kept in your browser |
+| 488 | Song files | Save a song, and open it on another computer |
+| 489 | Piano | Play with the mouse, a finger or the keyboard |
+| 490 | Chord finder | See it on the piano and the guitar or ukulele, and hear it |
+| 491 | Scale finder | On the piano and all over the guitar neck |
+| 492 | Tuner | Listens to your instrument |
+| 493 | Metronome | With a strong first beat |
+| 494 | Tone maker | Any pitch, 4 kinds of waves |
+| 495 | Ear training | Tell intervals and chords apart, on 3 levels |
+| 496 | Read notes | Treble and bass clef |
+| 497 | Cut and fade | Cut a sound file, and fade it in and out |
+| 498 | Loudness and speed | Make a quiet recording loud, or play it slower |
+| 499 | Find the speed and key | Of a song file |
+| 500 | Record | With your microphone |

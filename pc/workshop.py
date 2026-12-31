@@ -451,6 +451,7 @@ def install():
     import school
     import science
     import studio
+    import tunes
     import weblab
     import writing
     plug(answer)
@@ -463,3 +464,4 @@ def install():
     plug(writing.answer)
     plug(making.answer)
     plug(weblab.answer)
+    plug(tunes.answer)

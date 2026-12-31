@@ -164,7 +164,7 @@ class SandboxTest(unittest.TestCase):
     def test_every_color_has_a_value(self):
         """A color name that isn't defined makes text or marks invisible, and nothing else notices."""
         skin = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "skin"); read = lambda n: open(os.path.join(skin, n), encoding="utf-8").read(); shared = set(re.findall(r"(--[\w-]+)\s*:", read("skin.css")))
-        for page in ("connect", "video", "games", "write", "parts", "network"):
+        for page in ("connect", "video", "games", "write", "parts", "network", "music"):
             text = read(page + ".html"); have = shared | set(re.findall(r"(--[\w-]+)\s*:", text)); self.assertEqual(set(re.findall(r"var\((--[\w-]+)\)", text + read(page + ".js"))) - have, set(), page)
 
 
