@@ -157,7 +157,7 @@ def page(html):
     html = html.replace("Pi <span>AI</span>", "Akshaj <span>Chatbot</span>")
     html = html.replace("</head>", '<link rel="stylesheet" href="/skin/skin.css"></head>', 1)
     i = html.rindex("</body>")
-    return html[:i] + '<script src="/skin/skin.js"></script><script src="/skin/voice.js"></script>' + html[i:]
+    return html[:i] + '<script src="/skin/skin.js"></script><script src="/skin/voice.js"></script><script src="/skin/versions.js"></script>' + html[i:]
 
 
 STAY = "30m"                                                     # Ollama forgets the AI after 5 quiet minutes, and then the next answer has to load several GB first
@@ -369,7 +369,7 @@ def install_once():
             with open(os.path.join(BRAIN, path[1:]), encoding="utf-8") as f:
                 text = f.read()
             if path == "/sw.js":
-                for a, b in (("pi-ai-page-v2", "akshaj-chatbot-page-3"), ("['/', '/icon-192.png']", "['/', '/icon-192.png', '/skin/skin.css', '/skin/skin.js', '/skin/voice.js', '/skin/icon.svg']"),
+                for a, b in (("pi-ai-page-v2", "akshaj-chatbot-page-4"), ("['/', '/icon-192.png']", "['/', '/icon-192.png', '/skin/skin.css', '/skin/skin.js', '/skin/voice.js', '/skin/versions.js', '/skin/icon.svg']"),
                              # the looks are saved too, and only the chat page is saved as the chat page (not Games, if you opened that last)
                              ("  if (e.request.mode === 'navigate') {", "  if (/^\\/skin\\/(skin\\.(css|js)|icon\\.svg)$/.test(url.pathname)) { e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); if (r.ok) caches.open(PAGE).then(c => c.put(url.pathname, copy)); return r; }).catch(() => caches.match(url.pathname))); return; }\n  if (e.request.mode === 'navigate' && url.pathname === '/') {"), ("<h1>The Pi can\\'t be reached</h1><p>Check that it\\'s on and on the same Wi-Fi.</p>", "<h1>Akshaj Chatbot isn\\'t running</h1><p>Open it with its shortcut on the desktop, then reload this page.</p>")):
                     text = text.replace(a, b)
@@ -379,7 +379,7 @@ def install_once():
         if path in ("/icon-192.png", "/icon-512.png"):
             with open(os.path.join(HERE, "skin", path[1:]), "rb") as f:
                 return send(self, 200, f.read(), "image/png")
-        if path in ("/skin/skin.css", "/skin/skin.js", "/skin/voice.js", "/skin/connect.js", "/skin/icon.svg"):
+        if path in ("/skin/skin.css", "/skin/skin.js", "/skin/voice.js", "/skin/versions.js", "/skin/connect.js", "/skin/icon.svg"):
             with open(os.path.join(HERE, *path[1:].split("/")), "rb") as f:
                 return send(self, 200, f.read(), types_[os.path.splitext(path)[1]])
         if path == "/pc/code":                                  # without email sending set up, the sign-in code is shown on the page
@@ -423,6 +423,8 @@ def install_once():
     finishing.install(server, send)
     import voices
     voices.install(server, send)
+    import versions
+    versions.install(server, send)
     checked_get, checked_post = H.do_GET, H.do_POST
 
     def ours(work):

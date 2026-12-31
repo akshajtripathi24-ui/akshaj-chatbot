@@ -39,7 +39,7 @@ class App:
         self.model = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Model); threading.Thread(target=self.model.serve_forever, daemon=True).start()
         self.home = tempfile.mkdtemp(); pc = os.path.join(self.home, "pc"); shutil.copytree(PC, pc, ignore=shutil.ignore_patterns("data", "__pycache__", "config.json"))
         json.dump({"model": "test", "math_paused": True, "ollama_url": "http://127.0.0.1:%d" % self.model.server_port}, open(os.path.join(pc, "brain", "config.json"), "w"))
-        self.log = open(os.path.join(self.home, "log.txt"), "w+", encoding="utf-8"); self.app = subprocess.Popen([sys.executable, "-X", "utf8", os.path.join(pc, "app.py"), "--no-open"], env={**os.environ, "SELF_PORT": str(port)}, stdout=self.log, stderr=self.log)
+        self.log = open(os.path.join(self.home, "log.txt"), "w+", encoding="utf-8"); self.app = subprocess.Popen([sys.executable, "-X", "utf8", os.path.join(pc, "app.py"), "--no-open"], env={"AKSHAJ_CHATBOT_GITHUB": "http://127.0.0.1:9", **os.environ, "SELF_PORT": str(port)}, stdout=self.log, stderr=self.log)
         self.url = "http://localhost:%d" % port; self.browser()
         for _ in range(90):
             try: self.call("/api/status"); break

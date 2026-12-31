@@ -59,7 +59,7 @@ class InTheApp(unittest.TestCase):
             after("/api/chat/edit", {"chat": cid, "text": "I spent $15 on lunch", "index": 0}); self.assertIn("$15**", mia.ask("How much did I spend?")["a"], "the edited message wasn't replaced")
             r = leo.call("/api/chat/send", {"text": "Sam owes me $5", "incognito": True, "compare": False, "suggest": False}); time.sleep(2); self.assertIn("private chat", leo.call("/api/chat?id=" + r["chat"]["id"])["chat"]["messages"][-1]["answers"][-1]["a"]); self.assertNotIn("Sam", leo.ask("Who owes me?")["a"])
             subprocess.run(["taskkill", "/F", "/T", "/PID", str(a.app.pid)], capture_output=True) if os.name == "nt" else a.app.kill(); a.app.wait()
-            a.app = subprocess.Popen([sys.executable, "-X", "utf8", os.path.join(a.home, "pc", "app.py"), "--no-open"], env={**os.environ, "SELF_PORT": "8803"}, stdout=a.log, stderr=a.log); b = a.other()
+            a.app = subprocess.Popen([sys.executable, "-X", "utf8", os.path.join(a.home, "pc", "app.py"), "--no-open"], env={"AKSHAJ_CHATBOT_GITHUB": "http://127.0.0.1:9", **os.environ, "SELF_PORT": "8803"}, stdout=a.log, stderr=a.log); b = a.other()
             for _ in range(90):
                 try: b.call("/api/status"); break
                 except OSError: time.sleep(0.5)

@@ -24,7 +24,7 @@ irm https://akshajtripathi24-ui.github.io/akshaj-chatbot/setup-laptop.ps1 | iex
 
 Which of the Pi's 700 features work on a PC is [listed here](docs/pi-features.md).
 
-Run it again to update: your chats and settings are kept. Only that computer can open it.
+Updates are in Settings, under Computer: one click, and you can go back to an older version. Running the command again updates it too, and adds bigger tools. Your chats and settings are kept. Only that computer can open it.
 
 **On top of the Pi's features, it has:**
 - **Converting files:** Word, PDF, web pages, e-books, RTF, LaTeX and Markdown, and Excel, ODS and CSV. Turning slides into a PDF needs LibreOffice, which is free.

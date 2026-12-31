@@ -2,8 +2,8 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 667 | A test uses it on a real Windows computer |
-| Should work | 10 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Tested on Windows | 668 | A test uses it on a real Windows computer |
+| Should work | 9 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
 | Needs a program | 5 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
@@ -521,7 +521,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 445 | Status page | Tested on Windows |
 | 446 | Uptime stats | Tested on Windows |
 | 447 | Error reports page | Tested on Windows |
-| 448 | Version picker | Should work |
+| 448 | Version picker | Tested on Windows |
 | 449 | Model sizes | Tested on Windows |
 | 450 | Token counter like big AIs | Tested on Windows |
 | 451 | Context window info | Tested on Windows |
