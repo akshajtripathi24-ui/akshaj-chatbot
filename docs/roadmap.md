@@ -38,12 +38,14 @@ What's being built, in order. Each work session takes the next open item, builds
 - [x] PC: self-training writes better questions, and trains a helper brain on the PC itself
 
 ## Next
-Akshaj said on Dec 30 2026 to work on the PC version only for now. Leave the website and the Pi alone (their own build pages can still be updated).
+Akshaj said on Dec 31 2026 to start the website items, in this order. Leave the Pi alone.
+
+What he chose: reminders ring while the page is open, with a calendar file for the rest. Skills: all of the PC version's 38 that can work on a website, and visitors can make their own.
 
 - [x] PC: move more features from "should work" to "tested on Windows" (see `docs/pi-features.md`). Left: the new look (396, 501) and iPhone edges (520) need a person; smart home, weather station and stock tracker (177, 270, 271, 273) need those devices; trying an older version (448), a sound file of an answer (549) and better voices (224) are ideas for later; 493 and 496 are about the Pi's own hardware
+- [x] Website: timers, to-do lists and reminders, from plain sentences and on a Planner page
 - [ ] Website: use skills there too
 - [ ] Website: hands-free voice conversations
-- [ ] Website: timers, to-do lists and reminders
 - [x] PC: the 500 extra features, in tested groups of 10 to 30, listed in `docs/extra-features.md` (all 500 done: electronics and robots, school, making videos, everyday life, programming, science, games and puzzles, writing, building and 3D printing, websites and networks, music and sound). `python tools/extra_list.py` writes the list from the tests.
 
 ## Needs Akshaj

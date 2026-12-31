@@ -141,3 +141,10 @@ body.plain { overflow-y: auto; display: block; height: auto; } .sheet { max-widt
 .btn { border-color: var(--line2); } .btn.primary { border-color: var(--accent); }
 @media (max-width: 800px) { .hello { padding-top: 14vh; } }
 a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+/* the planner */
+#planner form.row input { flex: 1 1 190px; min-width: 0; } #planner form.row { margin: 10px 0; } .plans { margin: 6px 0 12px; } .plans li { flex-wrap: wrap; min-height: 48px; } .plans li > span:first-child { flex: 1 1 130px; min-width: 0; overflow-wrap: anywhere; } .plans small { display: block; color: var(--muted); font-size: 13px; }
+.plans .time { font-size: 21px; font-weight: 650; font-variant-numeric: tabular-nums; } .plans .row { gap: 2px; flex-wrap: nowrap; } #planner h3 { font-size: 15px; margin: 18px 0 2px; display: flex; align-items: center; justify-content: space-between; } #planner h3 .btn { min-height: 32px; }
+.plans .check { flex: 1; min-width: 0; overflow-wrap: anywhere; } .plans .check input { flex: none; } .plans .check:has(:checked) span { color: var(--muted); text-decoration: line-through; }
+#clock { font-variant-numeric: tabular-nums; border-color: var(--line2); color: var(--text); flex: none; } #clock .ico { color: var(--accent); }
+.rings { position: fixed; z-index: 70; top: 12px; left: 50%; transform: translateX(-50%); width: min(440px, calc(100vw - 24px)); display: grid; gap: 8px; } .ring { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 12px 14px; border: 1px solid var(--accent); border-radius: 15px; background: var(--card); box-shadow: 0 10px 34px rgb(0 0 0 / .34); } .ring > .ico { color: var(--accent); flex: none; } .ring > span { flex: 1 1 170px; min-width: 0; overflow-wrap: anywhere; } .ring b, .ring small { display: block; } .ring small { color: var(--muted); font-size: 13px; }
+@media print { .rings, #clock { display: none !important; } }

@@ -288,5 +288,35 @@
     "note": ""
    }
   ]
+ },
+ {
+  "group": "Planner",
+  "features": [
+   {
+    "name": "Timers from a sentence",
+    "status": "yes",
+    "note": "\"Set a timer for 10 minutes\". Pause, add a minute, or cancel"
+   },
+   {
+    "name": "Reminders, once or repeating",
+    "status": "partly",
+    "note": "They ring while the page is open. A calendar file covers the rest"
+   },
+   {
+    "name": "To-do and shopping lists",
+    "status": "yes",
+    "note": "\"Add milk to my shopping list\""
+   },
+   {
+    "name": "Calendar files for reminders",
+    "status": "yes",
+    "note": "Your phone or computer reminds you, even when the page is closed"
+   },
+   {
+    "name": "Notifications",
+    "status": "yes",
+    "note": "Only after you turn them on"
+   }
+  ]
  }
 ]

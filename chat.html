@@ -15,6 +15,7 @@
   <div class="side-top"><a class="name" href="./" id="home"><img src="icon.svg" alt="" width="26" height="26"><b>Akshaj Chatbot</b></a><button class="iconbtn" id="side-close" type="button" aria-label="Hide chats" title="Hide chats" data-ico="side"></button></div>
   <button class="nav" id="new" type="button" data-ico="plus">New chat</button>
   <button class="nav" id="train-tab" type="button" aria-pressed="false" data-ico="train">Training</button>
+  <button class="nav" id="plan-tab" type="button" aria-pressed="false" data-ico="planner">Planner</button>
   <label class="sr" for="find">Search chats</label><input id="find" type="search" placeholder="Search chats">
   <div class="lists" id="lists"></div>
   <button class="me" id="me" type="button"></button>
@@ -24,6 +25,7 @@
     <button class="iconbtn" id="side-open" type="button" aria-label="Show chats" title="Show chats" data-ico="side"></button>
     <button class="title" id="title" type="button" title="Rename"></button>
     <span class="status" id="status" role="status"></span>
+    <button class="pill" id="clock" type="button" title="Open the planner" hidden></button>
     <button class="iconbtn" id="menu" type="button" aria-label="Chat options" title="Chat options" aria-haspopup="menu" data-ico="more"></button>
   </header>
   <main id="scroll">
@@ -49,6 +51,21 @@
       <h2>What it has learned</h2><ul class="plainlist trainfacts" id="train-facts"></ul>
       <div class="row"><button class="btn" id="train-save" type="button">Download as training data</button></div>
       <p class="meta">It trains while this page is open and you aren't chatting. The AI's own brain doesn't change, because browsers can't do that: it learns by building a memory of checked facts. The downloaded file can be used to train a real model's brain on a computer.</p>
+    </section>
+    <section class="training" id="planner" hidden>
+      <div class="row"><h1>Planner</h1><span class="gap"></span><button class="btn" id="plan-back" type="button">Back to chat</button></div>
+      <p>You can also just ask in a chat: "set a timer for 10 minutes", "remind me to feed the cat every day at 7", or "add milk to my shopping list".</p>
+      <h2>Timers</h2>
+      <div class="row" id="plan-quick"></div>
+      <form class="row" id="plan-timer"><label class="sr" for="plan-long">How long</label><input id="plan-long" maxlength="60" placeholder="Example: 1 hour 15 minutes" required><label class="sr" for="plan-name">Name</label><input id="plan-name" maxlength="80" placeholder="Name (you can skip this)"><button class="btn primary">Start timer</button></form>
+      <ul class="plainlist plans" id="plan-timers"></ul>
+      <h2>Reminders</h2>
+      <ul class="plainlist plans" id="plan-reminders"></ul>
+      <div class="row"><button class="btn" id="plan-new" type="button">New reminder</button><button class="btn" id="plan-allow" type="button" hidden>Turn on notifications</button></div>
+      <p class="meta" id="plan-note"></p>
+      <h2>To-do lists</h2>
+      <form class="row" id="plan-todo"><label class="sr" for="plan-what">New to-do</label><input id="plan-what" maxlength="200" placeholder="What do you need to do?" required><label class="sr" for="plan-list">List</label><input id="plan-list" maxlength="30" list="plan-lists" placeholder="List (To-do)"><datalist id="plan-lists"></datalist><button class="btn primary">Add</button></form>
+      <div id="plan-todos"></div>
     </section>
   </main>
   <form class="ask" id="ask">
@@ -76,6 +93,7 @@
   <div class="result" id="result"></div>
   <textarea class="source" id="source" spellcheck="false" aria-label="Edit" hidden></textarea>
 </aside>
+<div class="rings" id="rings" role="alert"></div>
 <div class="pop" id="pop" role="menu" hidden></div>
 <dialog id="dialog"></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
