@@ -2,7 +2,7 @@
 
 These come on top of the 700 from my Pi Self-Learning AI. A feature is only on this list when a test proves it, on Windows too. "Exact" means Python works it out, so the AI can't get it wrong.
 
-**Done: 390 of 500**
+**Done: 440 of 500**
 
 ## Workshop: electronics and robots (exact)
 | # | Feature | Try asking |
@@ -351,6 +351,44 @@ These come on top of the 700 from my Pi Self-Learning AI. A feature is only on t
 | 369 | Lead screws | Lead screw speed 8 mm lead 300 rpm |
 | 370 | Where it balances | Center of gravity of 2 kg at 10 cm and 3 kg at 30 cm |
 
+## Websites and networks (exact)
+| # | Feature | Try asking |
+|---|---|---|
+| 391 | Meta tags | Make meta tags for my site: Akshaj Tech, a robot blog |
+| 392 | robots.txt | Make a robots.txt for https://a.com that blocks /private |
+| 393 | Sitemaps | Make a sitemap for https://a.com, https://a.com/b |
+| 394 | Redirects | Make a redirect from old.html to new.html |
+| 395 | Centering in CSS | How do I center a div? |
+| 396 | HTML codes for signs | HTML code for copyright symbol |
+| 397 | Text that grows with the screen | clamp font size from 16px to 32px |
+| 398 | CSS specificity | Specificity of #nav .item a:hover |
+| 399 | Gradients | Gradient from #22d3ee to #0b1017 in CSS |
+| 400 | Shades of a color | Shades of #22d3ee |
+| 401 | Colors that go together | Complementary color of #22d3ee |
+| 402 | Color names | What color is #ff6347 called? |
+| 403 | How sharp a screen is | PPI of a 27 inch 2560x1440 screen |
+| 404 | Links without tracking | Clean this link: https://a.com/?utm_source=x&id=3 |
+| 405 | Campaign links | Make a UTM link for https://a.com source youtube |
+| 406 | Which browser is this? | What browser is this: (what you pasted) |
+| 407 | File types for servers | MIME type of .webp |
+| 408 | Cache-Control | What does Cache-Control: max-age=3600 mean? |
+| 409 | Browser errors | What does ERR_CONNECTION_REFUSED mean? |
+| 410 | Is this link a scam? | Is this link safe: http://paypa1.com.login.ru/verify |
+| 411 | How strong is a password? | How strong is the password Tr0ub4dor&3? |
+| 412 | Splitting a network | Split 192.168.1.0/24 into 4 subnets |
+| 413 | Is it in this network? | Is 192.168.1.50 in 192.168.1.0/26? |
+| 414 | How many addresses | How many IPs in a /26? |
+| 415 | Private or public | Is 10.0.0.5 a private IP? |
+| 416 | IPv6 addresses | Expand the IPv6 ::1 |
+| 417 | MAC addresses | What device has the MAC b8:27:eb:12:34:56? |
+| 418 | Wi-Fi channels | What frequency is WiFi channel 6? |
+| 419 | Is my signal good? | Is -70 dBm a good WiFi signal? |
+| 420 | How far radio gets | Path loss at 2.4 GHz over 100 m |
+| 421 | How much internet you need | How many 4K streams on 100 Mbps? |
+| 422 | How much data it uses | How much data does 2 hours of HD video use? |
+| 423 | Uptime | What is 99.9% uptime in downtime? |
+| 424 | DNS records | What is a CNAME record? |
+
 ## Making videos: the Video page
 | # | Feature | What it does |
 |---|---|---|
@@ -449,3 +487,23 @@ These come on top of the 700 from my Pi Self-Learning AI. A feature is only on t
 | 388 | Corner guard | For a table or a box |
 | 389 | Fit test | Finds how much room your printer needs |
 | 390 | Battery tray | Holds them, but has no contacts |
+
+## The Network page
+| # | Feature | What it does |
+|---|---|---|
+| 425 | What search engines see | Title, description and headings |
+| 426 | Pictures | Ones without a description, and ones that are too big |
+| 427 | Broken links | Every link on the page is tried |
+| 428 | Ready for phones | Screen size, language and letters |
+| 429 | Safety | https, the certificate's end date, and the headers that protect visitors |
+| 430 | Speed | How long the page takes, and how big it is |
+| 431 | Share card | What people see when they send your link |
+| 432 | robots.txt, sitemap and icon | Is it there, and does it work? |
+| 433 | Ping | How fast an address answers, and if it drops out |
+| 434 | DNS records | Where a name and its email go |
+| 435 | Is a port open? | For your own server or board |
+| 436 | The way there | Every stop between you and a site |
+| 437 | Wi-Fi signal | How strong it is, and which channel |
+| 438 | Devices on my network | Finds your ESP32 or Raspberry Pi |
+| 439 | Speed test | Download and upload |
+| 440 | What's wrong with my internet? | Tries each step, and says which one fails |

@@ -19,3 +19,4 @@ pypandoc_binary
 typst
 odfpy
 pyyaml
+dnspython

@@ -8,7 +8,7 @@ def words(x):
     return words(x.left) + words(x.right) if isinstance(x, ast.BinOp) and isinstance(x.op, ast.Add) else "(what you pasted)" if isinstance(x, ast.Name) else ""
 
 
-GROUPS = [("Workshop: electronics and robots (exact)", "test_workshop.py"), ("School (exact)", "test_school.py"), ("Making videos: numbers and checks (exact)", "test_studio.py"), ("Everyday life (exact)", "test_home.py"), ("Things it keeps for you (locked with your sign-in)", "test_keep.py"), ("Programming (exact)", "test_coding.py"), ("Science (exact)", "test_science.py"), ("Word games, codes and puzzles", "test_puzzles.py"), ("Writing (by rules, not AI)", "test_writing.py"), ("Building and 3D printing (exact)", "test_making.py")]
+GROUPS = [("Workshop: electronics and robots (exact)", "test_workshop.py"), ("School (exact)", "test_school.py"), ("Making videos: numbers and checks (exact)", "test_studio.py"), ("Everyday life (exact)", "test_home.py"), ("Things it keeps for you (locked with your sign-in)", "test_keep.py"), ("Programming (exact)", "test_coding.py"), ("Science (exact)", "test_science.py"), ("Word games, codes and puzzles", "test_puzzles.py"), ("Writing (by rules, not AI)", "test_writing.py"), ("Building and 3D printing (exact)", "test_making.py"), ("Websites and networks (exact)", "test_weblab.py")]
 out, done = [], 0
 for title, file in GROUPS:
     tree = ast.parse(open(os.path.join(here, "pc", "tests", file), encoding="utf-8").read())
@@ -29,6 +29,9 @@ for n, name, does in re.findall(r'(\d{3}): \("([^"]+)", "([^"]+)"\)', open(os.pa
     out.append("| %s | %s | %s |" % (n, name, does)); done += 1
 out.append("\n## The Parts page\n| # | Part | What it is |\n|---|---|---|")
 for n, name, does in re.findall(r'": \((\d{3}), "([^"]+)", "([^"]+)", \[', open(os.path.join(here, "pc", "parts.py"), encoding="utf-8").read()):
+    out.append("| %s | %s | %s |" % (n, name, does)); done += 1
+out.append("\n## The Network page\n| # | Feature | What it does |\n|---|---|---|")
+for n, name, does in re.findall(r'(\d{3}): \("([^"]+)", "([^"]+)"\)', open(os.path.join(here, "pc", "network.py"), encoding="utf-8").read()):
     out.append("| %s | %s | %s |" % (n, name, does)); done += 1
 open(os.path.join(here, "docs", "extra-features.md"), "w", encoding="utf-8").write("# The 500 extra features\n\nThese come on top of the 700 from my Pi Self-Learning AI. A feature is only on this list when a test proves it, on Windows too. \"Exact\" means Python works it out, so the AI can't get it wrong.\n\n**Done: %d of 500**\n" % done + "\n".join(out) + "\n")
 print(done, "features")

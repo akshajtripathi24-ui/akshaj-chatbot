@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network · Akshaj Chatbot</title>
+<link rel="icon" href="/skin/icon.svg">
+<link rel="stylesheet" href="/skin/skin.css">
+<style>
+:root { --bad: #f87171; } [data-theme=light] { --bad: #b91c1c; }
+* { box-sizing: border-box; } body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 var(--sans); } main { display: block; max-width: 900px; margin: 0 auto; padding: 30px 18px 80px; }
+.top { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; } .top img { width: 26px; } h1 { font-size: 30px; margin: 34px 0 6px; } h2 { font-size: 20px; margin: 40px 0 4px; } p { margin: 0 0 14px; } .dim, small { color: var(--muted); } a { color: var(--accent); }
+button { font: inherit; font-weight: 600; font-size: 15px; min-height: 40px; padding: 7px 16px; border: 0; border-radius: 11px; background: var(--accent); color: var(--on); cursor: pointer; } button.soft { background: var(--card2); color: var(--text); } button.plain { background: none; color: var(--muted); } button:disabled { opacity: .5; } :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input, select, textarea { font: inherit; width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line2); border-radius: 11px; background: var(--card); color: var(--text); } label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; } form { display: grid; gap: 12px; } .row { display: flex; gap: 10px; align-items: end; } .row > label { flex: 1; }
+ul { list-style: none; margin: 0; padding: 0; } li { display: flex; align-items: center; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); } li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; } li b, li small { display: block; } details { border-bottom: 1px solid var(--line); padding: 12px 0; } summary { cursor: pointer; font-weight: 600; min-height: 28px; } details form, details > p, details > ol { margin-top: 10px; } ol { padding-left: 22px; }
+#note { margin-top: 18px; padding: 12px 16px; border-radius: 11px; background: var(--card2); } #note.bad { color: var(--bad); } [hidden] { display: none !important; } .action { display: grid; grid-template-columns: 1fr 110px 1.4fr auto; gap: 8px; align-items: end; } @media (max-width: 640px) { .action { grid-template-columns: 1fr 1fr; } }
+
+#ask { display: flex; gap: 8px; flex-wrap: wrap; } #ask input { flex: 1 1 240px; width: auto; min-height: 46px; font-size: 16px; } h2 { margin: 34px 0 4px; font-size: 20px; } #tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; } #tools form { display: grid; gap: 9px; align-content: start; padding: 15px 16px; border: 1px solid var(--line); border-radius: 15px; background: var(--card); } #tools b { font-size: 16px; } #tools small { font-weight: 400; line-height: 1.4; } #tools .row { display: flex; gap: 7px; } #tools input { min-height: 40px; min-width: 0; flex: 1; width: 100%; } #tools input.short { flex: 0 1 84px; } #tools button { min-height: 40px; }
+.out { margin-top: 14px; padding: 16px 18px; border: 1px solid var(--line2); border-radius: 15px; background: var(--card); scroll-margin: 16px; } .out h3 { margin: 18px 0 6px; font-size: 15px; } .out h3:first-child { margin-top: 0; } .out ul { list-style: none; padding: 0; margin: 0; } .out li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 9px; padding: 7px 0; border: 0; align-items: start; overflow-wrap: anywhere; } .out li svg { width: 19px; height: 19px; margin-top: 3px; } .out li small { display: block; line-height: 1.45; } .ok { color: #4ade80; } [data-theme=light] .ok { color: #15803d; } .warn { color: #f59e0b; } .bad { color: var(--bad); } .info { color: var(--muted); }
+.out table { width: 100%; border-collapse: collapse; font-size: 14.5px; } .out td, .out th { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); text-align: left; overflow-wrap: anywhere; vertical-align: top; } .out th { color: var(--muted); font-weight: 600; } .big { font-size: 30px; font-weight: 700; margin: 0; } .big small { font-size: 15px; font-weight: 400; } .bars { display: flex; align-items: flex-end; gap: 5px; height: 90px; margin: 12px 0; } .bars i { flex: 1; max-width: 46px; background: var(--accent); border-radius: 5px 5px 0 0; min-height: 3px; } .bars i.lost { background: var(--bad); height: 100% !important; opacity: .5; } .meter { height: 10px; border-radius: 9px; background: var(--card2); overflow: hidden; margin: 10px 0; } .meter i { display: block; height: 100%; background: var(--accent); }
+.card { max-width: 440px; border: 1px solid var(--line2); border-radius: 14px; overflow: hidden; background: var(--card2); } .card img { display: block; width: 100%; aspect-ratio: 1.91; object-fit: cover; } .card div { padding: 11px 14px; } .card b { display: block; } .sum { display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 600; margin-bottom: 14px; } .scroll { overflow-x: auto; } [hidden] { display: none !important; }
+</style>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || localStorage.getItem("piai-theme") || "dark"; } catch (e) {}</script>
+</head>
+<body><main>
+<a class="top" href="/"><img src="/skin/icon.svg" alt="">Back to Akshaj Chatbot</a>
+<h1>Network</h1><p>Check a website, or find out what's wrong with your internet. It only goes to the addresses you type and the ones named here, and saves nothing.</p>
+<div id="note" role="status" hidden></div>
+<h2>Check a website</h2><p class="dim" style="margin:0 0 12px">Links, pictures, phones, search engines, safety and speed.</p>
+<form id="ask"><input id="url" placeholder="example.com" aria-label="Address of the website" autocomplete="off" spellcheck="false" autocapitalize="off"><button>Check it</button></form><div id="o-site" class="out" hidden></div>
+<h2>Your internet</h2><div id="tools"></div><div id="o-net" class="out" hidden></div>
+</main><script src="/skin/network.js"></script></body></html>

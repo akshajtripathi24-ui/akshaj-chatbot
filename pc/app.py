@@ -289,6 +289,7 @@ def install_once():
     import connect
     import desk
     import games
+    import network
     import parts
     import video
     import identity
@@ -365,6 +366,7 @@ def install_once():
     games.install(server, send, HERE)
     desk.install(server, send, HERE)
     parts.install(server, send, HERE)
+    network.install(server, send, HERE)
     checked_get, checked_post = H.do_GET, H.do_POST
 
     def ours(work):
