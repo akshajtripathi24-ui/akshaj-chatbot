@@ -2,8 +2,8 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 311 | A test uses it on a real Windows computer |
-| Should work | 366 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Tested on Windows | 356 | A test uses it on a real Windows computer |
+| Should work | 321 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
 | Needs a program | 5 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
@@ -216,10 +216,10 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 |---|---|---|
 | 181 | Edit your message and get a new answer | Tested on Windows |
 | 182 | Branches | Tested on Windows |
-| 183 | Copy button on every answer and code block | Should work |
-| 184 | Markdown rendering | Should work |
-| 185 | Math rendering | Should work |
-| 186 | Code highlighting for Python, Arduino C++, JavaScript and more | Should work |
+| 183 | Copy button on every answer and code block | Tested on Windows |
+| 184 | Markdown rendering | Tested on Windows |
+| 185 | Math rendering | Tested on Windows |
+| 186 | Code highlighting for Python, Arduino C++, JavaScript and more | Tested on Windows |
 | 187 | Run code button | Tested on Windows |
 | 188 | Styles | Tested on Windows |
 | 189 | Your own style | Should work |
@@ -233,29 +233,29 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 197 | Search all chats by words in messages, not just titles | Tested on Windows |
 | 198 | Share a chat as a read-only link on your home network | Off on purpose |
 | 199 | Export to PDF, besides Markdown | Tested on Windows |
-| 200 | Print-friendly view | Should work |
-| 201 | Message timestamps | Should work |
-| 202 | Word and token counter | Should work |
+| 200 | Print-friendly view | Tested on Windows |
+| 201 | Message timestamps | Tested on Windows |
+| 202 | Word and token counter | Tested on Windows |
 | 203 | "Answered in 12 s" speed stat under each answer | Tested on Windows |
 | 204 | Stop and keep editing | Should work |
-| 205 | Quick replies | Should work |
+| 205 | Quick replies | Tested on Windows |
 | 206 | Rewrite tools for your own text | Should work |
 | 207 | Summarize this chat | Should work |
 | 208 | Turn a chat into notes or flashcards | Tested on Windows |
 | 209 | Quiz me on what we talked about | Should work |
 | 210 | Study mode | Tested on Windows |
-| 211 | Homework helper mode that explains steps instead of just giving answers | Should work |
-| 212 | Brainstorm mode | Should work |
-| 213 | Debate mode | Should work |
-| 214 | Story mode | Should work |
-| 215 | Translator mode for many languages | Should work |
-| 216 | Writing coach | Should work |
-| 217 | Code tutor mode for Arduino and Python | Should work |
+| 211 | Homework helper mode that explains steps instead of just giving answers | Tested on Windows |
+| 212 | Brainstorm mode | Tested on Windows |
+| 213 | Debate mode | Tested on Windows |
+| 214 | Story mode | Tested on Windows |
+| 215 | Translator mode for many languages | Tested on Windows |
+| 216 | Writing coach | Tested on Windows |
+| 217 | Code tutor mode for Arduino and Python | Tested on Windows |
 | 218 | Robotics helper mode | Should work |
-| 219 | Prompt library | Should work |
-| 220 | Slash commands | Should work |
-| 221 | Keyboard shortcuts | Should work |
-| 222 | Message queue | Should work |
+| 219 | Prompt library | Tested on Windows |
+| 220 | Slash commands | Tested on Windows |
+| 221 | Keyboard shortcuts | Tested on Windows |
+| 222 | Message queue | Tested on Windows |
 | 223 | Notifications when a long answer or picture is ready | Should work |
 | 224 | Read-aloud upgrade with better voices (see Voice) | Should work |
 | 225 | Emoji reactions on answers | Tested on Windows |
@@ -264,10 +264,10 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 228 | Temperature control in settings for advanced users | Tested on Windows |
 | 229 | System prompt editor for advanced users | Tested on Windows |
 | 230 | Chat templates | Should work |
-| 231 | Welcome screen with example questions | Should work |
+| 231 | Welcome screen with example questions | Tested on Windows |
 | 232 | Daily fact on the welcome screen, checked from Wikipedia | Tested on Windows |
 | 233 | Recently asked questions list | Tested on Windows |
-| 234 | Undo delete for 10 seconds | Should work |
+| 234 | Undo delete for 10 seconds | Tested on Windows |
 | 235 | Chat statistics | Tested on Windows |
 
 ## F. Thinking and reasoning (236260)
@@ -465,34 +465,34 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | | Feature | On a PC |
 |---|---|---|
 | 396 | New design that looks like a real AI app | Should work |
-| 397 | Dark mode and light mode | Should work |
+| 397 | Dark mode and light mode | Tested on Windows |
 | 398 | Your own name and logo for the AI (you pick the name) | Tested on Windows |
-| 399 | Smooth typing animation | Should work |
+| 399 | Smooth typing animation | Tested on Windows |
 | 400 | Sidebar that collapses | Should work |
-| 401 | Phone-friendly layout, checked on many screen sizes | Should work |
+| 401 | Phone-friendly layout, checked on many screen sizes | Tested on Windows |
 | 402 | Installable app (PWA), like your Akshaj Tech app | Tested on Windows |
 | 403 | Loading skeletons instead of blank screens | Should work |
-| 404 | Friendly error messages that say what to do | Should work |
+| 404 | Friendly error messages that say what to do | Tested on Windows |
 | 405 | Accessibility | Should work |
 | 406 | Keyboard navigation everywhere | Should work |
-| 407 | Font size setting | Should work |
-| 408 | Animations off setting | Should work |
-| 409 | Color themes | Should work |
+| 407 | Font size setting | Tested on Windows |
+| 408 | Animations off setting | Tested on Windows |
+| 409 | Color themes | Tested on Windows |
 | 410 | Status light | Should work |
 | 411 | Pi health card | Tested on Windows |
-| 412 | Onboarding tour for new users | Should work |
+| 412 | Onboarding tour for new users | Tested on Windows |
 | 413 | Help page inside the app | Should work |
 | 414 | "What's new" page with each version | Should work |
 | 415 | Tooltips on every button | Should work |
 | 416 | Empty states with helpful tips | Should work |
-| 417 | Toast messages for saved, copied and deleted | Should work |
-| 418 | Settings search | Should work |
+| 417 | Toast messages for saved, copied and deleted | Tested on Windows |
+| 418 | Settings search | Tested on Windows |
 | 419 | Better account page | Should work |
 | 420 | Profile cards | Should work |
-| 421 | Chat list grouped by date (Today, Yesterday, Last week) | Should work |
+| 421 | Chat list grouped by date (Today, Yesterday, Last week) | Tested on Windows |
 | 422 | Drag to reorder starred chats | Tested on Windows |
-| 423 | Multi-select to delete or move chats | Should work |
-| 424 | Smooth scrolling that follows new text | Should work |
+| 423 | Multi-select to delete or move chats | Tested on Windows |
+| 424 | Smooth scrolling that follows new text | Tested on Windows |
 | 425 | "Jump to latest" button | Should work |
 | 426 | Responsive images in chat | Should work |
 | 427 | Right-to-left language support | Should work |
@@ -532,7 +532,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 456 | Update button | Needs a Pi |
 | 457 | Your other projects can use it (smart home, LitterBot) | Tested on Windows |
 | 458 | Demo mode for showing it in a video | Should work |
-| 459 | Video-friendly mode | Should work |
+| 459 | Video-friendly mode | Tested on Windows |
 | 460 | About page with your story and the build log | Should work |
 
 ## N. Safety and privacy (461485)
@@ -546,7 +546,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 465 | Harmful request refusals that are clear and kind | Tested on Windows |
 | 466 | Image safety checker (see C) | Should work |
 | 467 | No real-people images | Tested on Windows |
-| 468 | Private info guard | Should work |
+| 468 | Private info guard | Tested on Windows |
 | 469 | Guest mode stays (nothing saved) | Tested on Windows |
 | 470 | Auto-lock after time away | Should work |
 | 471 | Login alerts for new devices | Tested on Windows |
@@ -590,23 +590,23 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | | Feature | On a PC |
 |---|---|---|
 | 501 | New design system | Should work |
-| 502 | New chat screen | Should work |
+| 502 | New chat screen | Tested on Windows |
 | 503 | New sidebar | Should work |
-| 504 | New welcome screen with your AI's name, a greeting and example cards | Should work |
-| 505 | New message box | Should work |
+| 504 | New welcome screen with your AI's name, a greeting and example cards | Tested on Windows |
+| 505 | New message box | Tested on Windows |
 | 506 | New answer layout | Should work |
 | 507 | New settings screen with tabs (Account, Personalization, Memory, Training, Privacy, Speed) | Should work |
 | 508 | New training dashboard with charts that look like a real AI lab | Should work |
 | 509 | New gallery for pictures, in a grid | Should work |
 | 510 | New artifacts side panel that slides in | Should work |
 | 511 | New math AI and collapse-experiment pages in the same style | Should work |
-| 512 | New sign-in screens | Should work |
-| 513 | New icons that all match, instead of mixed emoji | Should work |
+| 512 | New sign-in screens | Tested on Windows |
+| 513 | New icons that all match, instead of mixed emoji | Tested on Windows |
 | 514 | Smooth animations that are short and never in the way, with an "animations off" setting | Should work |
-| 515 | Dark and light themes designed together, not one copied from the other | Should work |
-| 516 | Phone layout | Should work |
-| 517 | Tablet and iPad layout | Should work |
-| 518 | Laptop and desktop layout | Should work |
+| 515 | Dark and light themes designed together, not one copied from the other | Tested on Windows |
+| 516 | Phone layout | Tested on Windows |
+| 517 | Tablet and iPad layout | Tested on Windows |
+| 518 | Laptop and desktop layout | Tested on Windows |
 | 519 | Touch and mouse both work well (hover effects only where there's a mouse) | Should work |
 | 520 | Safe areas for iPhone notches and home bars | Should work |
 | 521 | Same look on Chrome, Safari, Edge and Firefox | Should work |

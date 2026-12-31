@@ -27,6 +27,7 @@ FOLLOW = re.compile(r"^(?:open|read|show|close|reopen|merge|edit|change|rename|d
                     r"^(?:the )?(?:first|second|third|last|latest) one\b|^(?:show )?more\W*$", re.I)
 YES = re.compile(r"^\W*(?:yes|yep|yeah|sure|ok(?:ay)?|go ahead|do it|run it|run the tool|confirm)(?:[\s,!.]+(?:please|do it|run it|go ahead))*\W*$", re.I)
 NO = re.compile(r"^\W*(?:no|nope|cancel|stop|don'?t|never ?mind)(?:[\s,!.]+(?:thanks|do it|run it|don'?t|cancel))*\W*$", re.I)
+TOLD = re.compile(r"\be-?mail address(?:es)?\b(?!.*\b(?:in|from|inbox)\b)|\bmy (?:\w+ )?e-?mail(?:'s| is| was)\s+\S+@", re.I)       # "my email is sam@example.com" tells something, and asks for nothing
 OWNER_ONLY = "Connectors only work for the first account made on this computer, because they open that person's own mail, files and code."
 
 
@@ -37,7 +38,7 @@ def service(name, kind):
 def route(text, connectors):
     """Which service a plain message is asking for: (service, does it plainly mean your own things), or (None, False)."""
     q = POLITE.sub("", text.strip())
-    if not q or len(q) > 600 or "```" in q or LEARN.search(q):
+    if not q or len(q) > 600 or "```" in q or LEARN.search(q) or TOLD.search(q):
         return None, False
     mine, does = bool(MINE.search(q)), bool(VERB.search(q))
     asks = mine or does or bool(re.match(r"(?:what|which|when|who|how many|any|are there|is there|did|do|have)\b", q, re.I))

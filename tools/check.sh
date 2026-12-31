@@ -32,6 +32,7 @@ node tests/browser/website.mjs | grep -vE "^ok|^$"
 "$PY" -W ignore -X utf8 pc/tests/test_everyday.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
 "$PY" -W ignore -X utf8 pc/tests/test_accounts.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
 "$PY" -W ignore -X utf8 pc/tests/test_personal.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
+node tests/browser/chatpage.mjs "$PY" | grep -vE "^ok|^$"
 node tests/browser/pc.mjs "$PY" | grep -vE "^ok|^$"
 for job in "$VIDEO video" ${BOARDS:+"$BOARDS boards"}; do
   set -- $job

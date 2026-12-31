@@ -41,6 +41,10 @@ class Talk:
 
 
 class Route(unittest.TestCase):
+    def test_telling_an_email_address(self):
+        for q in ("My email is test@example.com, ok?", "my school email's sam@school.edu", "What is an email address?", "Is my email address safe?"): self.assertEqual(A.route(q, [])[0], None, q)
+        for q in ("Show my emails", "Do I have new emails from Mia?", "What's in my inbox?", "find the email address in the last email from Mia"): self.assertEqual(A.route(q, [])[0], "google", q)
+
     def test_goes_to_the_right_one(self):
         for want, qs in {"github": ("pull my github things", "show my repos", "Can you list my open pull requests?", "create an issue in my robot-arm repo", "how many repos do I have", "what are my open issues", "please edit the readme in my github repo", "do I have any PRs", "check my git hub"),
                          "google": ("what's on my calendar this week?", "check my email", "any new emails from Ms Lee?", "add robotics club to my calendar on friday at 4pm", "find my science report in google drive", "do I have any meetings today", "summarize my latest emails", "draft an email to coach@school.org saying I'll be late", "move my dentist appointment to 5pm"),
