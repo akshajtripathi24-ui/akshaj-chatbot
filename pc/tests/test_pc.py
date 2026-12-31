@@ -82,7 +82,7 @@ class PcTest(unittest.TestCase):
         with open(cls.config, "w") as f: json.dump({"model": "test", "math_paused": True, "ollama_url": "http://localhost:%d" % OLLAMA}, f)
         cls.fake = http.server.ThreadingHTTPServer(("127.0.0.1", OLLAMA), Model); threading.Thread(target=cls.fake.serve_forever, daemon=True).start()
         cls.log = tempfile.TemporaryFile("w+", encoding="utf-8")
-        cls.app = subprocess.Popen([sys.executable, os.path.join(PC, "app.py"), "--no-open"], env={**os.environ, "SELF_PORT": str(PORT)}, stdout=cls.log, stderr=subprocess.STDOUT)
+        cls.app = subprocess.Popen([sys.executable, os.path.join(PC, "app.py"), "--no-open"], env={"AKSHAJ_CHATBOT_GITHUB": "http://127.0.0.1:9", **os.environ, "SELF_PORT": str(PORT)}, stdout=cls.log, stderr=subprocess.STDOUT)
         cls.web = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()), urllib.request.ProxyHandler({}))
         for _ in range(60):
             try: cls.get("/api/status"); break

@@ -1,0 +1,5 @@
+[
+ {"version": "1.2", "date": "2026-12-31", "new": ["Update with one click in Settings", "Go back to an older version", "A small note when there's a new version"]},
+ {"version": "1.1", "date": "2026-12-31", "commit": "66eb85a8c70034a1852b369dc414d13082cdbb7d", "alone": true, "new": ["11 natural reading voices", "Save any answer as an MP3", "Real voices for language practice"], "setup": "The new voices are a bigger download: run the setup command again to get them."},
+ {"version": "1.0", "date": "2026-12-31", "commit": "b64d00dc2b0f7f4ab6678cd046f74ce21577e630", "alone": true, "new": ["Search in a chat, and hide the sidebar", "A notes file for each project", "Bring your memory from another AI"]}
+]

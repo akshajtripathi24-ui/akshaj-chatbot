@@ -6,7 +6,7 @@ if (await fetch(U).catch(() => null)) { console.log("FAIL something is already r
 // A fresh copy, so old accounts and settings can't get in the way, and yours are never touched
 const home = await mkdtemp(path.join(tmpdir(), "akshaj-chatbot-")), pc = path.join(home, "pc"); await cp(source, pc, { recursive: true, filter: (f) => !/[\\/](data|__pycache__)$|config\.json$/.test(f) });
 await start(); await writeFile(path.join(pc, "brain", "config.json"), JSON.stringify({ model: "test", math_paused: true }));
-const app = spawn(python, ["-X", "utf8", path.join(pc, "app.py"), "--no-open"], { env: { ...process.env, SELF_PORT: "8794" } }); let log = ""; app.stdout.on("data", (d) => (log += d)); app.stderr.on("data", (d) => (log += d));
+const app = spawn(python, ["-X", "utf8", path.join(pc, "app.py"), "--no-open"], { env: { AKSHAJ_CHATBOT_GITHUB: "http://127.0.0.1:9", ...process.env, SELF_PORT: "8794" } }); let log = ""; app.stdout.on("data", (d) => (log += d)); app.stderr.on("data", (d) => (log += d));
 const stop = () => { if (process.platform === "win32") spawnSync("taskkill", ["/F", "/T", "/PID", String(app.pid)]); else app.kill("SIGKILL"); };
 process.on("exit", stop); for (const x of ["SIGTERM", "SIGINT"]) process.on(x, () => process.exit(1));
 const finish = async () => { stop(); if (t.bad.length) console.log("---- the app's log\n" + log.slice(-2500)); await new Promise((k) => setTimeout(k, 500)); await rm(home, { recursive: true, force: true }).catch(() => {}); t.end(); };
