@@ -284,6 +284,7 @@ def install():
     import helper_brain
     import good_questions
     import connect
+    import video
     import identity
     import more_skills
     import server
@@ -351,6 +352,7 @@ def install():
         sender.email = show
 
     connect.install(server, send, HERE)
+    video.install(server, send, HERE)
     checked_get, checked_post = H.do_GET, H.do_POST
 
     def ours(work):

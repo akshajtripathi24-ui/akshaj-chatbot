@@ -15,7 +15,7 @@ jobs:
         run: node tests/browser/website.mjs
   windows:
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     env:
       AKSHAJ_CHATBOT_TEST: "1"
       AKSHAJ_CHATBOT_SOURCE: ${{ github.workspace }}
@@ -49,6 +49,10 @@ jobs:
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_workshop.py"
           if ($LASTEXITCODE) { exit 1 }
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_school.py"
+          if ($LASTEXITCODE) { exit 1 }
+          & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_studio.py"
+          if ($LASTEXITCODE) { exit 1 }
+          & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_video.py"
           if ($LASTEXITCODE) { exit 1 }
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_everyday.py"
           if ($LASTEXITCODE) { exit 1 }
@@ -85,6 +89,8 @@ jobs:
         shell: powershell
         run: |
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\speak.py"
+          if ($LASTEXITCODE) { exit 1 }
+          & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\caption_real.py"
           if ($LASTEXITCODE) { exit 1 }
       - name: Draw a picture
         shell: powershell

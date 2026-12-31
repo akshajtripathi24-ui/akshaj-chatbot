@@ -2,7 +2,7 @@
 
 These come on top of the 700 from my Pi Self-Learning AI. A feature is only on this list when a test proves it, on Windows too. "Exact" means Python works it out, so the AI can't get it wrong.
 
-**Done: 65 of 500**
+**Done: 107 of 500**
 
 ## Workshop: electronics and robots (exact)
 | # | Feature | Try asking |
@@ -76,3 +76,53 @@ These come on top of the 700 from my Pi Self-Learning AI. A feature is only on t
 | 63 | pH of strong acids and bases | What is the pH of 0.01 M HCl? |
 | 64 | Interest | How much interest on $500 at 4% for 3 years compounded yearly? |
 | 65 | Number patterns | What is the next number in 2, 5, 8, 11? |
+
+## Making videos: numbers and checks (exact)
+| # | Feature | Try asking |
+|---|---|---|
+| 66 | Video file size | How big is a 10 minute video at 8 Mbps? |
+| 67 | Bitrate for a file size | What bitrate do I need for a 5 minute video under 25 MB? |
+| 68 | Upload time | How long does it take to upload 2 GB at 10 Mbps? |
+| 69 | Recording time on a card | How much video fits on a 128 GB card at 100 Mbps? |
+| 70 | Frames and seconds | How many frames are in 10 seconds at 30 fps? |
+| 71 | Slow motion | How slow is 120 fps played at 24 fps? |
+| 72 | Timelapse timing | Timelapse of 2 hours into 20 seconds at 30 fps |
+| 73 | Aspect ratio and resizing | What's the aspect ratio of 1280x720? |
+| 74 | Crop for Shorts | How do I crop 1920x1080 for Shorts? |
+| 75 | Shutter speed | What shutter speed should I use at 30 fps? |
+| 76 | Adding times | 1:23:45 + 0:12:30 |
+| 77 | Click-through rate | What is my click rate with 1,200 clicks from 30,000 impressions? |
+| 78 | When you reach a goal | I have 250 subscribers and get 5 a day. When will I reach 1000? |
+| 79 | Title and tags check | Check my title: I built a robot that waters plants |
+| 80 | YouTube chapters | Make chapters from this: 1:20 Parts, 4:05 Building, 0:00 Intro |
+
+## Making videos: the Video page
+| # | Feature | What it does |
+|---|---|---|
+| 81 | Trim | Keep one part |
+| 82 | Cut out silences | Takes out the pauses, so it moves faster |
+| 83 | Join | Puts videos one after another, in the order you pick them |
+| 84 | Split | Cuts it into parts of the same length |
+| 85 | Speed | Faster, or slow motion |
+| 86 | Backwards | Plays it in reverse, up to 1 minute |
+| 87 | Vertical for Shorts | Makes a 1080 x 1920 video |
+| 88 | Title | Shows a line of text for a few seconds |
+| 89 | Logo or channel name | In a corner, the whole time. Pick a picture too, or write a name |
+| 90 | Face camera | Puts a second video in a corner |
+| 91 | Green screen | Swaps a green or blue background for a picture or video |
+| 92 | Steady | Smooths out shaking |
+| 93 | Turn or mirror | Turns a sideways video |
+| 94 | Fade in and out | The picture and the sound |
+| 95 | Even out the sound | Sets it to -14 LUFS, the loudness YouTube uses |
+| 96 | Less background noise | For fans, hiss and hum |
+| 97 | Add music | Gets quieter while you talk. Pick the video, then the music |
+| 98 | Volume | Louder or quieter |
+| 99 | Only the sound | Saves it as an MP3 |
+| 100 | Take out the sound | Keeps only the picture |
+| 101 | Write captions | Listens and makes an .srt file for YouTube |
+| 102 | Captions in the picture | So they always show, like on Shorts |
+| 103 | Make it smaller | To a size you pick, like 25 MB for email |
+| 104 | Resolution | Like 1080p or 720p |
+| 105 | Make it an MP4 | Plays everywhere |
+| 106 | GIF | A short loop, up to 20 seconds |
+| 107 | Thumbnail pictures | Finds 6 sharp pictures from all over the video |
