@@ -11,6 +11,10 @@ test("the right skill switches on", () => {
   assert.ok(names("a study plan with flashcards for my speech and an email").length === 2); assert.deepEqual(names("study plan please", all([], ["study-plan"])), []);
   assert.equal(names("arduino", all([{ id: "x", name: "Mine", when: "arduino", how: "Be brief please" }]))[0], "Mine"); assert.equal(names("Écris un résumé", all([{ id: "x", name: "R", when: "résumé", how: "Be brief" }]))[0], "R");
 });
+test("asking about something isn't asking for one", () => {
+  for (const q of ["How does email work?", "What is a PDF?", "Who invented the Arduino?", "What is a thumbnail?", "Tell me the history of the letter A", "What are ingredients in concrete?", "How do I report a bug?", "budget airlines", "write about my trip to Paris"]) assert.deepEqual(names(q), [], q);
+  for (const [q, want] of [["What should I do before my test?", "fact"], ["Should I get a dog?", "pros"], ["How do I get better at chess?", "steps"], ["Which is better, a cat or a dog?", "table"], ["I feel better", null], ["What is Morse code?", "fact"], ["What does a TV program cost?", "fact"], ["I read a story yesterday", null], ["What's the function of the heart?", "fact"], ["Explain the joke", "why"], ["What is an essay?", "fact"], ["How do plants make food?", "why"], ["How do I write a function in Python?", "code"], ["A poem about rain", "story"], ["Write an essay on bees", "essay"], ["python program that counts", "code"]]) assert.equal(formatFor(q)?.name ?? null, want, q);
+});
 test("making your own", () => {
   assert.deepEqual(fromChat("Make a skill called haiku: always answer with a haiku."), { name: "Haiku", when: "haiku", how: "Always answer with a haiku." }); assert.equal(fromChat('create a new skill "Lab report" - start with the question').name, "Lab report"); assert.equal(fromChat("make a skill called Pirate that talks like a pirate").how, "Talks like a pirate");
   for (const q of ["make a skill", "What skills do you have?", "Help me make a skill for soccer", "I have a skill: juggling"]) assert.equal(fromChat(q), null, q);

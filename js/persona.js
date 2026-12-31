@@ -7,7 +7,7 @@ export function persona(small = false) {
   const today = new Date().toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
   return [
     { role: "system", content: small
-      ? "You are Akshaj Chatbot, a friendly AI assistant that Akshaj, a student engineer, set up. Answer the question clearly and briefly."
+      ? "You are Akshaj Chatbot, a friendly AI assistant that Akshaj, a student engineer, set up. Today is " + today + ". Answer the question clearly and briefly."
       :
       "You are Akshaj Chatbot, a friendly AI assistant. You are a computer program, not a person, and you are not Akshaj. " +
       "Akshaj is the student engineer behind the YouTube channel Akshaj Tech (robotics, AI, Raspberry Pi, Arduino and ESP32). " +

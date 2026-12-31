@@ -30,13 +30,19 @@ export function say(at, now = new Date()) {
   const day = days === 0 ? "today" : days === 1 ? "tomorrow" : days === -1 ? "yesterday" : d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", ...(d.getFullYear() === now.getFullYear() ? {} : { year: "numeric" }) });
   return `${day} at ${time}`;
 }
-export const often = (it) => ({ day: "every day", weekday: "every weekday", week: `every ${new Date(it.at).toLocaleDateString("en-US", { weekday: "long" })}` })[it.repeat] || "";
+export const often = (it) => it.repeat === "step" ? `every ${it.step === 60 ? "minute" : it.step === 3600 ? "hour" : length(it.step)}` : ({ day: "every day", weekday: "every weekday", week: `every ${new Date(it.at).toLocaleDateString("en-US", { weekday: "long" })}` })[it.repeat] || "";
 
 // Finds the time in a sentence, and gives back what's left of the sentence without it.
 export function when(text, now = new Date()) {
-  let rest = " " + text + " ", m, repeat = null, day = null, h = null, min = 0, half = null, part = null, bare = false;
+  let rest = " " + text.replace(/\bhalf past (\d{1,2})\b/gi, "at $1:30").replace(/\bquarter past (\d{1,2})\b/gi, "at $1:15").replace(/\b(?:a )?quarter (?:to|before) (\d{1,2})\b/gi, (_, h) => `at ${h - 1 || 12}:45`).replace(/\bat at\b/gi, "at") + " ", m, repeat = null, day = null, h = null, min = 0, half = null, part = null, bare = false;
   const take = (re) => { const x = rest.match(new RegExp(re, "i")); if (x) rest = rest.slice(0, x.index) + " " + rest.slice(x.index + x[0].length); return x; };
   if ((m = take(String.raw`\b(?:in|after) (${DUR})(?: from now)?(?=\s|[,.]|$)|\b(${DUR}) from now\b`))) { const s = seconds(m[1] || m[2]); return s ? { at: now.getTime() + s * 1000, repeat: null, rest: tidy(rest) } : null; }
+  if ((m = take(String.raw`\bevery (?:(${NUM}) ?(minutes?|mins?|hours?|hrs?)|(minute|hour))\b`))) { const step = Math.round((NAMED[(m[1] || "one").toLowerCase()] ?? Number(m[1])) * SECONDS[(m[2] || m[3])[0].toLowerCase()]); return step >= 60 ? { at: now.getTime() + step * 1000, repeat: "step", step, rest: tidy(rest) } : null; }
+  if (/\bevery (?:other|second|third|month|year|(?:\d+|two|three|four|six) (?:days?|weeks?|months?|years?))\b|\b(?:monthly|yearly)\b/i.test(rest)) return { odd: true, rest: tidy(rest) };
+  if ((m = take(String.raw`\bin (${NUM}) (months?|years?)\b`))) { const n = NAMED[m[1].toLowerCase()] ?? Number(m[1]), y = /^y/i.test(m[2]); day = new Date(now.getFullYear() + (y ? n : 0), now.getMonth() + (y ? 0 : n), 1); day.setDate(Math.min(now.getDate(), new Date(day.getFullYear(), day.getMonth() + 1, 0).getDate())); }
+  if ((m = take(String.raw`\b(?:on )?(christmas(?: eve| day)?|halloween|new year'?s(?: day| eve)?|valentine'?s day)\b`))) { const [mo, d] = /eve/i.test(m[1]) ? (/^c/i.test(m[1]) ? [11, 24] : [11, 31]) : { c: [11, 25], h: [9, 31], n: [0, 1], v: [1, 14] }[m[1][0].toLowerCase()]; day = new Date(now.getFullYear(), mo, d); if (day < midnight(now)) day = new Date(now.getFullYear() + 1, mo, d); }
+  if ((m = take(String.raw`\b(?:on )?(?:the |this |next )?weekend\b`))) day = midnight(now, (6 - now.getDay() + 7) % 7);
+  if ((m = take(String.raw`\bnext week\b`))) day = midnight(now, (8 - now.getDay()) % 7 || 7);
   if ((m = take(String.raw`\b(?:on )?every ?(day|morning|afternoon|evening|night|weekday|week|${DAYNAME})s?\b|\bdaily\b|\bon (weekdays|${DAYNAME}s)\b`))) {
     const w = (m[1] || m[2] || "day").toLowerCase().replace(/s$/, "");
     repeat = w === "weekday" ? "weekday" : w === "week" || DAYS.includes(w) ? "week" : "day";
@@ -47,6 +53,7 @@ export function when(text, now = new Date()) {
   else if ((m = take(String.raw`\b(?:at |by )?(noon|midday|midnight)\b`))) { h = /night/i.test(m[1]) ? 24 : 12; }
   else if ((m = take(String.raw`\b(?:at|by) (\d{1,2})(?: ?o'?clock)?(?=\s*$|\s*[,.]|\s+(?:to|about|that|today|tonight|tomorrow|on|every|this|next|in the|${DAYNAME})\b)|\b(\d{1,2}) ?o'?clock\b`))) { h = +(m[1] || m[2]); bare = h > 0 && h < 13; if (h > 23) return null; }
   if (min > 59) return null;
+  if (day === null && (m = take(String.raw`\bon the (\d{1,2})(?:st|nd|rd|th)\b(?! of)(?! (?:${MONTH}))`))) { const d = +m[1], of = (n) => { const x = new Date(now.getFullYear(), now.getMonth() + n, d); return x.getDate() === d ? x : null; }; for (let n = 0; n < 4 && day === null; n++) { const x = of(n); if (x && x >= midnight(now)) day = x; } if (day === null) return null; }
   if ((m = take(String.raw`\btonight\b`))) { day = "today"; part = "night"; }
   if ((m = take(String.raw`\b(?:tomorrow|today)\b`))) day = m[0].toLowerCase();
   else if (repeat !== "week" && (m = take(String.raw`\b(on |this |next )?(${DAYNAME})\b`))) day = DAYS.indexOf(m[2].toLowerCase());
@@ -62,7 +69,10 @@ export function when(text, now = new Date()) {
   else if (bare && (repeat || (day !== null && day !== "today"))) { if (h < 7) h += 12; bare = false; }   // "tomorrow at 5" is the afternoon, "tomorrow at 8" is the morning
   const base = day instanceof Date ? day : midnight(now, day === "tomorrow" ? 1 : typeof day === "number" ? (day - now.getDay() + 7) % 7 : 0), on = (plus, hour = h) => new Date(base.getFullYear(), base.getMonth(), base.getDate() + plus, hour, min).getTime();
   let at = on(0);
-  if (bare && at <= now) at = h === 12 ? on(1, 0) : on(0, h + 12);
+  if (bare) {   // the next 5 o'clock. "12" is noon, and nobody means the middle of the night
+    if (h !== 12 && (at <= now || h < 6)) at = on(0, h + 12);
+    if (at <= now && h !== 12) at = on(1, h < 6 ? h + 12 : h);
+  }
   if (at <= now) {
     if (day === "today" || day instanceof Date) return { past: true, rest: tidy(rest) };
     at = on(typeof day === "number" ? 7 : 1);
@@ -72,7 +82,8 @@ export function when(text, now = new Date()) {
 }
 const tidy = (s) => s.replace(/\s+/g, " ").replace(/\s+([,.])/g, "$1").replace(/^[\s,.]+|[\s,.]+$/g, "").replace(/ (?:at|on|by)$/i, "");
 const again = (at, repeat) => { const d = new Date(at); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + (repeat === "week" ? 7 : 1), d.getHours(), d.getMinutes()).getTime(); };
-export function next(it, now = Date.now()) {   // the next time a repeating reminder is due
+export function next(it, now = Date.now()) {
+  if (it.repeat === "step") return it.at + Math.max(1, Math.ceil((now + 1 - it.at) / (it.step * 1000))) * it.step * 1000;   // the next time a repeating reminder is due
   let at = it.at; do at = again(at, it.repeat); while (at <= now || (it.repeat === "weekday" && [0, 6].includes(new Date(at).getDay())));
   return at;
 }
@@ -80,22 +91,25 @@ export function next(it, now = Date.now()) {   // the next time a repeating remi
 /* ---------- sentences ---------- */
 const big = (s) => s[0].toUpperCase() + s.slice(1), quote = (s) => `**${s.replace(/[*_`]/g, "")}**`;
 const mine = (s) => s.replace(/\bmyself\b/gi, "yourself").replace(/\bmy\b/gi, "your").replace(/\bI'm\b/gi, "you're").replace(/\bI\b/g, "you").replace(/\bme\b/gi, "you");
-const LIST = String.raw`(?:(?:my|our) (?:([a-z][a-z' -]{0,30}?) )?(?:list|to-?dos?)|(?:the )?(to-?do|to do|shopping|grocery|packing|homework|chores?) list)`;
+const LIST = String.raw`(?:(?:my|our) (?:([a-z][a-z' -]{0,30}?) )?(?:lists?|to-?dos?)|(?:the )?(to-?do|to do|shopping|grocery|packing|homework|chores?) list)`;
 const listName = (a, b) => { const n = (a || b || "").toLowerCase().trim(); return !n || /^to[- ]?do$/.test(n) ? "To-do" : big(n); };
 const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 function find(items, q) { q = q.toLowerCase().replace(/^(?:the|my|a|an) /, "").replace(/["']/g, ""); return items.find((i) => i.text.toLowerCase() === q) || items.find((i) => i.text.toLowerCase().startsWith(q)) || items.find((i) => i.text.toLowerCase().includes(q)); }
 const split = (s) => (/, and /i.test(s) ? s.split(/\s*,\s*(?:and\s+)?/i) : /,/.test(s) ? s.split(/\s*,\s*(?:and\s+)?|\s+and\s+(?=[^,]*$)/i) : [s]).map((x) => x.trim().replace(/^["']|["']$/g, "")).filter(Boolean);
+const ONE = /\b(?:mac(?:aroni)? and cheese|salt and pepper|fish and chips|peanut butter and jelly|bread and butter|oil and vinegar|pork and beans|rice and beans|half and half|cookies and cream)\b/i, pairs = (list) => (list.length === 1 && !ONE.test(list[0]) && /^\S+(?: \S+)? and \S+(?: \S+)?$/i.test(list[0]) ? list[0].split(/ and /i) : list);
 const lines = (list, now) => list.map((i) => (i.kind === "todo" ? `- ${i.done ? `~~${i.text}~~ (done)` : i.text}` : i.kind === "timer" ? `- ${i.text || "Timer"}: ${i.paused ? "paused, " : ""}${left(i.paused || i.at - now)} left` : `- ${i.text}: ${i.repeat ? often(i) + ", next " : ""}${say(i.at, now)}`)).join("\n");
 
 export function understand(text, items = [], { now = new Date(), waiting = null } = {}) {
-  const q = text.trim().replace(/\s+/g, " ").replace(/[’‘]/g, "'").replace(/^(?:hey|hi|ok|okay)?,? ?(?:(?:please|can you|could you|will you|would you) )+/i, "").replace(/,? please[?.!]*$/i, "").replace(/[?.!]+$/, "").trim();
+  const q = text.trim().replace(/\s+/g, " ").replace(/[’‘]/g, "'").replace(/^(?:hey|hi|ok|okay)?,? ?(?:(?:please|can you|could you|will you|would you) )+/i, "").replace(/,? please[?.!]*$/i, "").replace(/[?.!]+$/, "").trim().replace(/^what ?s\b/i, "what's");
   if (!q || q.length > 400 || /\n/.test(text.trim())) return null;
   const live = items.filter((i) => i.kind !== "todo" && !i.over), timers = live.filter((i) => i.kind === "timer"), reminders = live.filter((i) => i.kind === "reminder").sort((a, b) => a.at - b.at), todos = items.filter((i) => i.kind === "todo"); let m;
 
   // timers
   const v = "(?:set|start|run|put on|begin) (?:me )?(?:a |an |another )?";
-  m = q.match(new RegExp(`^(?:${v})?(?:timer|countdown)(?: for| of)? (${DUR})(?:,? (?:for|called|named) (.+))?$`, "i")) || q.match(new RegExp(`^(?:${v}|a |an )?(${DUR}) (?:timer|countdown)(?:,? (?:for|called|named) (.+))?$`, "i"));
+  m = q.match(new RegExp(`^(?:${v})?(?:timer|countdown)(?: for| of)? (${DUR})(?:,? (?:for|to|called|named) (.+))?$`, "i")) || q.match(new RegExp(`^(?:${v}|a |an )?(${DUR}) (?:timer|countdown)(?:,? (?:for|to|called|named) (.+))?$`, "i"));
   const named = !m && q.match(new RegExp(`^${v}([a-z][a-z' -]{0,40}) timer for (${DUR})$`, "i")); if (named) m = [0, named[2], named[1]];
+  const mid = !m && q.match(new RegExp(`^${v}(${DUR}) ([a-z][a-z' -]{1,30}) timer$`, "i")); if (mid) m = mid;
+  const clock = !m && q.match(new RegExp(`^${v}timer (?:for |of )?(\\d{1,3})(?::(\\d\\d))?$`, "i")); if (clock) m = [0, `${clock[1]} minutes${clock[2] ? ` ${clock[2]} seconds` : ""}`];   // "a timer for 5" is 5 minutes
   if (m) {
     const s = seconds(m[1]), name = m[2] ? big(m[2].replace(/^(?:the|my) /i, "").slice(0, 80)) : "";
     if (s < 1) return { answer: "A timer needs at least 1 second." }; if (s > 604800) return { answer: "A timer can be up to 7 days long. For later than that, try a reminder, like \"remind me to water the plants on March 3 at 9 am\"." };
@@ -103,37 +117,51 @@ export function understand(text, items = [], { now = new Date(), waiting = null 
   }
   if (/^how (?:much time|long) (?:is |do i have )?left(?: on (?:my|the) timers?)?$|^(?:show|check|what are|how are|list)(?: me)? (?:my|the) timers?$/i.test(q)) return { show: "timer", answer: timers.length ? lines(timers, now) : "You have no timers running. Try \"set a timer for 10 minutes\"." };
 
+  const change = (re, answer, work) => { const x = q.match(re); if (!x) return null; const it = x.groups?.name ? find(timers, x.groups.name) : timers.length === 1 ? timers[0] : null; if (!timers.length) return { show: "timer", answer: "You have no timers running." }; if (!it) return { show: "timer", answer: `Which one? You have:\n\n${lines(timers, now)}` }; const n = work(it, x); return n ? { change: [n], show: "timer", answer: answer(n) } : { show: "timer", answer: `${it.text || "Your timer"}: ${left(it.paused || it.at - now)} left.` }; }, say2 = (i) => `${i.text ? quote(i.text) : "Your timer"}: ${left(i.paused || i.at - now)} left`, the = "(?:my |the )?(?:(?<name>[a-z][a-z' -]*?) )?timer";
+  const done = change(new RegExp(`^pause ${the}$`, "i"), (i) => say2(i) + ", paused. Say \"resume the timer\" to go on.", (i) => i.paused ? null : { ...i, paused: Math.max(1000, i.at - now) })
+    || change(new RegExp(`^(?:resume|continue|unpause) ${the}$`, "i"), (i) => say2(i) + ".", (i) => i.paused ? { ...i, at: now.getTime() + i.paused, paused: null } : null)
+    || change(new RegExp(`^add (?<long>${DUR}) to ${the}$`, "i"), (i) => say2(i) + ".", (i, x) => i.paused ? { ...i, paused: i.paused + seconds(x.groups.long) * 1000 } : { ...i, at: i.at + seconds(x.groups.long) * 1000 });
+  if (done) return done;
+
   // reminders and alarms
   const remind = (what, w) => {
     what = tidy(what).replace(/^(?:to|about|that|of|:)\s+/i, "").slice(0, 200);
+    if (w?.odd) return { answer: "I can repeat something every day, every weekday, every week, or every few minutes or hours. For anything else, your phone's calendar is better.", waiting: what };
     if (w?.past) return { answer: "That time has already passed. Try a later one, like \"tomorrow at 9\".", waiting: what };
     if (!what) return { answer: "What should I remind you about? Try \"remind me to take out the trash at 7 pm\"." };
     if (!w?.at) return { answer: `When should I remind you to ${mine(what)}? You can say things like "in 20 minutes", "tomorrow at 8" or "every Monday at 4 pm".`, waiting: what };
-    const it = { kind: "reminder", text: big(what), at: w.at, repeat: w.repeat };
+    const it = { kind: "reminder", text: big(what), at: w.at, repeat: w.repeat, ...(w.step ? { step: w.step } : {}) };
     return { add: [it], calendar: true, answer: `OK, I'll remind you: ${quote(it.text)}, ${it.repeat ? often(it) + ", starting " : ""}${say(it.at, now)}.\n\nI can only ring while this page is open. Add it to your calendar, and your phone or computer reminds you even when it's closed.` };
   };
   if (waiting) { const w = when(/^\d{1,2}$/.test(q) ? "at " + q : q, now); if (w && !w.rest) return remind(waiting, w); }
   if ((m = q.match(/^set (?:an |my )?alarm (?:for |at )?(.+)$/i) || q.match(/^wake me(?: up)? (.+)$/i))) { const w = when(/^\d{1,2}$/.test(m[1]) ? "at " + m[1] : m[1], now); if (w && (!w.rest || /^(?:to|for) /i.test(w.rest))) return remind(w.rest.replace(/^for /i, "") || (/^wake/i.test(q) ? "Wake up" : "Alarm"), w); }
+  if ((m = q.match(/^(?:set|create|make|add|new)(?: me)? (?:a |an )?(?:new )?reminder\b:?(?: (?:for me|to|for|about|that))?,? ?(.*)$/i) || q.match(/^(?:do not|don'?t) (?:let me )?forget (?:to|about) (.+)$/i))) { const w = when(m[1], now); return remind(w ? w.rest : m[1], w); }
+  if ((m = q.match(/^remember to (.+)$/i))) { const w = when(m[1], now); if (w) return remind(w.rest, w); }
   if ((m = q.match(/^(.*?),? ?\bremind me\b,?(.*)$/i))) {
     const before = m[1].trim(), after = m[2].trim();
     if (!before || (when(before, now) && !when(before, now).rest)) {
       const w = when(before ? before + " , " + after : after, now), what = w ? w.rest : after;
-      if (!/^(?:what|who|how|why|when|where|which|of)\b/i.test(after) && (w || /^to\b/i.test(after) || !after)) return remind(what.replace(/^,\s*/, ""), w);
+      if (!/^(?:what|who|how|why|when|where|which|of)\b/i.test(after) && (w || /^(?:not )?to\b/i.test(after) || !after)) return remind(what.replace(/^,\s*/, ""), w);
+      const late = after.match(/^(?:on|at|in|by|every|next|this|before|after|\d+)\b.*? to (.+)$/i); if (late) return remind(late[1], null);   // a time it doesn't know: ask, or the AI would only pretend
     }
   }
-  if (/^(?:show|list|see|read|what are|do i have)(?: me)? (?:my|the|any|all my) reminders$/i.test(q)) return { show: "reminder", answer: reminders.length ? lines(reminders, now) : "You have no reminders. Try \"remind me to feed the cat at 6 pm\"." };
+  if (/^(?:show|list|see|read|what are|do i have)(?: me)? (?:my|the|any|all my|all) reminders$|^(?:what|which) reminders do i have$/i.test(q)) return { show: "reminder", answer: reminders.length ? lines(reminders, now) : "You have no reminders. Try \"remind me to feed the cat at 6 pm\"." };
   if ((m = q.match(/^(?:cancel|stop|delete|remove|turn off|end) (all )?(?:of )?(?:my |the )?(?:(.+?) )?(timer|reminder|alarm)(s?)(?:,? (?:to|for|about|called|named) (.+))?$/i))) {
     const kind = m[3].toLowerCase() === "timer" ? "timer" : "reminder", some = kind === "timer" ? timers : reminders, name = m[2] || m[5], word = (n) => `${n} ${kind}${n === 1 ? "" : "s"}`;
     if (!some.length) return { show: kind, answer: `You have no ${kind}s to cancel.` };
     if (name) { const it = find(some, name); return it ? { remove: [it.id], answer: `Canceled: ${quote(it.text || "Timer")}.` } : { show: kind, answer: `I couldn't find that one. You have:\n\n${lines(some, now)}` }; }
-    if (m[1] || some.length === 1) return { remove: some.map((i) => i.id), answer: some.length === 1 ? `Canceled: ${quote(some[0].text || "your timer")}.` : `Canceled ${word(some.length)}.` };
+    if (m[1] || some.length === 1) return { remove: some.map((i) => i.id), answer: some.length === 1 ? `Canceled: ${quote(some[0].text || "your timer")}.` : `Canceled ${word(some.length)}. These were:\n\n${lines(some, now)}` };
     return { show: kind, answer: `Which one? You have:\n\n${lines(some, now)}\n\nSay "cancel the ${(some.find((i) => i.text)?.text || "pasta").toLowerCase()} ${kind}" or "cancel all ${kind}s".` };
   }
 
   // to-do lists
   const on = (name) => todos.filter((i) => same(i.list, name)), open = (name) => on(name).filter((i) => !i.done);
+  if ((m = q.match(new RegExp(`^(?:add|put) (?:to|on) ${LIST}:? (.+)$`, "i")))) return understand(`add ${m[3]} to my ${m[1] || m[2] || "to-do"} list`, items, { now });
+  if ((m = q.match(new RegExp(`^(?:show|open|read|see|check|what's on|what is on|what's in|what is in)(?: me)? (?:all )?(?:my|our) lists?$`, "i"))) && new Set(todos.map((i) => i.list)).size && !(on("To-do").length && new Set(todos.map((i) => i.list)).size === 1)) return { show: "todo", answer: [...new Set(todos.map((i) => i.list))].map((n) => `${quote(n)}\n\n${lines(on(n), now)}`).join("\n\n") };   // "my list" is every list you have
+  if ((m = q.match(/^(?:i(?:'ve| have)? |we )?(?:bought|got|did|finished|done with) (?:the |my |some )?(.+)$/i))) { const it = todos.find((i) => !i.done && same(i.text, m[1])); return it ? understand(`check off ${it.text}`, items, { now }) : null; }
+  if ((m = q.match(/^(?:uncheck|un-?tick|undo) (.+)$/i))) { const it = find(todos.filter((i) => i.done), m[1]); return it ? { change: [{ ...it, done: false }], show: "todo", answer: `Back on your ${it.list === "To-do" ? "to-do" : it.list.toLowerCase()} list: ${quote(it.text)}.` } : null; }
   if ((m = q.match(new RegExp(`^(?:add|put|write) (.+) (?:to|on|onto|in|into|down on) ${LIST}$`, "i")))) {
-    const name = listName(m[2], m[3]), add = split(m[1]).slice(0, 50).map((t) => ({ kind: "todo", text: big(t).slice(0, 200), list: on(name)[0]?.list || name, done: false }));
+    const name = listName(m[2], m[3]), add = (/^(?:shopping|grocery|packing)$/i.test(name) ? pairs(split(m[1])) : split(m[1])).slice(0, 50).map((t) => ({ kind: "todo", text: big(t).slice(0, 200), list: on(name)[0]?.list || name, done: false }));
     return add.length ? { add, show: "todo", answer: `Added to your ${name === "To-do" ? "to-do" : name.toLowerCase()} list: ${add.map((i) => quote(i.text)).join(", ")}. It has ${open(name).length + add.length} left to do.` } : null;
   }
   if ((m = q.match(new RegExp(`^(?:show|open|read|see|check|what's on|what is on|what's in|what is in)(?: me)? ${LIST}$`, "i")))) { const name = listName(m[1], m[2]), some = on(name); return some.length || name === "To-do" || m[2] ? { show: "todo", answer: some.length ? `${quote(name)}\n\n${lines(some, now)}` : `Your ${name.toLowerCase()} list is empty. Try "add milk to my shopping list".` } : null; }
@@ -141,10 +169,11 @@ export function understand(text, items = [], { now = new Date(), waiting = null 
   if ((m = q.match(new RegExp(`^(?:check|cross|tick) (?:off )?(.+?)(?: off)?(?: (?:from|on|off|of) ${LIST})?$`, "i"))) && /^(?:check|cross|tick) off | off$| off (?:of )?(?:my|our|the) /i.test(q) || (m = q.match(/^mark (.+?) (?:as )?(?:done|finished|complete)$/i))) {
     const some = (m[2] || m[3] ? on(listName(m[2], m[3])) : todos).filter((i) => !i.done), it = find(some, m[1]);
     if (it) return { change: [{ ...it, done: true }], show: "todo", answer: `Done: ${quote(it.text)}. ${open(it.list).length - 1 ? `${open(it.list).length - 1} left on that list.` : "That was the last one on that list."}` };
+    const was = find(todos.filter((i) => i.done), m[1]); if (was) return { show: "todo", answer: `${quote(was.text)} is already checked off.` };
     return todos.length ? { show: "todo", answer: `I couldn't find "${m[1]}" on your lists.` } : null;
   }
   if ((m = q.match(new RegExp(`^(?:remove|delete|take) (.+) (?:from|off|off of) ${LIST}$`, "i")))) { const it = find(on(listName(m[2], m[3])), m[1]); return it ? { remove: [it.id], show: "todo", answer: `Removed: ${quote(it.text)}.` } : on(listName(m[2], m[3])).length ? { show: "todo", answer: `I couldn't find "${m[1]}" on that list.` } : null; }
-  if ((m = q.match(new RegExp(`^(?:clear|empty|delete) ${LIST}$`, "i")))) { const some = on(listName(m[1], m[2])); return some.length ? { remove: some.map((i) => i.id), show: "todo", answer: `Cleared ${quote(some[0].list)}. These were on it, in case you need them back:\n\n${lines(some, now)}` } : null; }
+  if ((m = q.match(new RegExp(`^(?:clear|empty|delete) ${LIST}$`, "i")))) { const some = on(listName(m[1], m[2])); if (!some.length && todos.length) return { show: "todo", answer: `Which list? You have: ${[...new Set(todos.map((i) => i.list))].map(quote).join(", ")}.` }; return some.length ? { remove: some.map((i) => i.id), show: "todo", answer: `Cleared ${quote(some[0].list)}. These were on it, in case you need them back:\n\n${lines(some, now)}` } : null; }
   return null;
 }
 
@@ -152,7 +181,7 @@ export function understand(text, items = [], { now = new Date(), waiting = null 
 export function calendar(it, now = new Date()) {
   const two = (n) => String(n).padStart(2, "0"), d = new Date(it.at), utc = (x) => x.toISOString().replace(/[-:]|\.\d+/g, ""), safe = (s) => s.replace(/([\\;,])/g, "\\$1").replace(/\r?\n/g, "\\n");
   // One-time reminders are the exact moment. Repeating ones follow the clock on the wall, so 7:00 stays 7:00 when summer time starts.
-  const clock = `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}T${two(d.getHours())}${two(d.getMinutes())}00`, rule = { day: "FREQ=DAILY", weekday: "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", week: "FREQ=WEEKLY" }[it.repeat];
+  const clock = `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}T${two(d.getHours())}${two(d.getMinutes())}00`, rule = { day: "FREQ=DAILY", weekday: "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", week: "FREQ=WEEKLY", step: it.step % 3600 ? `FREQ=MINUTELY;INTERVAL=${Math.round(it.step / 60)}` : `FREQ=HOURLY;INTERVAL=${it.step / 3600}` }[it.repeat];
   const out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Akshaj Tech//Akshaj Chatbot//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT", `UID:${it.id}@akshaj-chatbot`, `DTSTAMP:${utc(now)}`, `DTSTART:${it.repeat ? clock : utc(d)}`, "DURATION:PT15M", ...(rule ? ["RRULE:" + rule] : []), `SUMMARY:${safe(it.text)}`, "DESCRIPTION:Made with Akshaj Chatbot", "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${safe(it.text)}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"];
   const bytes = new TextEncoder(), fold = (l) => { const parts = [""]; for (const c of l) { if (bytes.encode(parts.at(-1) + c).length > 73) parts.push(""); parts[parts.length - 1] += c; } return parts.join("\r\n "); };   // the rules allow 75 bytes a line
   return out.map(fold).join("\r\n") + "\r\n";
