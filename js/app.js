@@ -4,6 +4,7 @@ import * as store from "./store.js";
 import * as T from "./chat-tree.js";
 import * as panel from "./panel.js";
 import * as voice from "./voice.js";
+import * as talk from "./talk.js";
 import * as web from "./search.js";
 import { esc, render, parse } from "./markdown.js";
 import { icon, fill } from "./icons.js";
@@ -236,7 +237,7 @@ $("messages").addEventListener("click", async (e) => {
 });
 
 /* ---------- the message box ---------- */
-const SLASH = [["/new", "Start a new chat", () => newChat()], ["/private", "Start a chat that isn't saved", () => newChat({ private: true })], ["/project", "Make a project", () => editProject()], ["/settings", "Open settings", () => openSettings()], ["/planner", "Timers, reminders and to-do lists", () => show("planner")], ["/skills", "Skills: instructions for one kind of job", () => show("skills")], ["/timer", "Set a timer", "Set a timer for "], ["/remind", "Set a reminder", "Remind me to "], ["/todo", "Add to your to-do list", () => { show("planner"); $("plan-what").focus(); }], ["/keys", "Keyboard shortcuts", () => keys()], ["/export", "Download this chat", () => exportChat(chat, "md")],
+const SLASH = [["/new", "Start a new chat", () => newChat()], ["/private", "Start a chat that isn't saved", () => newChat({ private: true })], ["/project", "Make a project", () => editProject()], ["/settings", "Open settings", () => openSettings()], ["/planner", "Timers, reminders and to-do lists", () => show("planner")], ["/talk", "Talk hands-free", () => $("talk-open").click()], ["/skills", "Skills: instructions for one kind of job", () => show("skills")], ["/timer", "Set a timer", "Set a timer for "], ["/remind", "Set a reminder", "Remind me to "], ["/todo", "Add to your to-do list", () => { show("planner"); $("plan-what").focus(); }], ["/keys", "Keyboard shortcuts", () => keys()], ["/export", "Download this chat", () => exportChat(chat, "md")],
   ["/summarize", "Summarize some text", "Summarize this in a few bullet points:\n\n"], ["/translate", "Translate some text", "Translate this into Spanish:\n\n"], ["/grammar", "Fix spelling and grammar", "Fix the spelling and grammar in this, and change nothing else:\n\n"], ["/explain", "Explain something simply", "Explain this in simple words: "], ["/quiz", "Get quizzed on a topic", "Ask me 5 quiz questions, without the answers, about "], ["/ideas", "Brainstorm", "Give me 10 ideas for "], ["/compare", "Compare two things", "Compare these two: "], ["/plan", "Make a plan", "Give me instructions for "], ["/debug", "Find a bug in code", "Find the bug in this code and show the fixed code:\n\n"], ["/email", "Write an email", "Write an email to "], ["/story", "Write a story", "Write a short story about "], ["/flashcards", "Make study cards", "Make a table with 8 flashcards (question, answer) about "], ["/proscons", "Pros and cons", "List the pros and cons of "], ["/rewrite", "Make text clearer", "Rewrite this so it's clearer and shorter:\n\n"]];
 let slashAt = 0;
 const slashes = (v) => (/^\/[\p{L}\p{N}-]*$/u.test(v) ? [...SLASH, ...skills.list().filter((s) => s.on).map((s) => ["/" + K.slug(s), "Skill: " + s.name, () => useSkill(s)]).filter((s) => !SLASH.some((x) => x[0] === s[0]))].filter((s) => s[0].startsWith(v.toLowerCase())) : []);
@@ -269,8 +270,14 @@ $("mic").hidden = !voice.canListen;
 $("mic").onclick = () => {
   if (hushMic) return hushMic();
   const begin = () => { const had = $("input").value; press("mic", true); hushMic = voice.listen({ onText: (t) => { $("input").value = (had ? had + " " : "") + t; grow(); }, onEnd: () => { hushMic = null; press("mic", false); }, onError: toast }); };
-  if (local.get("mic-ok")) begin(); else dialog(`<form><h2>Talk instead of typing</h2><p>Your browser turns speech into text. Chrome and Edge may send the sound to Google or Microsoft to do that. The answer still comes from the model on your computer.</p><div class="row"><button class="btn primary">Use the microphone</button><button class="btn" type="button" data-close>Cancel</button></div></form>`, () => { local.set("mic-ok", true); begin(); });
+  micOk(begin);
 };
+$("talk-open").hidden = !voice.canListen || !voice.canSpeak;
+$("talk-open").onclick = () => { if (busy) return; hushMic?.(); voice.hush(); micOk(talk.open); };
+function micOk(begin) {
+  if (local.get("mic-ok")) begin(); else dialog(`<form><h2>Talk instead of typing</h2><p>Your browser turns speech into text. Chrome and Edge may send the sound to Google or Microsoft to do that. The answer still comes from the model on your computer.</p><div class="row"><button class="btn primary">Use the microphone</button><button class="btn" type="button" data-close>Cancel</button></div></form>`, () => { local.set("mic-ok", true); setTimeout(begin); });
+}
+if (!$("talk-open").hidden) talk.init({ send: (t) => send(t), stop, last: () => chat.nodes[chat.leaf], closed: () => $("input").focus() });
 
 /* ---------- settings ---------- */
 function openSettings() {

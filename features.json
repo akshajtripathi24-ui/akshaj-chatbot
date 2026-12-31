@@ -216,6 +216,11 @@
     "name": "Hands-free conversations",
     "status": "no",
     "note": "Not yet"
+   },
+   {
+    "name": "Hands-free conversation",
+    "status": "partly",
+    "note": "Chrome, Edge and Safari. It listens, answers aloud and listens again. Tap to interrupt"
    }
   ]
  },
