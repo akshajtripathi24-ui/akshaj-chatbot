@@ -121,6 +121,12 @@ class Pictures(unittest.TestCase):
             if j["check"]: break
             time.sleep(4)
         self.assertEqual((j["check"]["ok"], j["check"].get("retried")), (False, True), "it tried once more"); self.assertIn("dragon", j["check"]["missing"]); Model.reply = "A green dragon near a castle."; self.assertTrue(self.make("a green dragon and castle")["check"]["ok"])
+        idea = [""]
+        def reply(b):
+            t = str(b.get("prompt") or b.get("messages")); m = re.findall(r"Idea: (.+?)(?:\\n|\n)", t)
+            if m: idea[0] = m[-1]; return idea[0] + ", with soft light and many details"
+            return "I can see " + idea[0] if len(open(os.path.join(self.sd, "told.jsonl")).read().splitlines()) % 2 == self.odd else "Something blurry."
+        self.odd = len(open(os.path.join(self.sd, "told.jsonl")).read().splitlines()) % 2; Model.reply = reply; r = self.b.call("/api/picpractice", {"action": "now"}); self.assertFalse(r["on"], "off until you turn it on"); self.assertEqual((r["rounds"], r["detailed"], len(r["good"])), (1, 1, 1), r); self.assertEqual(r["recent"][0]["winner"], "detailed"); self.assertTrue(self.b.call("/api/picpractice", {"action": "on", "on": True})["on"]); self.b.call("/api/picpractice", {"action": "on", "on": False})
 
 
 if __name__ == "__main__": unittest.main(verbosity=1)

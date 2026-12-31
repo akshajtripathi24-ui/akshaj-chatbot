@@ -147,3 +147,17 @@ def install():
         out = start(self, *a, **kw)
         return {k: v.replace("Pi%20AI", "Akshaj%20Chatbot") if isinstance(v, str) else v for k, v in out.items()}
     A.start_2fa = start_2fa
+
+    # Hooks: Windows can't start a .py or .ps1 file by itself, so only .bat worked. They also get this app's own folder.
+    import subprocess
+    import sys
+    import types
+    import updater
+    if not os.environ.get("PI_HOOKS"):
+        updater.HOOKS = os.path.join(os.path.expanduser("~"), ".akshaj-chatbot", "hooks")
+
+    def run(cmd, *a, **kw):
+        ext = os.path.splitext(cmd[0])[1].lower() if len(cmd) == 1 else ""
+        how = {".py": [sys.executable, "-X", "utf8"], ".ps1": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File"]}.get(ext)
+        return subprocess.run([*how, *cmd] if how and (os.name == "nt" or ext == ".py") else cmd, *a, **kw)
+    updater.subprocess = types.SimpleNamespace(**{**{k: getattr(subprocess, k) for k in dir(subprocess) if not k.startswith("__")}, "run": run})
