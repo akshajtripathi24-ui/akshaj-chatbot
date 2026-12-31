@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts · Akshaj Chatbot</title>
+<link rel="icon" href="/skin/icon.svg">
+<link rel="stylesheet" href="/skin/skin.css">
+<style>
+:root { --bad: #f87171; } [data-theme=light] { --bad: #b91c1c; }
+* { box-sizing: border-box; } body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 var(--sans); } main { display: block; max-width: 1120px; margin: 0 auto; padding: 30px 18px 80px; }
+.top { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; } .top img { width: 26px; } h1 { font-size: 30px; margin: 34px 0 6px; } h2 { font-size: 20px; margin: 40px 0 4px; } p { margin: 0 0 14px; } .dim, small { color: var(--muted); } a { color: var(--accent); }
+button { font: inherit; font-weight: 600; font-size: 15px; min-height: 40px; padding: 7px 16px; border: 0; border-radius: 11px; background: var(--accent); color: var(--on); cursor: pointer; } button.soft { background: var(--card2); color: var(--text); } button.plain { background: none; color: var(--muted); } button:disabled { opacity: .5; } :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input, select, textarea { font: inherit; width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line2); border-radius: 11px; background: var(--card); color: var(--text); } label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; } form { display: grid; gap: 12px; } .row { display: flex; gap: 10px; align-items: end; } .row > label { flex: 1; }
+ul { list-style: none; margin: 0; padding: 0; } li { display: flex; align-items: center; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); } li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; } li b, li small { display: block; } details { border-bottom: 1px solid var(--line); padding: 12px 0; } summary { cursor: pointer; font-weight: 600; min-height: 28px; } details form, details > p, details > ol { margin-top: 10px; } ol { padding-left: 22px; }
+#note { margin-top: 18px; padding: 12px 16px; border-radius: 11px; background: var(--card2); } #note.bad { color: var(--bad); } [hidden] { display: none !important; } .action { display: grid; grid-template-columns: 1fr 110px 1.4fr auto; gap: 8px; align-items: end; } @media (max-width: 640px) { .action { grid-template-columns: 1fr 1fr; } }
+
+#list { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; } #list button { display: grid; gap: 2px; align-content: start; min-height: 78px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--text); text-align: left; } #list button:hover { border-color: var(--accent); } #list small { font-weight: 400; font-size: 13px; line-height: 1.35; } #list b { font-size: 16px; font-weight: 600; }
+#one { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 22px; margin-top: 18px; align-items: start; } #one h1 { margin: 0; font-size: 26px; } #form { display: grid; gap: 14px; } #form label { display: grid; grid-template-columns: 1fr 86px; gap: 4px 10px; align-items: center; font-weight: 500; font-size: 15px; } #form input[type=range] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); margin: 0; } #form input[type=number], #form input[type=text], #form select { min-height: 38px; padding: 5px 9px; width: 100%; box-sizing: border-box; }
+#view { position: relative; border: 1px solid var(--line); border-radius: 18px; background: var(--card); overflow: hidden; } #view canvas { display: block; width: 100%; height: min(62vh, 560px); cursor: grab; touch-action: none; outline-offset: -4px; } #busy { position: absolute; left: 16px; top: 14px; font-size: 14px; color: var(--muted); } #facts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 2px; color: var(--muted); font-size: 15px; } #facts b { color: var(--text); } .get { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; } .get label { font-size: 14px; } .get select { width: auto; min-height: 42px; } #tip { margin-top: 14px; } #warn { color: var(--bad); } [hidden] { display: none !important; } @media (max-width: 860px) { #one { grid-template-columns: minmax(0, 1fr); } #one > div:last-child { order: -1; } #view canvas { height: 46vh; } }
+</style>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || localStorage.getItem("piai-theme") || "dark"; } catch (e) {}</script>
+</head>
+<body><main>
+<a class="top" href="/"><img src="/skin/icon.svg" alt="">Back to Akshaj Chatbot</a>
+<section id="all"><h1>Parts</h1><p>Ready-made parts for your 3D printer. Pick one, set the sizes, and download it. Everything is built and checked on this computer.</p><div id="list"></div></section>
+<div id="note" role="status" hidden></div>
+<section id="page" hidden><div id="one"><div><p style="margin:0 0 10px"><button type="button" class="plain" id="back" style="margin-left:-12px">All parts</button></p><h1 id="name"></h1><p class="dim" id="about" style="margin:4px 0 16px"></p><form id="form"></form></div>
+<div><div id="view"><canvas id="c" tabindex="0" role="img" aria-label="The part in 3D. Drag or use the arrow keys to turn it."></canvas><span id="busy" role="status"></span></div><div id="facts"></div><p id="warn" hidden></p>
+<div class="get"><button type="button" id="stl">Download STL</button><button type="button" class="soft" data-kind="3mf">3MF</button><button type="button" class="soft" data-kind="step">STEP</button><button type="button" class="soft" data-kind="scad">OpenSCAD</button><button type="button" class="plain" id="reset">Start sizes</button></div>
+<details style="margin-top:16px"><summary>Make the print file here (G-code)</summary><div class="get" style="margin-top:12px"><label>Printer<select id="printer"></select></label><label>Plastic<select id="material"></select></label><button type="button" class="soft" id="slice">Make print file</button></div><p class="dim" id="sliced" style="margin-top:10px">Check it against your printer before you print it the first time.</p></details>
+<p class="dim" id="tip"></p></div></div></section>
+</main><script src="/skin/parts.js"></script></body></html>

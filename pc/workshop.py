@@ -446,6 +446,7 @@ def plug(answers):
 def install():
     import coding
     import home
+    import making
     import puzzles
     import school
     import science
@@ -459,3 +460,4 @@ def install():
     plug(science.answer)
     plug(puzzles.answer)
     plug(writing.answer)
+    plug(making.answer)

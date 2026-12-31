@@ -2,7 +2,7 @@
 
 These come on top of the 700 from my Pi Self-Learning AI. A feature is only on this list when a test proves it, on Windows too. "Exact" means Python works it out, so the AI can't get it wrong.
 
-**Done: 340 of 500**
+**Done: 390 of 500**
 
 ## Workshop: electronics and robots (exact)
 | # | Feature | Try asking |
@@ -317,6 +317,40 @@ These come on top of the 700 from my Pi Self-Learning AI. A feature is only on t
 | 323 | What changed between two drafts | Compare my drafts: |
 | 324 | Hiding personal details | Remove personal info from: My name is Sam Lee, call me at 555-123-4567 or sam@x.com. I live at 12 Oak Street. |
 
+## Building and 3D printing (exact)
+| # | Feature | Try asking |
+|---|---|---|
+| 341 | What a print costs | How much filament does a 50 g print cost at $20 a kg? |
+| 342 | Prints from one spool | How many 35 g prints from a 1 kg spool? |
+| 343 | Printing temperatures | What temperature for PETG? |
+| 344 | Picking a plastic | PLA or PETG for outdoors? |
+| 345 | Layer heights and counts | What layer height for a 0.4 mm nozzle? |
+| 346 | Fixing print problems | Why is my print stringing? |
+| 347 | E-steps | E-steps calibration: asked for 100 mm got 95 mm at 93 steps |
+| 348 | Flow | Flow rate: my wall is 0.45 should be 0.4 |
+| 349 | Shrinking | Shrinkage for a 100 mm ABS part |
+| 350 | Room between parts | What clearance for a press fit? |
+| 351 | Heat inserts | Hole size for a M3 heat insert? |
+| 352 | Bolt strength | How strong is an M3 bolt? |
+| 353 | How fast plastic can melt | Volumetric flow at 60 mm/s 0.2 layer 0.45 width |
+| 354 | Parts bigger than the bed | Can I print a 300 mm part on a 220 mm bed? |
+| 355 | Scale models | 1:24 scale model of a 4.5 m car |
+| 356 | Volume | Volume of a 40x30x20 mm box |
+| 357 | What a part weighs | Weight of an aluminum plate 100x50x3 mm |
+| 358 | Inches and millimeters | Convert 3/8 inch to mm |
+| 359 | Cut lists | Cut list: 4 pieces of 600 mm and 2 of 350 mm from 2400 mm boards |
+| 360 | What a 2x4 really measures | What size is a 2x4 really? |
+| 361 | Board feet | Board feet of 2x6x8 |
+| 362 | Wood screws | What length screw for 18 mm plywood? |
+| 363 | Drill speed | Drill speed for 6 mm in steel |
+| 364 | Sandpaper | What sandpaper grit after 120? |
+| 365 | Resin for a mold | How much epoxy for a 200x100x5 mm mold? |
+| 366 | How much a beam bends | How much does a 1 m aluminum 20x20 mm bar bend with 10 kg |
+| 367 | Bending sheet metal | Bend allowance for 2 mm aluminum at 90 degrees |
+| 368 | Belts | Belt length for 2 pulleys with 20 teeth 100 mm apart |
+| 369 | Lead screws | Lead screw speed 8 mm lead 300 rpm |
+| 370 | Where it balances | Center of gravity of 2 kg at 10 cm and 3 kg at 30 cm |
+
 ## Making videos: the Video page
 | # | Feature | What it does |
 |---|---|---|
@@ -391,3 +425,27 @@ These come on top of the 700 from my Pi Self-Learning AI. A feature is only on t
 | 338 | Save as a Word file | Double-spaced in Times New Roman, the way teachers want it |
 | 339 | Open Word and text files | Go on with something you started |
 | 340 | Ask the AI about it | Sends your draft to a chat for feedback |
+
+## The Parts page
+| # | Part | What it is |
+|---|---|---|
+| 371 | Box with a lid | You set the size of the inside |
+| 372 | Electronics case | Four posts for M3 screws, a lid, and a hole for a cable |
+| 373 | Tray with spaces | For screws, parts or a drawer |
+| 374 | L-bracket | Two holes, and ribs that make it stiff |
+| 375 | Wall hook | With two screw holes |
+| 376 | Cable clip | The cable snaps in from the top |
+| 377 | Knob | For a potentiometer or a machine |
+| 378 | Spacers and washers | As many as you need, in one print |
+| 379 | Gear | Real involute teeth. Two with the same tooth size run together |
+| 380 | Wheel | With a groove for an O-ring as a tire |
+| 381 | Hose adapter | From one tube to another |
+| 382 | Funnel | Prints upside down, with no supports |
+| 383 | Twisted vase | Pick how many sides, and how much it turns |
+| 384 | Plant pot and saucer | With holes, so the roots don't drown |
+| 385 | Phone stand | Lean it as much as you like |
+| 386 | Pen cups | Six-sided, one or more in a row |
+| 387 | Name tag | Raised letters, and a hole for a key ring |
+| 388 | Corner guard | For a table or a box |
+| 389 | Fit test | Finds how much room your printer needs |
+| 390 | Battery tray | Holds them, but has no contacts |
