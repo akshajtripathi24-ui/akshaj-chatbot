@@ -2,8 +2,8 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 154 | A test uses it on a real Windows computer |
-| Should work | 523 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Tested on Windows | 211 | A test uses it on a real Windows computer |
+| Should work | 466 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
 | Needs a program | 5 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
@@ -14,23 +14,23 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 
 | | Feature | On a PC |
 |---|---|---|
-| 1 | Nightly training | Should work |
-| 2 | Wikipedia quizzes | Should work |
-| 3 | Only checked answers count | Should work |
-| 4 | Memory notebook | Should work |
-| 5 | Mistake notebook 2.0 | Should work |
-| 6 | Weak-topic finder | Should work |
-| 7 | Difficulty levels | Should work |
-| 8 | Spaced repetition | Should work |
+| 1 | Nightly training | Tested on Windows |
+| 2 | Wikipedia quizzes | Tested on Windows |
+| 3 | Only checked answers count | Tested on Windows |
+| 4 | Memory notebook | Tested on Windows |
+| 5 | Mistake notebook 2.0 | Tested on Windows |
+| 6 | Weak-topic finder | Tested on Windows |
+| 7 | Difficulty levels | Tested on Windows |
+| 8 | Spaced repetition | Tested on Windows |
 | 9 | Nightly helper-brain training | Tested on Windows |
 | 10 | Test before keeping | Tested on Windows |
 | 11 | Automatic undo | Tested on Windows |
 | 12 | Brain versions | Tested on Windows |
-| 13 | Collapse guard | Should work |
-| 14 | No-repeat filter | Should work |
-| 15 | Fact freshness | Should work |
+| 13 | Collapse guard | Tested on Windows |
+| 14 | No-repeat filter | Tested on Windows |
+| 15 | Fact freshness | Tested on Windows |
 | 16 | Learns from 👍 and 👎: answers you like become examples, and answers you dislike get re-checked | Should work |
-| 17 | "That's wrong" button | Should work |
+| 17 | "That's wrong" button | Tested on Windows |
 | 18 | Learns from your two-answer picks | Should work |
 | 19 | Self-critique | Should work |
 | 20 | Teacher and student | Tested on Windows |
@@ -42,28 +42,28 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 26 | Math AI Course 6 | Should work |
 | 27 | Bigger math brain | Should work |
 | 28 | Automatic course moves | Should work |
-| 29 | "What I learned today" report | Should work |
+| 29 | "What I learned today" report | Tested on Windows |
 | 30 | Optional email digest of that report | Should work |
 | 31 | Training dashboard | Should work |
 | 32 | Learning curve chart | Should work |
-| 33 | Brain comparison | Should work |
-| 34 | Practice replay | Should work |
+| 33 | Brain comparison | Tested on Windows |
+| 34 | Practice replay | Tested on Windows |
 | 35 | Heat-safe training | Needs a Pi |
-| 36 | Power-safe training | Should work |
-| 37 | Quiet hours | Should work |
-| 38 | Training queue | Should work |
+| 36 | Power-safe training | Tested on Windows |
+| 37 | Quiet hours | Tested on Windows |
+| 38 | Training queue | Tested on Windows |
 | 39 | Confidence learning | Should work |
 | 40 | Question variety | Should work |
-| 41 | Trick questions | Should work |
-| 42 | Topic packs | Should work |
-| 43 | Your own topic | Should work |
-| 44 | Learning goals | Should work |
-| 45 | Saved examples library | Should work |
-| 46 | Forgetting test | Should work |
-| 47 | Training log in the build log style | Should work |
-| 48 | Export and import brains | Should work |
-| 49 | Reset button | Should work |
-| 50 | Training settings page | Should work |
+| 41 | Trick questions | Tested on Windows |
+| 42 | Topic packs | Tested on Windows |
+| 43 | Your own topic | Tested on Windows |
+| 44 | Learning goals | Tested on Windows |
+| 45 | Saved examples library | Tested on Windows |
+| 46 | Forgetting test | Tested on Windows |
+| 47 | Training log in the build log style | Tested on Windows |
+| 48 | Export and import brains | Tested on Windows |
+| 49 | Reset button | Tested on Windows |
+| 50 | Training settings page | Tested on Windows |
 
 ## B. Accuracy and honesty (51110)
 
@@ -105,11 +105,11 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 84 | No fake books or papers | Should work |
 | 85 | Ambiguity questions | Should work |
 | 86 | Follow-up check | Should work |
-| 87 | Safe-to-say-no list | Should work |
+| 87 | Safe-to-say-no list | Tested on Windows |
 | 88 | Accuracy score page | Should work |
 | 89 | Test set of 1,000 questions with known answers, run every night | Should work |
-| 90 | Trap test set | Should work |
-| 91 | Score history | Should work |
+| 90 | Trap test set | Tested on Windows |
+| 91 | Score history | Tested on Windows |
 | 92 | Wrong-answer reports | Should work |
 | 93 | Fixed-answer memory | Should work |
 | 94 | Medical, legal and money caution | Should work |
@@ -236,7 +236,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 200 | Print-friendly view | Should work |
 | 201 | Message timestamps | Should work |
 | 202 | Word and token counter | Should work |
-| 203 | "Answered in 12 s" speed stat under each answer | Should work |
+| 203 | "Answered in 12 s" speed stat under each answer | Tested on Windows |
 | 204 | Stop and keep editing | Should work |
 | 205 | Quick replies | Should work |
 | 206 | Rewrite tools for your own text | Should work |
@@ -261,14 +261,14 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 225 | Emoji reactions on answers | Tested on Windows |
 | 226 | Feedback notes | Should work |
 | 227 | Model picker | Should work |
-| 228 | Temperature control in settings for advanced users | Should work |
+| 228 | Temperature control in settings for advanced users | Tested on Windows |
 | 229 | System prompt editor for advanced users | Tested on Windows |
 | 230 | Chat templates | Should work |
 | 231 | Welcome screen with example questions | Should work |
-| 232 | Daily fact on the welcome screen, checked from Wikipedia | Should work |
-| 233 | Recently asked questions list | Should work |
+| 232 | Daily fact on the welcome screen, checked from Wikipedia | Tested on Windows |
+| 233 | Recently asked questions list | Tested on Windows |
 | 234 | Undo delete for 10 seconds | Should work |
-| 235 | Chat statistics | Should work |
+| 235 | Chat statistics | Tested on Windows |
 
 ## F. Thinking and reasoning (236260)
 
@@ -370,7 +370,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 319 | Language picker for lookups | Should work |
 | 320 | Follow-up lookups | Should work |
 | 321 | Related topics suggestions | Should work |
-| 322 | Fact of the day practice (ties into self-training) | Should work |
+| 322 | Fact of the day practice (ties into self-training) | Tested on Windows |
 | 323 | Search history, private and deletable | Should work |
 | 324 | Lookup speed stat | Should work |
 | 325 | Lookups that fail say so, instead of making something up | Should work |
@@ -386,7 +386,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 330 | Memory on/off switch | Tested on Windows |
 | 331 | Incognito chat | Tested on Windows |
 | 332 | Remembers your projects (with permission) to give better robotics help | Should work |
-| 333 | Remembers your level in math and coding | Should work |
+| 333 | Remembers your level in math and coding | Tested on Windows |
 | 334 | Remembers your favorite style and answer length | Tested on Windows |
 | 335 | Custom instructions ("always explain with examples") | Tested on Windows |
 | 336 | Name and nickname it calls you | Tested on Windows |
@@ -395,12 +395,12 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 339 | Memory search | Should work |
 | 340 | Memory sources | Should work |
 | 341 | Memory expiry for old, unused memories | Should work |
-| 342 | Per-project memory (memories inside a project stay there) | Should work |
-| 343 | Memory export | Should work |
+| 342 | Per-project memory (memories inside a project stay there) | Tested on Windows |
+| 343 | Memory export | Tested on Windows |
 | 344 | Startup greeting that uses your name | Should work |
-| 345 | Learning streak | Should work |
-| 346 | Progress tracker for topics you study | Should work |
-| 347 | Goals ("learn Python loops") with check-ins | Should work |
+| 345 | Learning streak | Tested on Windows |
+| 346 | Progress tracker for topics you study | Tested on Windows |
+| 347 | Goals ("learn Python loops") with check-ins | Tested on Windows |
 | 348 | Theme memory (dark or light) | Should work |
 | 349 | Device memory | Should work |
 | 350 | Account switcher that's faster | Should work |
@@ -431,14 +431,14 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 370 | Script writer for your YouTube videos, in your style | Should work |
 | 371 | Video description and tags helper | Should work |
 | 372 | Thumbnail text ideas | Should work |
-| 373 | Artifact gallery | Should work |
+| 373 | Artifact gallery | Tested on Windows |
 | 374 | Export artifacts as files | Should work |
 | 375 | Share artifacts on your home network | Off on purpose |
 | 376 | Templates for common artifacts | Should work |
 | 377 | Artifact safety | Should work |
 | 378 | Side-by-side view | Should work |
 | 379 | Full-screen artifact view | Should work |
-| 380 | Artifact search | Should work |
+| 380 | Artifact search | Tested on Windows |
 
 ## K. Voice (381395)
 
@@ -470,7 +470,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 399 | Smooth typing animation | Should work |
 | 400 | Sidebar that collapses | Should work |
 | 401 | Phone-friendly layout, checked on many screen sizes | Should work |
-| 402 | Installable app (PWA), like your Akshaj Tech app | Should work |
+| 402 | Installable app (PWA), like your Akshaj Tech app | Tested on Windows |
 | 403 | Loading skeletons instead of blank screens | Should work |
 | 404 | Friendly error messages that say what to do | Should work |
 | 405 | Accessibility | Should work |
@@ -490,7 +490,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 419 | Better account page | Should work |
 | 420 | Profile cards | Should work |
 | 421 | Chat list grouped by date (Today, Yesterday, Last week) | Should work |
-| 422 | Drag to reorder starred chats | Should work |
+| 422 | Drag to reorder starred chats | Tested on Windows |
 | 423 | Multi-select to delete or move chats | Should work |
 | 424 | Smooth scrolling that follows new text | Should work |
 | 425 | "Jump to latest" button | Should work |
@@ -504,7 +504,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 
 | | Feature | On a PC |
 |---|---|---|
-| 431 | A real name and version (for example "Akshaj AI 2.0"; you choose the name) | Should work |
+| 431 | A real name and version (for example "Akshaj AI 2.0"; you choose the name) | Tested on Windows |
 | 432 | Model card page | Should work |
 | 433 | Benchmarks page | Should work |
 | 434 | Changelog for every version | Should work |
@@ -518,19 +518,19 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 442 | Image API | Should work |
 | 443 | API docs page | Should work |
 | 444 | Rate limits so one program can't hog the Pi | Tested on Windows |
-| 445 | Status page | Should work |
+| 445 | Status page | Tested on Windows |
 | 446 | Uptime stats | Should work |
 | 447 | Error reports page | Should work |
 | 448 | Version picker | Should work |
 | 449 | Model sizes | Should work |
 | 450 | Token counter like big AIs | Should work |
 | 451 | Context window info | Should work |
-| 452 | Speed stats (tokens per second) | Should work |
+| 452 | Speed stats (tokens per second) | Tested on Windows |
 | 453 | System requirements page | Should work |
 | 454 | Install script for another Pi 5 | Needs a Pi |
 | 455 | Backup and restore everything | Tested on Windows |
 | 456 | Update button | Needs a Pi |
-| 457 | Your other projects can use it (smart home, LitterBot) | Should work |
+| 457 | Your other projects can use it (smart home, LitterBot) | Tested on Windows |
 | 458 | Demo mode for showing it in a video | Should work |
 | 459 | Video-friendly mode | Should work |
 | 460 | About page with your story and the build log | Should work |
@@ -542,14 +542,14 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 461 | Everything stays on the Pi | Should work |
 | 462 | No Google or Gemini | Should work |
 | 463 | Encrypted chats, files and memories (it already encrypts chats, and this extends it to everything) | Tested on Windows |
-| 464 | Kid-safe filter on answers and pictures | Should work |
+| 464 | Kid-safe filter on answers and pictures | Tested on Windows |
 | 465 | Harmful request refusals that are clear and kind | Tested on Windows |
 | 466 | Image safety checker (see C) | Should work |
 | 467 | No real-people images | Tested on Windows |
 | 468 | Private info guard | Should work |
 | 469 | Guest mode stays (nothing saved) | Tested on Windows |
 | 470 | Auto-lock after time away | Should work |
-| 471 | Login alerts for new devices | Should work |
+| 471 | Login alerts for new devices | Tested on Windows |
 | 472 | Session list | Tested on Windows |
 | 473 | Two-step verification stays and improves | Should work |
 | 474 | Password strength meter | Should work |
@@ -559,9 +559,9 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 478 | Safe code sandbox with no network or file access | Tested on Windows |
 | 479 | Prompt-injection guard | Should work |
 | 480 | Audit log of admin actions | Tested on Windows |
-| 481 | Parent view, optional | Should work |
+| 481 | Parent view, optional | Tested on Windows |
 | 482 | Time limits, optional | Should work |
-| 483 | Content report button | Should work |
+| 483 | Content report button | Tested on Windows |
 | 484 | Safety test set, run nightly | Should work |
 | 485 | Privacy page explaining all of this simply | Should work |
 
@@ -722,7 +722,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 626 | Clickable clarifying questions | Should work |
 | 627 | Copy as Markdown or as plain text | Should work |
 | 628 | Chat settings drawer | Should work |
-| 629 | Daily usage meter | Should work |
+| 629 | Daily usage meter | Tested on Windows |
 | 630 | Prompt improver | Should work |
 | 631 | Chat search that also searches inside your past messages, with jumps to the exact spot | Should work |
 | 632 | Artifacts and files from a chat listed in one place | Should work |
@@ -768,7 +768,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 672 | Admits mistakes when you point them out, and politely holds firm when it was right | Should work |
 | 673 | No flattery | Should work |
 | 674 | Break reminder after a very long session | Should work |
-| 675 | It can end a chat that stays abusive | Should work |
+| 675 | It can end a chat that stays abusive | Tested on Windows |
 | 676 | Warning banner when a file or page tries to give it orders (prompt injection) | Should work |
 | 677 | Shared projects with other family accounts | Should work |
 | 678 | Roles | Should work |

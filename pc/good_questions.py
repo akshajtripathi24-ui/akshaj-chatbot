@@ -43,3 +43,13 @@ def install():
                 return "NO"
         return ask(self, prompt, tokens, temp, *a, **kw)
     T._ask = _ask
+    count = T.count
+
+    def counted(self, topic, ok):
+        """Only the last 100 answers are kept, but the place where the level last changed didn't move with them. So after
+        about 100 questions a topic's level never changed again."""
+        full, since = len(self.state["recent"].get(topic, [])) >= 100, self.state.get("level_since", {})
+        count(self, topic, ok)
+        if full and since.get(topic):
+            since[topic] -= 1
+    T.count = counted

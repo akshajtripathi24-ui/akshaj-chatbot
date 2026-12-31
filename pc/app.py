@@ -4,6 +4,7 @@
     python app.py --no-open   start it without opening the page
 """
 import os
+import re
 import socket
 import sys
 
@@ -309,6 +310,8 @@ def install_once():
     private.install()
     helper_brain.install()
     good_questions.install()
+    import harmless
+    harmless.install()
     identity.install()
     more_skills.install()
     import makefiles                                            # new files say who really made them
@@ -331,6 +334,18 @@ def install_once():
         if path in ("/", "/index.html"):
             with open(os.path.join(BRAIN, "index.html"), encoding="utf-8") as f:
                 return send(self, 200, page(f.read()).encode("utf-8"), "text/html; charset=utf-8")
+        if path in ("/manifest.json", "/sw.js"):                  # installing it as an app: with this app's name and words
+            with open(os.path.join(BRAIN, path[1:]), encoding="utf-8") as f:
+                text = f.read()
+            if path == "/sw.js":
+                for a, b in (("pi-ai-page-v2", "akshaj-chatbot-page-1"), ("<h1>The Pi can\\'t be reached</h1><p>Check that it\\'s on and on the same Wi-Fi.</p>", "<h1>Akshaj Chatbot isn\\'t running</h1><p>Open it with its shortcut on the desktop, then reload this page.</p>")):
+                    text = text.replace(a, b)
+                return send(self, 200, text.encode("utf-8"), "text/javascript; charset=utf-8")
+            m = {**json.loads(text), "name": "Akshaj Chatbot", "short_name": "Akshaj Chatbot", "description": "Your own AI, on your own computer", "background_color": "#0b1017", "theme_color": "#0b1017"}
+            return send(self, 200, json.dumps(m).encode("utf-8"), "application/manifest+json")
+        if path in ("/icon-192.png", "/icon-512.png"):
+            with open(os.path.join(HERE, "skin", path[1:]), "rb") as f:
+                return send(self, 200, f.read(), "image/png")
         if path in ("/skin/skin.css", "/skin/skin.js", "/skin/connect.js", "/skin/icon.svg"):
             with open(os.path.join(HERE, *path[1:].split("/")), "rb") as f:
                 return send(self, 200, f.read(), types_[os.path.splitext(path)[1]])
@@ -344,6 +359,8 @@ def install_once():
         if code == 401 and self.path.split("?")[0] == "/api/picpractice":
             code = 403
         path = self.path.split("?")[0]
+        if path == "/status" and isinstance(body, bytes):         # a colored dot in place of the emoji
+            body = re.sub("[\U0001f7e1\U0001f7e2\U0001f535]", lambda m: '<span style="display:inline-block;width:14px;height:14px;border-radius:50%%;background:%s"></span>' % {"\U0001f7e2": "#16a34a", "\U0001f7e1": "#d97706", "\U0001f535": "#2563eb"}[m[0]], body.decode("utf-8")).encode("utf-8")
         if isinstance(body, dict) and code >= 400 and isinstance(body.get("error"), str):
             body = {**body, "error": rename(body["error"])}
         elif isinstance(body, dict) and path in ("/api/images", "/api/about", "/api/health", "/api/update", "/api/skills", "/api/train", "/api/models", "/api/kiwix"):
