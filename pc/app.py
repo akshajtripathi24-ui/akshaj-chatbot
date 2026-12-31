@@ -151,6 +151,9 @@ def page(html):
     return html[:i] + '<script src="/skin/skin.js"></script>' + html[i:]
 
 
+STAY = "30m"                                                     # Ollama forgets the AI after 5 quiet minutes, and then the next answer has to load several GB first
+
+
 def connect_ollama():
     """The Pi talks to llama.cpp. On a PC it's Ollama, which needs its own way to turn thinking on and off, to show the
     thinking separately, and to stop halfway (so the chat never waits for training)."""
@@ -192,7 +195,7 @@ def connect_ollama():
 
     def _post(self, url, body, *a, **kw):
         if url.startswith(self.cfg.get("ollama_url", "-").rstrip("/") + "/api/") and "model" in body:
-            body = {**body, "think": False, **({"messages": for_ollama(body["messages"])} if "messages" in body else {})}
+            body = {**body, "think": False, "keep_alive": STAY, **({"messages": for_ollama(body["messages"])} if "messages" in body else {})}
             r = post(self, url, body, *a, **kw)
             if isinstance((r.get("message") or {}).get("content"), str) and "format" not in body:
                 r["message"]["content"] = identity.correct(r["message"]["content"])
@@ -202,7 +205,7 @@ def connect_ollama():
     def chat_stream(self, messages, on_text, stop=None, max_tokens=220, temperature=0.4, think=False, on_think=None):
         if getattr(self, "backend", "ollama") != "ollama":
             return stream(self, messages, on_text, stop, max_tokens, temperature, think, on_think)
-        body = {"model": self.cfg["model"], "messages": for_ollama(messages), "stream": True, "think": bool(think),
+        body = {"model": self.cfg["model"], "messages": for_ollama(messages), "stream": True, "think": bool(think), "keep_alive": STAY,
                 "options": {"temperature": temperature, "num_predict": max_tokens}}
         req = urllib.request.Request(self.cfg["ollama_url"].rstrip("/") + "/api/chat", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
@@ -317,6 +320,8 @@ def install_once():
     recap.install()
     import bundle
     bundle.install()
+    import firstaid
+    firstaid.install()
     coding.install()
     writing.install()
     workshop.install()

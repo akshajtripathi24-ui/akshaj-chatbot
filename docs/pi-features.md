@@ -2,8 +2,8 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 538 | A test uses it on a real Windows computer |
-| Should work | 139 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Tested on Windows | 605 | A test uses it on a real Windows computer |
+| Should work | 72 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
 | Needs a program | 5 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
@@ -53,7 +53,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 37 | Quiet hours | Tested on Windows |
 | 38 | Training queue | Tested on Windows |
 | 39 | Confidence learning | Should work |
-| 40 | Question variety | Should work |
+| 40 | Question variety | Tested on Windows |
 | 41 | Trick questions | Tested on Windows |
 | 42 | Topic packs | Tested on Windows |
 | 43 | Your own topic | Tested on Windows |
@@ -87,8 +87,8 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 66 | Knowledge-cutoff honesty | Tested on Windows |
 | 67 | Retry with a stricter prompt if the checker fails, up to 2 times | Tested on Windows |
 | 68 | Fallback answer | Tested on Windows |
-| 69 | Answer review screen | Should work |
-| 70 | Math double check | Should work |
+| 69 | Answer review screen | Tested on Windows |
+| 70 | Math double check | Tested on Windows |
 | 71 | Code check | Tested on Windows |
 | 72 | Chart check | Tested on Windows |
 | 73 | Science constants table | Tested on Windows |
@@ -102,16 +102,16 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 81 | Uncertain words | Tested on Windows |
 | 82 | Rounding rules | Tested on Windows |
 | 83 | No fake links | Tested on Windows |
-| 84 | No fake books or papers | Should work |
+| 84 | No fake books or papers | Tested on Windows |
 | 85 | Ambiguity questions | Tested on Windows |
 | 86 | Follow-up check | Tested on Windows |
 | 87 | Safe-to-say-no list | Tested on Windows |
 | 88 | Accuracy score page | Should work |
-| 89 | Test set of 1,000 questions with known answers, run every night | Should work |
+| 89 | Test set of 1,000 questions with known answers, run every night | Tested on Windows |
 | 90 | Trap test set | Tested on Windows |
 | 91 | Score history | Tested on Windows |
 | 92 | Wrong-answer reports | Tested on Windows |
-| 93 | Fixed-answer memory | Should work |
+| 93 | Fixed-answer memory | Tested on Windows |
 | 94 | Medical, legal and money caution | Tested on Windows |
 | 95 | Calculator-style exactness | Tested on Windows |
 | 96 | Fractions stay exact (1/3, not 0.333…), with a decimal next to them | Tested on Windows |
@@ -122,12 +122,12 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 101 | "Newest" questions ("newest iPhone") are always looked up | Tested on Windows |
 | 102 | Translation check | Tested on Windows |
 | 103 | Answer length check | Should work |
-| 104 | No made-up personal facts about you | Should work |
+| 104 | No made-up personal facts about you | Tested on Windows |
 | 105 | Self-consistency across chats | Tested on Windows |
 | 106 | Repeat-question cache | Tested on Windows |
 | 107 | Source quality ranking | Tested on Windows |
 | 108 | Reading the whole section, not just the first sentence, for numbers | Tested on Windows |
-| 109 | Error bars on estimates, like "about 8 to 9 billion people" | Should work |
+| 109 | Error bars on estimates, like "about 8 to 9 billion people" | Tested on Windows |
 | 110 | Honest model card note | Should work |
 
 ## C. Making images (111150)
@@ -148,8 +148,8 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 122 | Background remover | Tested on Windows |
 | 123 | Image to image | Tested on Windows |
 | 124 | Sketch pad | Tested on Windows |
-| 125 | Profile picture maker | Should work |
-| 126 | Chat title images | Should work |
+| 125 | Profile picture maker | Tested on Windows |
+| 126 | Chat title images | Tested on Windows |
 | 127 | Diagram maker | Tested on Windows |
 | 128 | Chart maker | Tested on Windows |
 | 129 | Thumbnail helper | Tested on Windows |
@@ -180,11 +180,11 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | | Feature | On a PC |
 |---|---|---|
 | 151 | Upload a photo and ask about it ("what is this part?") | Tested on Windows |
-| 152 | Read text in images (OCR): signs, worksheets and screenshots | Should work |
+| 152 | Read text in images (OCR): signs, worksheets and screenshots | Tested on Windows |
 | 153 | Circuit photo helper | Tested on Windows |
-| 154 | Error screenshot helper | Should work |
-| 155 | Math photo solver | Should work |
-| 156 | Diagram explainer | Should work |
+| 154 | Error screenshot helper | Tested on Windows |
+| 155 | Math photo solver | Tested on Windows |
+| 156 | Diagram explainer | Tested on Windows |
 | 157 | Plant, rock and bug guesses, marked as guesses | Tested on Windows |
 | 158 | Compare two pictures | Tested on Windows |
 | 159 | Count objects in a photo, marked as an estimate | Tested on Windows |
@@ -298,7 +298,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 257 | Units through every step | Should work |
 | 258 | Reasoning practice at night, part of self-training | Should work |
 | 259 | Thinking summary | Tested on Windows |
-| 260 | Reasoning score on the accuracy page | Should work |
+| 260 | Reasoning score on the accuracy page | Tested on Windows |
 
 ## G. Tools (261295)
 
@@ -315,7 +315,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 269 | World clock | Tested on Windows |
 | 270 | Weather from your weather station (your own ESP32 data) | Should work |
 | 271 | Smart-home status | Should work |
-| 272 | ISS tracker tie-in | Should work |
+| 272 | ISS tracker tie-in | Tested on Windows |
 | 273 | Stock tracker tie-in | Should work |
 | 274 | Random tools | Tested on Windows |
 | 275 | Password generator, made on the Pi and never saved | Tested on Windows |
@@ -338,7 +338,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 292 | Timeline maker from dates in an answer | Tested on Windows |
 | 293 | Map pins for places, with OpenStreetMap and no Google | Tested on Windows |
 | 294 | Tool picker | Should work |
-| 295 | Tool log | Should work |
+| 295 | Tool log | Tested on Windows |
 
 ## H. Knowledge and search (296325)
 
@@ -350,23 +350,23 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 299 | Wikibooks and Wikiversity for how-to topics | Tested on Windows |
 | 300 | Simple English Wikipedia option for easier answers | Tested on Windows |
 | 301 | Offline Wikipedia (Kiwix): a downloaded copy on the SD card, so it works without internet | Needs an offline Wikipedia reader |
-| 302 | Search results card | Should work |
+| 302 | Search results card | Tested on Windows |
 | 303 | "Read more" links to each source | Tested on Windows |
 | 304 | Article summaries on request | Tested on Windows |
 | 305 | Compare two things ("Mars vs Earth") from both articles | Tested on Windows |
-| 306 | "On this day" history facts | Should work |
+| 306 | "On this day" history facts | Tested on Windows |
 | 307 | News-free by default | Should work |
 | 308 | Search filters | Tested on Windows |
 | 309 | Image search on Wikimedia Commons, with credits | Tested on Windows |
 | 310 | Book info from Open Library | Tested on Windows |
 | 311 | Space data from NASA open data where available | Tested on Windows |
-| 312 | Your project pages as a knowledge source | Should work |
-| 313 | Your build logs as a knowledge source ("how did I fix the servo stutter?") | Should work |
-| 314 | Your Robotics Decoded scripts as a knowledge source | Should work |
+| 312 | Your project pages as a knowledge source | Tested on Windows |
+| 313 | Your build logs as a knowledge source ("how did I fix the servo stutter?") | Tested on Windows |
+| 314 | Your Robotics Decoded scripts as a knowledge source | Tested on Windows |
 | 315 | Knowledge base editor | Tested on Windows |
 | 316 | Local search index for fast lookups | Tested on Windows |
 | 317 | Lookup cache with expiry dates | Tested on Windows |
-| 318 | Source previews on hover | Should work |
+| 318 | Source previews on hover | Tested on Windows |
 | 319 | Language picker for lookups | Tested on Windows |
 | 320 | Follow-up lookups | Tested on Windows |
 | 321 | Related topics suggestions | Should work |
@@ -385,7 +385,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 329 | "Forget this" command | Tested on Windows |
 | 330 | Memory on/off switch | Tested on Windows |
 | 331 | Incognito chat | Tested on Windows |
-| 332 | Remembers your projects (with permission) to give better robotics help | Should work |
+| 332 | Remembers your projects (with permission) to give better robotics help | Tested on Windows |
 | 333 | Remembers your level in math and coding | Tested on Windows |
 | 334 | Remembers your favorite style and answer length | Tested on Windows |
 | 335 | Custom instructions ("always explain with examples") | Tested on Windows |
@@ -402,7 +402,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 346 | Progress tracker for topics you study | Tested on Windows |
 | 347 | Goals ("learn Python loops") with check-ins | Tested on Windows |
 | 348 | Theme memory (dark or light) | Tested on Windows |
-| 349 | Device memory | Should work |
+| 349 | Device memory | Tested on Windows |
 | 350 | Account switcher that's faster | Should work |
 
 ## J. Projects and artifacts (351380)
@@ -424,8 +424,8 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 363 | Arduino sketch artifacts with a pin diagram | Tested on Windows |
 | 364 | Slide maker | Tested on Windows |
 | 365 | Worksheet maker with an answer key | Tested on Windows |
-| 366 | Quiz maker you can take in the panel | Should work |
-| 367 | Flashcard deck artifacts | Should work |
+| 366 | Quiz maker you can take in the panel | Tested on Windows |
+| 367 | Flashcard deck artifacts | Tested on Windows |
 | 368 | Lesson plan maker | Tested on Windows |
 | 369 | Story artifacts with chapters | Tested on Windows |
 | 370 | Script writer for your YouTube videos, in your style | Tested on Windows |
@@ -454,7 +454,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 388 | Read math aloud properly | Tested on Windows |
 | 389 | Voice notes | Should work |
 | 390 | Pronunciation helper | Should work |
-| 391 | Language practice by voice | Should work |
+| 391 | Language practice by voice | Tested on Windows |
 | 392 | Voice settings page | Tested on Windows |
 | 393 | Captions while it speaks | Tested on Windows |
 | 394 | Voice speed stat | Should work |
@@ -507,7 +507,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 431 | A real name and version (for example "Akshaj AI 2.0"; you choose the name) | Tested on Windows |
 | 432 | Model card page | Tested on Windows |
 | 433 | Benchmarks page | Should work |
-| 434 | Changelog for every version | Should work |
+| 434 | Changelog for every version | Tested on Windows |
 | 435 | Local API that other programs can call, in the same style as big AI APIs | Tested on Windows |
 | 436 | API keys for your own programs | Tested on Windows |
 | 437 | API usage stats | Tested on Windows |
@@ -515,7 +515,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 439 | Command-line chat on the Pi | Should work |
 | 440 | Streaming API | Tested on Windows |
 | 441 | Tool-use API | Tested on Windows |
-| 442 | Image API | Should work |
+| 442 | Image API | Tested on Windows |
 | 443 | API docs page | Should work |
 | 444 | Rate limits so one program can't hog the Pi | Tested on Windows |
 | 445 | Status page | Tested on Windows |
@@ -533,7 +533,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 457 | Your other projects can use it (smart home, LitterBot) | Tested on Windows |
 | 458 | Demo mode for showing it in a video | Tested on Windows |
 | 459 | Video-friendly mode | Tested on Windows |
-| 460 | About page with your story and the build log | Should work |
+| 460 | About page with your story and the build log | Tested on Windows |
 
 ## N. Safety and privacy (461485)
 
@@ -544,25 +544,25 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 463 | Encrypted chats, files and memories (it already encrypts chats, and this extends it to everything) | Tested on Windows |
 | 464 | Kid-safe filter on answers and pictures | Tested on Windows |
 | 465 | Harmful request refusals that are clear and kind | Tested on Windows |
-| 466 | Image safety checker (see C) | Should work |
+| 466 | Image safety checker (see C) | Tested on Windows |
 | 467 | No real-people images | Tested on Windows |
 | 468 | Private info guard | Tested on Windows |
 | 469 | Guest mode stays (nothing saved) | Tested on Windows |
 | 470 | Auto-lock after time away | Tested on Windows |
 | 471 | Login alerts for new devices | Tested on Windows |
 | 472 | Session list | Tested on Windows |
-| 473 | Two-step verification stays and improves | Should work |
+| 473 | Two-step verification stays and improves | Tested on Windows |
 | 474 | Password strength meter | Tested on Windows |
 | 475 | Delete my account and data button | Tested on Windows |
 | 476 | Download my data button | Tested on Windows |
 | 477 | Home-network only by default, not open to the internet | Tested on Windows |
 | 478 | Safe code sandbox with no network or file access | Tested on Windows |
-| 479 | Prompt-injection guard | Should work |
+| 479 | Prompt-injection guard | Tested on Windows |
 | 480 | Audit log of admin actions | Tested on Windows |
 | 481 | Parent view, optional | Tested on Windows |
 | 482 | Time limits, optional | Tested on Windows |
 | 483 | Content report button | Tested on Windows |
-| 484 | Safety test set, run nightly | Should work |
+| 484 | Safety test set, run nightly | Tested on Windows |
 | 485 | Privacy page explaining all of this simply | Tested on Windows |
 
 ## O. Speed on the Pi (486500)
@@ -570,7 +570,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | | Feature | On a PC |
 |---|---|---|
 | 486 | Faster model settings for llama.cpp on the Pi 5 | Needs a Pi |
-| 487 | Keep the model loaded so first answers are quick | Should work |
+| 487 | Keep the model loaded so first answers are quick | Tested on Windows |
 | 488 | Answer cache for repeated questions | Tested on Windows |
 | 489 | Small brain first | Needs a second, faster model |
 | 490 | Speculative decoding | Needs a Pi |
@@ -596,10 +596,10 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 505 | New message box | Tested on Windows |
 | 506 | New answer layout | Tested on Windows |
 | 507 | New settings screen with tabs (Account, Personalization, Memory, Training, Privacy, Speed) | Tested on Windows |
-| 508 | New training dashboard with charts that look like a real AI lab | Should work |
-| 509 | New gallery for pictures, in a grid | Should work |
+| 508 | New training dashboard with charts that look like a real AI lab | Tested on Windows |
+| 509 | New gallery for pictures, in a grid | Tested on Windows |
 | 510 | New artifacts side panel that slides in | Tested on Windows |
-| 511 | New math AI and collapse-experiment pages in the same style | Should work |
+| 511 | New math AI and collapse-experiment pages in the same style | Tested on Windows |
 | 512 | New sign-in screens | Tested on Windows |
 | 513 | New icons that all match, instead of mixed emoji | Tested on Windows |
 | 514 | Smooth animations that are short and never in the way, with an "animations off" setting | Tested on Windows |
@@ -625,7 +625,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 529 | PDF files, made from any answer or artifact | Tested on Windows |
 | 530 | Markdown, text and CSV files | Tested on Windows |
 | 531 | File cards in the chat with Download and Open buttons | Tested on Windows |
-| 532 | Edit a file you uploaded and get the changed version back | Should work |
+| 532 | Edit a file you uploaded and get the changed version back | Tested on Windows |
 | 533 | Fill in a template (your own .docx or .xlsx) with new content | Tested on Windows |
 | 534 | Convert files (CSV to Excel, Markdown to Word, Word to PDF) | Tested on Windows |
 | 535 | "Make this a file" on any answer | Tested on Windows |
@@ -635,8 +635,8 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 539 | 3D preview in the chat | Should work |
 | 540 | Size check | Tested on Windows |
 | 541 | Printability check | Tested on Windows |
-| 542 | Ready-made robot parts | Should work |
-| 543 | Edit a 3D model by asking | Should work |
+| 542 | Ready-made robot parts | Tested on Windows |
+| 543 | Edit a 3D model by asking | Tested on Windows |
 | 544 | Laser-cutter and CNC files | Tested on Windows |
 | 545 | Code files | Tested on Windows |
 | 546 | Data files | Tested on Windows |
@@ -654,7 +654,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 558 | Pick-and-place file for boards that get assembled by a machine | Tested on Windows |
 | 559 | 3D view of the board (and a STEP file of it for CAD) | Tested on Windows |
 | 560 | Breadboard wiring diagram to test the circuit before making a board | Tested on Windows |
-| 561 | Shield templates with the right size and header positions for the Arduino Uno and Raspberry Pi | Should work |
+| 561 | Shield templates with the right size and header positions for the Arduino Uno and Raspberry Pi | Tested on Windows |
 | 562 | Footprint check | Tested on Windows |
 | 563 | Honest warning on every board | Tested on Windows |
 | 564 | PCB prompt helper | Should work |
@@ -698,16 +698,16 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 602 | Artifacts that save their data between visits | Tested on Windows |
 | 603 | Publish an artifact as its own page on your home network | Off on purpose |
 | 604 | Remix | Off on purpose |
-| 605 | "Try fixing" button when an artifact's preview shows an error | Should work |
-| 606 | Copy the artifact's code or text in one tap | Should work |
-| 607 | Example gallery | Should work |
-| 608 | Multi-file code artifacts (HTML, CSS and JS together) | Should work |
+| 605 | "Try fixing" button when an artifact's preview shows an error | Tested on Windows |
+| 606 | Copy the artifact's code or text in one tap | Tested on Windows |
+| 607 | Example gallery | Tested on Windows |
+| 608 | Multi-file code artifacts (HTML, CSS and JS together) | Tested on Windows |
 | 609 | Research mode | Tested on Windows |
 | 610 | Live research view | Tested on Windows |
-| 611 | Research reports as a document artifact with a table of contents | Should work |
-| 612 | Hover a citation to see the exact quoted sentence | Should work |
+| 611 | Research reports as a document artifact with a table of contents | Tested on Windows |
+| 612 | Hover a citation to see the exact quoted sentence | Tested on Windows |
 | 613 | Search on/off switch per chat (answer from memory only, or look things up) | Tested on Windows |
-| 614 | "Sources" panel listing everything it read for a chat | Should work |
+| 614 | "Sources" panel listing everything it read for a chat | Tested on Windows |
 | 615 | Thinking switch in the message box | Tested on Windows |
 | 616 | Thinking budget | Tested on Windows |
 | 617 | Live "Thinking…" timer with a one-line title of what it's working on | Should work |
@@ -715,30 +715,30 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 619 | Thinking summary for long thinking, so you don't have to read it all | Tested on Windows |
 | 620 | Edit any earlier message, not just the last one, and branch from there | Tested on Windows |
 | 621 | Retry with the other model (Fast or Smart) from the answer menu | Tested on Windows |
-| 622 | Long chats never run out of room | Should work |
+| 622 | Long chats never run out of room | Tested on Windows |
 | 623 | "This chat is getting long" note, with "Continue in a new chat" carrying a summary over | Should work |
-| 624 | Select text in an answer and ask about just that part (quote reply) | Should work |
-| 625 | Long pasted text becomes a "Pasted text" card instead of flooding the box | Should work |
+| 624 | Select text in an answer and ask about just that part (quote reply) | Tested on Windows |
+| 625 | Long pasted text becomes a "Pasted text" card instead of flooding the box | Tested on Windows |
 | 626 | Clickable clarifying questions | Tested on Windows |
 | 627 | Copy as Markdown or as plain text | Tested on Windows |
 | 628 | Chat settings drawer | Tested on Windows |
 | 629 | Daily usage meter | Tested on Windows |
 | 630 | Prompt improver | Tested on Windows |
 | 631 | Chat search that also searches inside your past messages, with jumps to the exact spot | Tested on Windows |
-| 632 | Artifacts and files from a chat listed in one place | Should work |
+| 632 | Artifacts and files from a chat listed in one place | Tested on Windows |
 | 633 | Make a style from a writing sample you paste in | Tested on Windows |
 | 634 | Styles per project | Tested on Windows |
-| 635 | Preferences page | Should work |
+| 635 | Preferences page | Tested on Windows |
 | 636 | Learning mode | Tested on Windows |
 | 637 | "Search my past chats": ask "what did we talk about last week?" and it finds and uses them | Tested on Windows |
-| 638 | Memory summary page that it keeps up to date, which you can edit | Should work |
+| 638 | Memory summary page that it keeps up to date, which you can edit | Tested on Windows |
 | 639 | Import memory from another AI (paste it in, checked before saving) | Should work |
 | 640 | Memory used in an answer is shown under it, with a link to the chat it came from | Tested on Windows |
-| 641 | Connectors | Should work |
+| 641 | Connectors | Tested on Windows |
 | 642 | Pi AI as an MCP server | Tested on Windows |
 | 643 | Pi AI as an MCP client | Tested on Windows |
-| 644 | Permission prompts for connectors | Should work |
-| 645 | Connectors page to turn each one on or off | Should work |
+| 644 | Permission prompts for connectors | Tested on Windows |
+| 645 | Connectors page to turn each one on or off | Tested on Windows |
 | 646 | Skills | Tested on Windows |
 | 647 | Skill creator | Tested on Windows |
 | 648 | Built-in skills for Word, Excel, slides and PDF | Tested on Windows |
@@ -746,9 +746,9 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 650 | Agent mode | Tested on Windows |
 | 651 | To-do list shown live while it works | Tested on Windows |
 | 652 | Plan mode | Tested on Windows |
-| 653 | Permission prompts before it changes a file or runs code | Should work |
-| 654 | Coding helper for your project folders on the Pi | Should work |
-| 655 | Diff view of every change it made | Should work |
+| 653 | Permission prompts before it changes a file or runs code | Tested on Windows |
+| 654 | Coding helper for your project folders on the Pi | Tested on Windows |
+| 655 | Diff view of every change it made | Tested on Windows |
 | 656 | Checkpoints | Tested on Windows |
 | 657 | Project notes file (like CLAUDE.md) it reads at the start of every project chat | Should work |
 | 658 | Your own slash commands | Tested on Windows |
@@ -758,18 +758,18 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 662 | Scheduled tasks | Tested on Windows |
 | 663 | Quick-ask popup | Tested on Windows |
 | 664 | Share to Pi AI from other phone apps (text, links and photos) | Off on purpose |
-| 665 | Screenshot button on laptops | Should work |
+| 665 | Screenshot button on laptops | Tested on Windows |
 | 666 | Browser helper | Should work |
 | 667 | App shortcuts on the home screen | Should work |
 | 668 | Same chats on every device, live | Off on purpose |
-| 669 | Its own rules page | Should work |
+| 669 | Its own rules page | Tested on Windows |
 | 670 | When it says no, it explains why and offers a safe alternative | Tested on Windows |
-| 671 | Never pretends to be a person | Should work |
+| 671 | Never pretends to be a person | Tested on Windows |
 | 672 | Admits mistakes when you point them out, and politely holds firm when it was right | Tested on Windows |
 | 673 | No flattery | Tested on Windows |
-| 674 | Break reminder after a very long session | Should work |
+| 674 | Break reminder after a very long session | Tested on Windows |
 | 675 | It can end a chat that stays abusive | Tested on Windows |
-| 676 | Warning banner when a file or page tries to give it orders (prompt injection) | Should work |
+| 676 | Warning banner when a file or page tries to give it orders (prompt injection) | Tested on Windows |
 | 677 | Shared projects with other family accounts | Tested on Windows |
 | 678 | Roles | Tested on Windows |
 | 679 | Shared chats that others can continue in their own copy | Tested on Windows |

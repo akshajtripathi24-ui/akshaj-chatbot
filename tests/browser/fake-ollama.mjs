@@ -29,6 +29,6 @@ export const connector = (port) => new Promise((ok) => {
 });
 export function checker() {
   const bad = []; let good = 0;
-  return { bad, ok(name, pass, more = "") { if (pass) good++; else bad.push(name + (more ? ": " + String(more).slice(0, 300) : "")); console.log((pass ? "ok   " : "FAIL ") + name + (pass ? "" : "  " + String(more).slice(0, 300))); }, end() { console.log(`\n${good} passed, ${bad.length} failed`); process.exit(bad.length ? 1 : 0); } };
+  return { bad, ok(name, pass, more = "") { if (pass) good++; else bad.push(name + (more ? ": " + String(more).slice(0, 1500) : "")); console.log((pass ? "ok   " : "FAIL ") + name + (pass ? "" : "  " + String(more).slice(0, 1500))); }, end() { console.log(`\n${good} passed, ${bad.length} failed`); process.exit(bad.length ? 1 : 0); } };
 }
 export const sideways = (p) => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);

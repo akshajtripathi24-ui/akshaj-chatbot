@@ -18,7 +18,8 @@ CODE = [("Pi%%20AI", "Akshaj%%20Chatbot"), ("a Raspberry Pi at home, so I'm slow
         ("On a Raspberry Pi", "On your own computer"), ("A Pi answers slowly", "This computer answers slowly"), ("(a small AI on a Pi can't take more at once)", "(a small AI can't take more at once)"), ("(on a Pi this usually means", "(this usually means"), ("on a Pi", "on this computer"),
         ("restart it on the Pi with: sudo systemctl restart llama-server", "restart Ollama"), ("on this Pi", "on this computer"), ("the Pi's", "this computer's"), ("The Pi's", "This computer's"), ("the Pi", "this computer"), ("The Pi", "This computer")]
 # The Pi stops reading a message at 600 letters. This computer's model can take much more: 4,000, or 8,000 with code.
-LONGER = {"agent": [('if len(re.findall(r"[A-Za-z]", st["what"])) >= 3]', 'if len(re.findall(r"[A-Za-z]", st["what"])) >= 3 or st["tool"] == "MATH" and re.search(r"\\d.*\\d", st["what"])]')],      # (a plan lost its "15% of 800" step: too few letters)
+LONGER = {"codefolder": [("spots.append((os.path.relpath(full, root), int(ln)))", "spots.append((os.path.relpath(full, root).replace(os.sep, '/'), int(ln)))")],      # (Windows writes tests\\test_a.py, and a test file was taken for the broken one)
+          "agent": [('if len(re.findall(r"[A-Za-z]", st["what"])) >= 3]', 'if len(re.findall(r"[A-Za-z]", st["what"])) >= 3 or st["tool"] == "MATH" and re.search(r"\\d.*\\d", st["what"])]')],      # (a plan lost its "15% of 800" step: too few letters)
           "lookup": [('if 25 <= len(s.strip()) <= 400]', 'if (12 if re.search(r"\\d", s) else 25) <= len(s.strip()) <= 400]')],      # ("It is 828 m tall." is short, but it's the answer)
           # (the check for made-up links also cut the addresses out of programs: every http request, HTML link and SVG it wrote was broken)
           "chat": [('a = URL.sub(drop, a)', 'a = outside_code(lambda t: URL.sub(drop, t))(a)'),

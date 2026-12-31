@@ -109,6 +109,11 @@ class Pictures(unittest.TestCase):
         while time.time() < end and not any("robot on Mars" in g["prompt"] for g in self.all()["gallery"]): time.sleep(0.1)
         g = next(g for g in self.all()["gallery"] if "robot on Mars" in g["prompt"]); self.assertEqual(g["style"], "cartoon"); self.assertIn(g["id"], json.dumps(self.b.call("/api/chat?id=" + c)["chat"])); Model.reply = "Gears turn other gears."; self.b.ask("How do gears work?"); m = self.b.call("/api/chat?id=" + self.b.chat)["chat"]["messages"][-1]; j = self.wait(self.post("images/fromanswer", chat=self.b.chat, time=m["time"], index=0)); self.assertEqual(j["status"], "done"); self.assertIn("How do gears work?", j["asked"]); self.assertEqual((j["style"], j["size"]), ("cartoon", "wide"))
     def test_saved_styles(self): r = self.post("chat/memory", action="picstyle_add", arg={"name": "My channel", "style": "poster", "size": "wide", "palette": ["#22d3ee"], "negative": "text"}); self.assertEqual((r["picstyles"][-1]["name"], r["picstyles"][-1]["style"], r["picstyles"][-1]["palette"]), ("My channel", "poster", ["#22d3ee"])); self.assertEqual(self.post("chat/memory", action="picstyle_delete", arg=0)["picstyles"], [])
+    def test_pictures_for_your_programs(self):
+        head = {"x_api_key": self.post("keys", action="make", name="draw")["key"]}; j = self.b.call("/v1/images", {"prompt": "a small robot", "size": "wide", "seed": 5}, **head); self.assertEqual(j["type"], "image_job"); end = time.time() + 40
+        while time.time() < end and self.b.call(j["url"], **head)["status"] not in ("done", "error"): time.sleep(0.1)
+        d = self.b.call(j["url"], **head); self.assertEqual((d["status"], d["seed"], d["label"]), ("done", 5, "AI-made")); self.assertEqual(self.b.raw(d["content_url"], **head)[:4], b"\x89PNG")
+        with self.assertRaises(urllib.error.HTTPError): self.b.call("/v1/images", {"prompt": "x"}, x_api_key="wrong")
     def test_zz_looks_at_what_it_drew(self):
         Model.can = ["completion", "vision"]; Model.reply = "A yellow banana lies on a plate."; end = time.time() + 75
         while time.time() < end:

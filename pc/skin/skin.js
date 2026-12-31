@@ -142,6 +142,9 @@
     if ($("chatin")?.value.trim()) { box.remove(); waiting = false; } else location.reload();
   };
   real("/api/status").catch(gone);
+  // The welcome tour sits right above the message box, on your attached files. Once you type or attach something, you know the way.
+  const tourOff = () => $("tourskip")?.click();
+  $("chatin")?.addEventListener("input", tourOff); $("chatfile")?.addEventListener("change", tourOff); if ($("chatfiles")) new MutationObserver(() => $("chatfiles").childElementCount && tourOff()).observe($("chatfiles"), { childList: true });
   // This computer can't send emails until that's set up, so the page shows the sign-in code (see CODES in app.py).
   window.fetch = async (...a) => {
     const u = String(a[0]?.url || a[0]).split("?")[0]; let r;
