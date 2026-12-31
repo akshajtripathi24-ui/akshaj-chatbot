@@ -32,7 +32,8 @@ Run it again to update: your chats and settings are kept. Only that computer can
 - **Video page:** 27 tools that edit your videos on your PC, like trimming, cutting out silences, vertical for Shorts, captions, music that gets quieter while you talk, and green screen. Your original is never changed.
 - **Things it keeps for you:** a shopping list, habits, birthdays, countdowns, spending, who owes what, and where you put things. Locked with your sign-in.
 - **Programming help:** finds mistakes in Python you paste, explains Python and Arduino errors, spots passwords before you share code, and 39 more. It never runs what you paste unless you ask.
-- **Exact tools:** 206 so far, with 50 for chemistry, biology, physics, space and lab work. For the workshop: voltage dividers, LiPo levels, servo torque and gear ratios. For school: grades and GPA, what you need on the final, reading level, chemistry, Punnett squares and more. The [whole list](docs/extra-features.md) grows to 500 extra features.
+- **Games page:** 20 games that work without internet, like chess against the computer, sudoku, falling blocks and word guess.
+- **Exact tools:** 236 so far, with word finders, secret codes and puzzle solvers, and 50 for chemistry, biology, physics, space and lab work. For the workshop: voltage dividers, LiPo levels, servo torque and gear ratios. For school: grades and GPA, what you need on the final, reading level, chemistry, Punnett squares and more. The [whole list](docs/extra-features.md) grows to 500 extra features.
 - **Connectors:** GitHub, Gmail, Google Calendar, Drive, Notion, Canva and more, a search of the public MCP connector list, and a form to build your own from any web service. Reading happens straight away. Anything that could change something asks first. Just ask, like "show my GitHub repos": no @ needed. You can connect more than one Google account. It can change files in your GitHub repos, and shows you the exact lines first.
 - **30 more skills** for school, building and coding, YouTube, planning and everyday things (`pc/more_skills.py`).
 - **Pictures,** if you say yes in the setup. Powered by Stability AI: SD-Turbo is free for personal use under the [Stability AI Community License](https://huggingface.co/stabilityai/sd-turbo/blob/main/LICENSE.md).
@@ -68,3 +69,5 @@ To remove it, uninstall Ollama in Windows Settings, then delete `%LOCALAPPDATA%\
 Run the tests with `npm test` (Node 22 or newer). To put a change on the website, run `node tools/publish.mjs ../akshajtripathi24-ui.github.io`, then commit both repos.
 
 MIT License.
+
+The word list in `pc/words.gz` is ENABLE (public domain), with rude words left out. Which words are common comes from [dolph/dictionary](https://github.com/dolph/dictionary), based on Wiktionary's TV and film word counts.

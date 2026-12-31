@@ -8,7 +8,7 @@ def words(x):
     return words(x.left) + words(x.right) if isinstance(x, ast.BinOp) and isinstance(x.op, ast.Add) else "(what you pasted)" if isinstance(x, ast.Name) else ""
 
 
-GROUPS = [("Workshop: electronics and robots (exact)", "test_workshop.py"), ("School (exact)", "test_school.py"), ("Making videos: numbers and checks (exact)", "test_studio.py"), ("Everyday life (exact)", "test_home.py"), ("Things it keeps for you (locked with your sign-in)", "test_keep.py"), ("Programming (exact)", "test_coding.py"), ("Science (exact)", "test_science.py")]
+GROUPS = [("Workshop: electronics and robots (exact)", "test_workshop.py"), ("School (exact)", "test_school.py"), ("Making videos: numbers and checks (exact)", "test_studio.py"), ("Everyday life (exact)", "test_home.py"), ("Things it keeps for you (locked with your sign-in)", "test_keep.py"), ("Programming (exact)", "test_coding.py"), ("Science (exact)", "test_science.py"), ("Word games, codes and puzzles", "test_puzzles.py")]
 out, done = [], 0
 for title, file in GROUPS:
     tree = ast.parse(open(os.path.join(here, "pc", "tests", file), encoding="utf-8").read())
@@ -20,6 +20,9 @@ for title, file in GROUPS:
             out.append("| %d | %s | %s |" % (n.value, name.value, re.sub(r"\s+", " ", re.split(r"\n?```", words(way) + ("" if isinstance(way, ast.Constant) or "```" not in words(way) else " "))[0]).strip().replace("|", "\\|").replace("<", "&lt;"))); done += 1
 out.append("\n## Making videos: the Video page\n| # | Feature | What it does |\n|---|---|---|")
 for n, name, does in re.findall(r'\((\d+), "(?:Cut|Look|Sound|Words|Share)", "([^"]+)", "([^"]+)"', open(os.path.join(here, "pc", "video.py"), encoding="utf-8").read()):
+    out.append("| %s | %s | %s |" % (n, name, does)); done += 1
+out.append("\n## The Games page\n| # | Game | What it is |\n|---|---|---|")
+for n, name, does in re.findall(r'\((\d+), "([^"]+)", "([^"]+)", \[', open(os.path.join(here, "pc", "games.py"), encoding="utf-8").read()):
     out.append("| %s | %s | %s |" % (n, name, does)); done += 1
 open(os.path.join(here, "docs", "extra-features.md"), "w", encoding="utf-8").write("# The 500 extra features\n\nThese come on top of the 700 from my Pi Self-Learning AI. A feature is only on this list when a test proves it, on Windows too. \"Exact\" means Python works it out, so the AI can't get it wrong.\n\n**Done: %d of 500**\n" % done + "\n".join(out) + "\n")
 print(done, "features")

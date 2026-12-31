@@ -2,7 +2,7 @@
 
 These come on top of the 700 from my Pi Self-Learning AI. A feature is only on this list when a test proves it, on Windows too. "Exact" means Python works it out, so the AI can't get it wrong.
 
-**Done: 240 of 500**
+**Done: 290 of 500**
 
 ## Workshop: electronics and robots (exact)
 | # | Feature | Try asking |
@@ -245,6 +245,40 @@ These come on top of the 700 from my Pi Self-Learning AI. A feature is only on t
 | 239 | Measurement errors | (5.0 +/- 0.1) * (2.0 +/- 0.2) |
 | 240 | Serial dilutions | Serial dilution 1:10, 4 steps from 1 M |
 
+## Word games, codes and puzzles
+| # | Feature | Try asking |
+|---|---|---|
+| 241 | Unscramble and anagrams | Unscramble tca |
+| 242 | Words from your letters | What words can I make with r, a, t, e? |
+| 243 | Crossword and word clues | crossword word like r_b_t |
+| 244 | Is it a word? | Is robot a real word? |
+| 245 | Letter tile points | Scrabble score of quiz |
+| 246 | Palindromes | Is racecar a palindrome? |
+| 247 | Caesar codes, and cracking them | Encode hello in Caesar cipher shift 3 |
+| 248 | Morse code | Hello in Morse code |
+| 249 | Vigenère codes | Vigenere encode hello with key abc |
+| 250 | The NATO alphabet | Spell robot in the NATO alphabet |
+| 251 | Pig Latin | Hello world in pig latin |
+| 252 | Text in binary | hi in binary |
+| 253 | The best tic-tac-toe move | Best move in tic tac toe: X O X / . O . / . . . |
+| 254 | Tower of Hanoi | Solve Tower of Hanoi with 3 disks |
+| 255 | Magic squares | Make a 4x4 magic square |
+| 256 | Make 24, or any number | Make 24 from 4, 7, 8, 8 |
+| 257 | Letters for digits | Solve SEND + MORE = MONEY |
+| 258 | Water jugs | How do I measure 4 liters with a 3 and 5 liter jug? |
+| 259 | Queens on a chessboard | Solve 8 queens |
+| 260 | Nim | Nim with piles 3 4 5 |
+| 261 | The Josephus circle | Josephus problem 41 3 |
+| 262 | Poker hands | Which poker hand wins: AS KS QS JS TS or 9C 9D 9H 9S 2D |
+| 263 | Cards and picking by chance | Pick a card |
+| 264 | Everyone plays everyone | Round robin schedule for 5 teams |
+| 265 | Knockout brackets | Tournament bracket for 8 players |
+| 266 | Cube scrambles | Rubik's cube scramble |
+| 267 | Word searches | Make a word search with robot, motor, laser |
+| 268 | Bingo cards | Make 2 bingo cards |
+| 269 | Mazes to print | Make a maze |
+| 270 | Play a game from the chat | Play chess |
+
 ## Making videos: the Video page
 | # | Feature | What it does |
 |---|---|---|
@@ -275,3 +309,27 @@ These come on top of the 700 from my Pi Self-Learning AI. A feature is only on t
 | 105 | Make it an MP4 | Plays everywhere |
 | 106 | GIF | A short loop, up to 20 seconds |
 | 107 | Thumbnail pictures | Finds 6 sharp pictures from all over the video |
+
+## The Games page
+| # | Game | What it is |
+|---|---|---|
+| 271 | Chess | Against the computer, on 3 levels |
+| 272 | Four in a row | Get four in a line before the computer does |
+| 273 | Reversi | Turn the other color around |
+| 274 | Tic-tac-toe | Three in a row. On hard, it never loses |
+| 275 | Merge | Slide the numbers together, up to 2048 |
+| 276 | Falling blocks | Fill whole rows to clear them |
+| 277 | Snake | Eat, grow, and don't hit yourself |
+| 278 | Breakout | Break all the bricks with a ball |
+| 279 | Paddle ball | First to 7 points |
+| 280 | Sudoku | A new one each time, with only one answer |
+| 281 | Mines | Find the safe squares. The first click is always safe |
+| 282 | Word guess | Find the 5-letter word in 6 tries |
+| 283 | Letter guess | Find the word one letter at a time |
+| 284 | Sliding puzzle | Put the tiles back in order |
+| 285 | Lights out | Turn all the lights off |
+| 286 | Maze | Find the way out |
+| 287 | Memory | Find the pairs |
+| 288 | Repeat it | Copy the lights and tones, one longer each time |
+| 289 | Reaction time | How fast can you click? |
+| 290 | Typing speed | How many words a minute? |
