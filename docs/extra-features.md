@@ -2,7 +2,7 @@
 
 These come on top of the 700 from my Pi Self-Learning AI. A feature is only on this list when a test proves it, on Windows too. "Exact" means Python works it out, so the AI can't get it wrong.
 
-**Done: 107 of 500**
+**Done: 148 of 500**
 
 ## Workshop: electronics and robots (exact)
 | # | Feature | Try asking |
@@ -95,6 +95,55 @@ These come on top of the 700 from my Pi Self-Learning AI. A feature is only on t
 | 78 | When you reach a goal | I have 250 subscribers and get 5 a day. When will I reach 1000? |
 | 79 | Title and tags check | Check my title: I built a robot that waters plants |
 | 80 | YouTube chapters | Make chapters from this: 1:20 Parts, 4:05 Building, 0:00 Intro |
+
+## Everyday life (exact)
+| # | Feature | Try asking |
+|---|---|---|
+| 108 | Who owes who | Sam paid $30, Mia paid $10 and Leo paid $0. Who owes who? |
+| 109 | Buy one get one deals | Buy 2 get 1 free at $5 each, what's the price? |
+| 110 | Discounts, even two at once | How much is $60 with 25% off? |
+| 111 | Sales tax | What is $25 plus 8% sales tax? |
+| 112 | Tips and splitting a bill | Split a $90 bill between 4 people with an 18% tip |
+| 113 | Which one is cheaper | Which is cheaper, 12 oz for $3 or 20 oz for $4.50? |
+| 114 | Change in coins and bills | Change from $20 for $13.37 |
+| 115 | Saving up | How long to save $300 at $15 a week? |
+| 116 | Pay by the hour or year | How much is $15 an hour a year? |
+| 117 | What a subscription costs | What does $9.99 a month cost a year? |
+| 118 | 50/30/20 budget | What is 50/30/20 of $2000? |
+| 119 | Make a recipe bigger or smaller | Double this recipe: 2 cups flour, 1/2 tsp salt, 1 egg |
+| 120 | Cups to grams for baking | How many grams is 2 cups of flour? |
+| 121 | Oven and air fryer | What is 350 F in an air fryer? |
+| 122 | Bedtime and wake-up time | What time should I go to bed to wake up at 6:30 am? |
+| 123 | Dog and cat years | How old is a 5 year old dog in human years? |
+| 124 | Exact age and next birthday | How old is someone born March 3, 2010? |
+| 125 | Counting school or work days | What day is 10 business days after March 2, 2026? |
+| 126 | Leap years | When is the next leap year? |
+| 127 | What it costs to run | How much does it cost to run a 1500 W heater for 5 hours at 15 cents per kWh? |
+| 128 | Where your time goes | How much time is 2 hours a day in a year? |
+| 129 | Gas for a trip | How much gas for 300 miles at 25 mpg and $3.50 a gallon? |
+| 130 | Running pace | What pace is a 5k in 25 minutes? |
+| 131 | How long a drive takes | How long does it take to drive 180 miles at 60 mph? |
+| 132 | Steps and miles | How many steps is 3 miles? |
+| 133 | Paint for a room | How much paint for a 12 x 10 ft room with 8 ft ceilings? |
+| 134 | Which pizza is bigger | Is one 16 inch pizza bigger than two 10 inch pizzas? |
+| 135 | Shoe sizes | What is US shoe size 9 in EU? |
+| 136 | What the weather feels like | What is the wind chill at 20 F and 15 mph? |
+| 137 | How long a phone takes to charge | How long to charge a 5000 mAh phone at 18 W? |
+| 138 | The moon tonight | What is the moon phase on December 24, 2026? |
+| 139 | Fair teams | Split Sam, Mia, Leo and Ava into 2 teams |
+| 140 | Secret Santa | Secret Santa for Sam, Mia, Leo and Ava |
+| 141 | A fair chore chart | Make a chore chart for Sam and Mia: dishes, trash, vacuum |
+
+## Things it keeps for you (locked with your sign-in)
+| # | Feature | Try asking |
+|---|---|---|
+| 142 | Shopping list, sorted by aisle | Add milk and eggs to my shopping list |
+| 143 | Habits with streaks | Start a habit: read 20 minutes |
+| 144 | Birthdays | Mia's birthday is March 14, 2012 |
+| 145 | Countdowns | Start a countdown to the science fair on May 3 |
+| 146 | Spending and a budget | I spent $12 on lunch |
+| 147 | Who owes you | Sam owes me $5 |
+| 148 | Where you put things | I put my passport in the top drawer |
 
 ## Making videos: the Video page
 | # | Feature | What it does |

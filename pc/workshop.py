@@ -444,8 +444,10 @@ def plug(answers):
 
 
 def install():
+    import home
     import school
     import studio
     plug(answer)
     plug(school.answer)
     plug(studio.answer)
+    plug(home.answer)

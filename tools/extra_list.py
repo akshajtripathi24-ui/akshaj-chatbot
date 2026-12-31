@@ -1,7 +1,7 @@
 """Writes docs/extra-features.md from the tests, so a feature is only listed when a test proves it: python tools/extra_list.py"""
 import ast, os, re
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GROUPS = [("Workshop: electronics and robots (exact)", "test_workshop.py"), ("School (exact)", "test_school.py"), ("Making videos: numbers and checks (exact)", "test_studio.py")]
+GROUPS = [("Workshop: electronics and robots (exact)", "test_workshop.py"), ("School (exact)", "test_school.py"), ("Making videos: numbers and checks (exact)", "test_studio.py"), ("Everyday life (exact)", "test_home.py"), ("Things it keeps for you (locked with your sign-in)", "test_keep.py")]
 out, done = [], 0
 for title, file in GROUPS:
     tree = ast.parse(open(os.path.join(here, "pc", "tests", file), encoding="utf-8").read())
