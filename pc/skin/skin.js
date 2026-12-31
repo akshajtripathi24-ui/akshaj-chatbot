@@ -108,6 +108,23 @@
       e.preventDefault(); e.stopPropagation();
     }, true);
   }
+  // Long messages and code: the box takes more, code in your message looks like code, and editing gets a real box (not one line).
+  const say2 = $("chatin"); if (say2) say2.maxLength = 8000;
+  const codes = (b) => {
+    const t = b.firstChild; if (t?.nodeType !== 3 || !t.nodeValue.includes("```")) return; const out = document.createDocumentFragment();
+    t.nodeValue.split(/```[\w+#-]*\n?([^]*?)```/).forEach((x, i) => { if (i % 2) { const p = document.createElement("pre"); p.className = "skin-keep"; p.textContent = x.replace(/\n$/, ""); out.append(p); } else if (x.trim()) out.append(x.trim()); }); t.replaceWith(out);
+  };
+  new MutationObserver(() => { document.querySelectorAll(".bubble.you").forEach(codes); if (!say2.value) $("chatcount").textContent = $("chatcount").textContent.replace(/^\d+ words .*/, ""); }).observe($("chatlog"), { childList: true, subtree: true });
+  $("chatlog").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-edit]"); if (!b) return; e.preventDefault(); e.stopPropagation();
+    const k = Number(b.dataset.edit), id = chatId, c = (await (await real("/api/chat?id=" + id)).json()).chat, at = k - (c.offset || 0), m = c.messages[at]; if (!m) return;
+    const d = document.createElement("dialog"), box = document.createElement("textarea"), p = document.createElement("p"), row = document.createElement("div"), no = document.createElement("button"), yes = document.createElement("button");
+    d.id = "skin-edit"; d.setAttribute("aria-label", "Edit your message"); box.value = m.you; box.maxLength = 8000; box.rows = Math.min(16, m.you.split("\n").length + 2); box.setAttribute("aria-label", "Your message");
+    p.className = "muted"; p.textContent = at < c.messages.length - 1 ? "The chat goes on from here. The old version is kept, and you can switch back to it." : "You get a new answer."; no.type = yes.type = "button"; no.className = "ghost"; no.textContent = "Cancel"; yes.textContent = "Send"; row.append(no, yes); d.append(box, p, row); document.body.append(d);
+    d.onclose = () => { d.remove(); b.isConnected && b.focus(); }; no.onclick = () => d.close();
+    yes.onclick = async () => { const text = box.value.trim(); if (!text || text === m.you) return d.close(); yes.disabled = true; try { await post("/api/chat/edit", { chat: id, text, index: k }); d.close(); openChat(id); } catch (x) { p.textContent = x.message; yes.disabled = false; } };
+    box.onkeydown = (x) => { if (x.key === "Enter" && (x.ctrlKey || x.metaKey)) yes.click(); }; if (m.you.includes("```")) box.className = "code"; d.showModal(); box.focus(); box.setSelectionRange(0, 0); box.scrollTop = 0;
+  }, true);
   // This computer can't send emails until that's set up, so the page shows the sign-in code (see CODES in app.py).
   window.fetch = async (...a) => {
     const r = await real(...a), u = String(a[0]?.url || a[0]).split("?")[0];

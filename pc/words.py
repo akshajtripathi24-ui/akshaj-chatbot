@@ -17,6 +17,11 @@ WORDS = [("Circuit boards need KiCad on the Pi. Install it with: sudo apt instal
 CODE = [("Pi%%20AI", "Akshaj%%20Chatbot"), ("a Raspberry Pi at home, so I'm slower than big online AIs, but", "your own computer, so I'm slower than big online AIs, but"), ("on a Raspberry Pi at home", "on your own computer"), ("on a Raspberry Pi", "on your own computer"),
         ("On a Raspberry Pi", "On your own computer"), ("A Pi answers slowly", "This computer answers slowly"), ("(a small AI on a Pi can't take more at once)", "(a small AI can't take more at once)"), ("(on a Pi this usually means", "(this usually means"), ("on a Pi", "on this computer"),
         ("restart it on the Pi with: sudo systemctl restart llama-server", "restart Ollama"), ("on this Pi", "on this computer"), ("the Pi's", "this computer's"), ("The Pi's", "This computer's"), ("the Pi", "this computer"), ("The Pi", "This computer")]
+# The Pi stops reading a message at 600 letters. This computer's model can take much more: 4,000, or 8,000 with code.
+LONGER = {"chat": [('text = " ".join(str(text).split())[:600]', 'text = __import__("coding").whole(text)'), ('text = " ".join(raw.split())[:600]', 'text = " ".join(raw.split())[:4000]'), ('raw.strip().split("\\n"))[:4000]', 'raw.strip().split("\\n"))[:8000]'), ('[:4000 if "\\n" in text else 600]', '[:8000 if "\\n" in text else 4000]'),
+                   ('clean_title("", text)', 'clean_title("", text.split("```")[0].strip() or "Code")'),
+                   # and in a follow-up it only sees 400 letters of its last answer, so "make it faster" couldn't work with a program
+                   ('(m["fixed"] or m["you"])[:300]})', '(m["fixed"] or m["you"])[:8000 if m is history[-1] else 300]})'), ('for a in m["answers"])[:400]})', 'for a in m["answers"])[:4000 if m is history[-1] else 400]})')]}
 REAL_PI = ("GPIO", "Raspberry Pi header", "Raspberry Pi 40", "HAT", "gpiozero", "Pi camera", "smart speaker")      # about a real Raspberry Pi
 AS_IS = {"pcb", "builds", "speaker", "sources", "autotune", "setup-email"}                                         # these mostly are, too
 
@@ -38,7 +43,10 @@ def said(text, module=""):
 class Loader(importlib.machinery.SourceFileLoader):
     def get_code(self, fullname):                                # (always from the source: a saved copy would hold the other words)
         path = self.get_filename(fullname)
-        tree = ast.parse(self.get_data(path), path)
+        code = self.get_data(path).decode("utf-8")
+        for a, b in LONGER.get(fullname, ()):
+            code = code.replace(a, b)
+        tree = ast.parse(code, path)
         for x in ast.walk(tree):
             if isinstance(x, ast.Constant) and isinstance(x.value, str) and "Pi" in x.value:
                 x.value = said(x.value, fullname)

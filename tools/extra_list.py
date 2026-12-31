@@ -1,7 +1,14 @@
 """Writes docs/extra-features.md from the tests, so a feature is only listed when a test proves it: python tools/extra_list.py"""
 import ast, os, re
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GROUPS = [("Workshop: electronics and robots (exact)", "test_workshop.py"), ("School (exact)", "test_school.py"), ("Making videos: numbers and checks (exact)", "test_studio.py"), ("Everyday life (exact)", "test_home.py"), ("Things it keeps for you (locked with your sign-in)", "test_keep.py")]
+def words(x):
+    """The text of a string that may be put together from parts: "Check this: " + CODE is "Check this: (your code)"."""
+    if isinstance(x, ast.Constant):
+        return str(x.value)
+    return words(x.left) + words(x.right) if isinstance(x, ast.BinOp) and isinstance(x.op, ast.Add) else "(what you pasted)" if isinstance(x, ast.Name) else ""
+
+
+GROUPS = [("Workshop: electronics and robots (exact)", "test_workshop.py"), ("School (exact)", "test_school.py"), ("Making videos: numbers and checks (exact)", "test_studio.py"), ("Everyday life (exact)", "test_home.py"), ("Things it keeps for you (locked with your sign-in)", "test_keep.py"), ("Programming (exact)", "test_coding.py")]
 out, done = [], 0
 for title, file in GROUPS:
     tree = ast.parse(open(os.path.join(here, "pc", "tests", file), encoding="utf-8").read())
@@ -10,7 +17,7 @@ for title, file in GROUPS:
     for r in rows:
         n, name, _, way = r.elts[:4]
         if name.value:
-            out.append("| %d | %s | %s |" % (n.value, name.value, way.value.replace("|", "\\|"))); done += 1
+            out.append("| %d | %s | %s |" % (n.value, name.value, re.sub(r"\s+", " ", re.split(r"\n?```", words(way) + ("" if isinstance(way, ast.Constant) or "```" not in words(way) else " "))[0]).strip().replace("|", "\\|").replace("<", "&lt;"))); done += 1
 out.append("\n## Making videos: the Video page\n| # | Feature | What it does |\n|---|---|---|")
 for n, name, does in re.findall(r'\((\d+), "(?:Cut|Look|Sound|Words|Share)", "([^"]+)", "([^"]+)"', open(os.path.join(here, "pc", "video.py"), encoding="utf-8").read()):
     out.append("| %s | %s | %s |" % (n, name, does)); done += 1

@@ -106,7 +106,7 @@ def find_arduino():
                                                        "and its COM port, and press Upload. (Checked by avr-gcc, the same compiler the Arduino IDE uses.)")
 
 
-PAGE = [("doesn't change on a Pi. What grows is a memory of checked facts. With the PC helper on, those facts also train a small <b>helper brain</b> on your PC every night (below): that one's weights really do change.", "doesn't change. What grows is a memory of checked facts. Those facts can also train a small <b>helper brain</b> once a day (below): that one's weights really do change. To see what it learned, type <b>ask the helper brain:</b> and a question in a chat."),
+PAGE = [("${t.length}/600 characters", "${t.length} characters"), ("textContent.slice(0, 600)", "textContent.slice(0, 4000)"), ("shared.slice(0, 600)", "shared.slice(0, 4000)"), ("doesn't change on a Pi. What grows is a memory of checked facts. With the PC helper on, those facts also train a small <b>helper brain</b> on your PC every night (below): that one's weights really do change.", "doesn't change. What grows is a memory of checked facts. Those facts can also train a small <b>helper brain</b> once a day (below): that one's weights really do change. To see what it learned, type <b>ask the helper brain:</b> and a question in a chat."),
         ("Helper brain (trained on your PC every night at 1 am): ", "Helper brain (trained once a day, while the chat is quiet): "), ("the PC helper isn\\'t on right now.", "the training tools aren\\'t installed. Run the setup command again and say yes to the helper brain."), ("It tries again tonight at 1 am, or press the button.", "It tries again tomorrow, or press the button."),
         ("Sent to your PC: it trains for a few minutes, downloads to the Pi (slow Wi-Fi can take 20+ minutes), then takes an exam here.", "Training has started. It can take 10 to 40 minutes, then it takes an exam. You can keep chatting, and closing the app stops it."),
         ("🔌 Connectors</h2>", "🔌 My own projects</h2>"), ("Your Pi time", "Your AI time"), ("Pi health", "Computer health"), ("(about a minute on a Pi)", "(about a minute)"), ("They stay on this Pi", "They stay on this computer"), ("on this Pi", "on this computer"),
@@ -271,13 +271,14 @@ def find_picture_engine():
     maker.engine = find
 
 
-def install():
+def install_once():
     """Adds the PC's parts to the Pi's server. Nothing in brain/ is changed."""
     import json
     import autoconnect
     import converting
     import kicad
     import seeing
+    import coding
     import everyday
     import keep
     import workshop
@@ -296,6 +297,7 @@ def install():
     seeing.install()
     everyday.install()
     keep.install()
+    coding.install()
     workshop.install()
     private.install()
     helper_brain.install()
@@ -381,6 +383,13 @@ def install():
         return main_one
     server.ThreadingHTTPServer = listen
     return server
+
+
+def install():
+    """Puts everything together. Asking again changes nothing."""
+    if not hasattr(install, "server"):
+        install.server = install_once()
+    return install.server
 
 
 def main():

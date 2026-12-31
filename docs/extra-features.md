@@ -2,7 +2,7 @@
 
 These come on top of the 700 from my Pi Self-Learning AI. A feature is only on this list when a test proves it, on Windows too. "Exact" means Python works it out, so the AI can't get it wrong.
 
-**Done: 148 of 500**
+**Done: 190 of 500**
 
 ## Workshop: electronics and robots (exact)
 | # | Feature | Try asking |
@@ -144,6 +144,52 @@ These come on top of the 700 from my Pi Self-Learning AI. A feature is only on t
 | 146 | Spending and a budget | I spent $12 on lunch |
 | 147 | Who owes you | Sam owes me $5 |
 | 148 | Where you put things | I put my passport in the top drawer |
+
+## Programming (exact)
+| # | Feature | Try asking |
+|---|---|---|
+| 149 | JSON to CSV | Convert this JSON to CSV: [{"a":1,"b":{"c":2}},{"a":3}] |
+| 150 | CSV to JSON | Convert this CSV to JSON: (what you pasted) |
+| 151 | A Markdown table from pasted data | Make a markdown table from this: (what you pasted) |
+| 152 | JSON to YAML and back | Turn this JSON into YAML: {"a": [1,2], "b": true} |
+| 153 | Tidy or shrink JSON | Format this JSON: {"b":1,"a":2} |
+| 154 | Base64 | Base64 encode hello |
+| 155 | URL encoding | URL encode hello world&x=1 |
+| 156 | HTML escaping | Escape this for HTML: &lt;b>hi&lt;/b> |
+| 157 | Hashes | SHA256 of hello |
+| 158 | UUIDs and random keys | Make a UUID |
+| 159 | Reading a JWT | Decode this JWT: (what you pasted) |
+| 160 | Unix time | What is unix timestamp 1700000000? |
+| 161 | Cron lines, explained and written | What does the cron 0 9 * * 1-5 mean? |
+| 162 | HTTP codes | What does HTTP 404 mean? |
+| 163 | Ports | What port does SSH use? |
+| 164 | chmod | What is chmod 755? |
+| 165 | Networks and subnets | What is the subnet of 192.168.1.10/24? |
+| 166 | Which version is newer | Is version 1.10.0 newer than 1.9.3? |
+| 167 | What ^1.2.3 allows | What does ^1.2.3 mean in package.json? |
+| 168 | camelCase, snake_case and friends | What does my_variable_name look like in camelCase? |
+| 169 | Slugs for web addresses | slugify Hello World! It's me |
+| 170 | How big a number fits | What is the range of int16_t? |
+| 171 | HSL colors | What color is #22d3ee in HSL? |
+| 172 | Can people read this color? | What is the contrast ratio of #777777 on #ffffff? |
+| 173 | How a float is stored | 0.1 as a 32-bit float |
+| 174 | 0b, 0o and 0x numbers | What is 0b1011 in decimal? |
+| 175 | Regex in plain words | Explain the regex ^\d{3}-\d{4}$ |
+| 176 | Truth tables | Truth table for A and not B |
+| 177 | What changed between two texts | Diff these: a b c --- a x c |
+| 178 | Sort, number and clean lists | Sort this list: b, a10, a2 |
+| 179 | Placeholder text | lorem ipsum 20 words |
+| 180 | Counting lines of code | Count the lines in this code: |
+| 181 | Finding mistakes in Python | Is this valid Python? |
+| 182 | Python errors, explained | (what you pasted) |
+| 183 | Arduino and ESP32 errors, explained | robot.ino:9:3: error: 'servo1' was not declared in this scope |
+| 184 | Is my code safe to share? | Is this safe to share? |
+| 185 | A .gitignore file | Make a .gitignore for Python |
+| 186 | Git commands | git command to undo last commit |
+| 187 | How fast is it? (big O) | What is the big O of binary search? |
+| 188 | px, rem, em and pt | 24px to rem |
+| 189 | Shrinking CSS | Minify this CSS: a { color: red; margin: 0 auto; } /* x */ b::after { content: "a : b"; } |
+| 190 | Tidy SQL | Format this SQL: select a, count(*) from b where c = 'from x' and d > 1 order by a |
 
 ## Making videos: the Video page
 | # | Feature | What it does |

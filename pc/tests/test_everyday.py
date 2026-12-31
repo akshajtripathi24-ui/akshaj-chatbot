@@ -51,7 +51,7 @@ class App:
     def call(self, path, body=None, **head): return json.loads(self.raw(path, None if body is None else body if isinstance(body, bytes) else json.dumps(body).encode(), **head))
     def ask(self, q, files=(), chat=None):
         """The last answer, with everything the page gets."""
-        r = self.call("/api/chat/send", {"text": q, "id": chat, "files": list(files), "compare": False, "suggest": False}); self.chat = (r.get("chat") or {}).get("id") or chat; end = time.time() + 90
+        r = self.call("/api/chat/send", {"text": q, "chat": chat, "files": list(files), "compare": False, "suggest": False}); self.chat = (r.get("chat") or {}).get("id") or chat; end = time.time() + 90
         while time.time() < end:
             s = self.call("/api/chat?id=%s" % self.chat)
             if not s.get("busy") and s["chat"]["messages"][-1].get("answers"): return s["chat"]["messages"][-1]["answers"][-1]
