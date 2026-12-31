@@ -41,7 +41,7 @@ Run it again to update: your chats and settings are kept. Only that computer can
 - **Connectors:** GitHub, Gmail, Google Calendar, Drive, Notion, Canva and more, a search of the public MCP connector list, and a form to build your own from any web service. Reading happens straight away. Anything that could change something asks first. Just ask, like "show my GitHub repos": no @ needed. You can connect more than one Google account. It can change files in your GitHub repos, and shows you the exact lines first.
 - **30 more skills** for school, building and coding, YouTube, planning and everyday things (`pc/more_skills.py`).
 - **Pictures,** if you say yes in the setup. Powered by Stability AI: SD-Turbo is free for personal use under the [Stability AI Community License](https://huggingface.co/stabilityai/sd-turbo/blob/main/LICENSE.md).
-- **Voice,** if you say yes in the setup: Whisper listens and Piper speaks, both on your PC.
+- **Voice,** if you say yes in the setup: Whisper listens, and 11 natural voices (Kokoro) or a quick one (Piper) read answers aloud, all on your PC. Any answer can be saved as an MP3.
 - **3D models,** if you say yes in the setup: STL, 3MF, OBJ and STEP files, and G-code for a 3D printer. Uses OpenSCAD, OCP and PrusaSlicer.
 - **Arduino,** if you say yes in the setup: checks and compiles sketches for the Uno, Nano and Mega, and points at the line with the mistake.
 - **Circuit boards,** if you say yes in the setup (it needs 5 GB): LED boards, a 555 blinker, regulators, motor drivers, breakouts, Arduino Nano boards and Uno shields. You get Gerbers, a parts list, a schematic and a 3D view, checked by KiCad.

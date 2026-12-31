@@ -60,3 +60,4 @@ button.ghost { color: var(--text); } .iconbtn { color: var(--muted); border-radi
 ::highlight(skin-found) { background-color: #fde68a; color: #1c1917; } ::highlight(skin-here) { background-color: #f59e0b; color: #1c1917; }
 #skin-import { margin: 14px 0; } #skin-import summary { cursor: pointer; font-weight: 600; } #skin-seen { display: grid; gap: 6px; margin-top: 10px; } #skin-seen label { display: flex; gap: 10px; align-items: flex-start; margin: 0; font-weight: 400; } #skin-seen input { flex: none; width: 18px; height: 18px; margin-top: 3px; } #skin-keep { justify-self: start; }
 #jumplatest { bottom: calc(var(--composer, 150px) + 8px); }
+#captions { bottom: calc(var(--composer, 150px) + 14px) !important; }

@@ -2,8 +2,8 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 665 | A test uses it on a real Windows computer |
-| Should work | 12 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Tested on Windows | 667 | A test uses it on a real Windows computer |
+| Should work | 10 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
 | Needs a program | 5 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
@@ -257,7 +257,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 221 | Keyboard shortcuts | Tested on Windows |
 | 222 | Message queue | Tested on Windows |
 | 223 | Notifications when a long answer or picture is ready | Tested on Windows |
-| 224 | Read-aloud upgrade with better voices (see Voice) | Should work |
+| 224 | Read-aloud upgrade with better voices (see Voice) | Tested on Windows |
 | 225 | Emoji reactions on answers | Tested on Windows |
 | 226 | Feedback notes | Tested on Windows |
 | 227 | Model picker | Tested on Windows |
@@ -642,7 +642,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 546 | Data files | Tested on Windows |
 | 547 | Picture files | Tested on Windows |
 | 548 | Calendar files (.ics) for study plans and reminders you can add to your calendar | Tested on Windows |
-| 549 | Audio files (.wav) of any answer read aloud by the Pi's voice | Should work |
+| 549 | Audio files (.wav) of any answer read aloud by the Pi's voice | Tested on Windows |
 | 550 | ZIP files when it makes several files at once (like a whole Arduino project) | Tested on Windows |
 | 551 | File preview before you download | Tested on Windows |
 | 552 | Every file is checked before you get it | Tested on Windows |

@@ -108,7 +108,11 @@ def find_arduino():
 
 
 # (a folder chip broke the whole chat page: it changed a const. And an error was shown, then wiped by the next refresh)
-PAGE = [("function talkState(kind, text, hint) {\n", "function talkState(kind, text, hint) {\n  if (!$('talkorb')) return;\n"), ("function talkLog(html) { const l = $('talklog');", "function talkLog(html) { const l = $('talklog'); if (!l) return;"),
+PAGE = [("(Voices come from this device, or from this computer if its own voice is set up.)", "(The American and British voices are made on this computer. Voices from your browser may use the internet.)"),
+        ("    if (voiceInfo.tts && (!lang || lang === 'en')) {\n", "    if (window.skinVoice && skinVoice.can(lang)) { const a = talk.audio = skinVoice.reader(text.slice(0, 700) + (text.length > 700 ? ' … The rest is on the screen.' : ''), lang); a.onended = done; a.onerror = e => { toast(e.message); done(); }; a.play(); return; }\n    if (false) {\n"),
+        ("['docx|Word', 'pdf|PDF', 'md|Markdown']", "['docx|Word', 'pdf|PDF', 'md|Markdown', ...(voiceInfo.tts ? ['mp3|Sound'] : [])]"),
+        ("const r = await post('/api/chat/makefile', {chat: chatId, time: +t, index: +i, kind});", "const r = kind === 'mp3' ? await skinVoice.save(+t, +i, pk) : await post('/api/chat/makefile', {chat: chatId, time: +t, index: +i, kind});"),
+        ("function talkState(kind, text, hint) {\n", "function talkState(kind, text, hint) {\n  if (!$('talkorb')) return;\n"), ("function talkLog(html) { const l = $('talklog');", "function talkLog(html) { const l = $('talklog'); if (!l) return;"),
         ("talk.floor = Math.max(0.004, sum / 12);", "talk.floor = Math.min(0.02, Math.max(0.004, sum / 12));"),      # (talking right away was taken for a loud room, and then it never heard you)
         ("if (!spoke) { if (!done) start(); return; }", "if (!spoke) { if (!done && talk.stream) start(); return; }"),
         ('<a class="act" href="/api/image?id=${g.id}&download=1">⬇️</a>', '<a class="act" href="/api/image?id=${g.id}&download=1" title="Save as PNG">⬇️ PNG</a><a class="act" href="/api/image?id=${g.id}&as=jpg" title="Save as JPG (smaller)">JPG</a>'), ('<option value="tall">Tall (phone, Shorts)</option><option value="wide">Wide (thumbnail)</option>', '<option value="tall">Tall (Shorts, phone)</option><option value="wide">Wide (YouTube thumbnail)</option>'),
@@ -153,7 +157,7 @@ def page(html):
     html = html.replace("Pi <span>AI</span>", "Akshaj <span>Chatbot</span>")
     html = html.replace("</head>", '<link rel="stylesheet" href="/skin/skin.css"></head>', 1)
     i = html.rindex("</body>")
-    return html[:i] + '<script src="/skin/skin.js"></script>' + html[i:]
+    return html[:i] + '<script src="/skin/skin.js"></script><script src="/skin/voice.js"></script>' + html[i:]
 
 
 STAY = "30m"                                                     # Ollama forgets the AI after 5 quiet minutes, and then the next answer has to load several GB first
@@ -365,7 +369,7 @@ def install_once():
             with open(os.path.join(BRAIN, path[1:]), encoding="utf-8") as f:
                 text = f.read()
             if path == "/sw.js":
-                for a, b in (("pi-ai-page-v2", "akshaj-chatbot-page-2"), ("['/', '/icon-192.png']", "['/', '/icon-192.png', '/skin/skin.css', '/skin/skin.js', '/skin/icon.svg']"),
+                for a, b in (("pi-ai-page-v2", "akshaj-chatbot-page-3"), ("['/', '/icon-192.png']", "['/', '/icon-192.png', '/skin/skin.css', '/skin/skin.js', '/skin/voice.js', '/skin/icon.svg']"),
                              # the looks are saved too, and only the chat page is saved as the chat page (not Games, if you opened that last)
                              ("  if (e.request.mode === 'navigate') {", "  if (/^\\/skin\\/(skin\\.(css|js)|icon\\.svg)$/.test(url.pathname)) { e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); if (r.ok) caches.open(PAGE).then(c => c.put(url.pathname, copy)); return r; }).catch(() => caches.match(url.pathname))); return; }\n  if (e.request.mode === 'navigate' && url.pathname === '/') {"), ("<h1>The Pi can\\'t be reached</h1><p>Check that it\\'s on and on the same Wi-Fi.</p>", "<h1>Akshaj Chatbot isn\\'t running</h1><p>Open it with its shortcut on the desktop, then reload this page.</p>")):
                     text = text.replace(a, b)
@@ -375,7 +379,7 @@ def install_once():
         if path in ("/icon-192.png", "/icon-512.png"):
             with open(os.path.join(HERE, "skin", path[1:]), "rb") as f:
                 return send(self, 200, f.read(), "image/png")
-        if path in ("/skin/skin.css", "/skin/skin.js", "/skin/connect.js", "/skin/icon.svg"):
+        if path in ("/skin/skin.css", "/skin/skin.js", "/skin/voice.js", "/skin/connect.js", "/skin/icon.svg"):
             with open(os.path.join(HERE, *path[1:].split("/")), "rb") as f:
                 return send(self, 200, f.read(), types_[os.path.splitext(path)[1]])
         if path == "/pc/code":                                  # without email sending set up, the sign-in code is shown on the page
@@ -417,6 +421,8 @@ def install_once():
     music.install(server, send, HERE)
     import finishing
     finishing.install(server, send)
+    import voices
+    voices.install(server, send)
     checked_get, checked_post = H.do_GET, H.do_POST
 
     def ours(work):
