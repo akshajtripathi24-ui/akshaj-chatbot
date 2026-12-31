@@ -78,6 +78,8 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_makers.py"
           if ($LASTEXITCODE) { exit 1 }
+          & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_pictures.py"
+          if ($LASTEXITCODE) { exit 1 }
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_video.py"
           if ($LASTEXITCODE) { exit 1 }
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_everyday.py"

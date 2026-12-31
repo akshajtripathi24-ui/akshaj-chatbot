@@ -2,8 +2,8 @@
 
 | Status | Features | What it means |
 |---|---|---|
-| Tested on Windows | 356 | A test uses it on a real Windows computer |
-| Should work | 321 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
+| Tested on Windows | 388 | A test uses it on a real Windows computer |
+| Should work | 289 | It uses nothing that only Linux has, as far as I found, but no test uses it on Windows yet |
 | Needs a program | 5 | The setup doesn't install that program yet |
 | Needs a Pi | 11 | It's about the Pi's own hardware or setup |
 | Off on purpose | 7 | It shares things on the home network, and the PC version is private to one computer |
@@ -135,44 +135,44 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | | Feature | On a PC |
 |---|---|---|
 | 111 | Text to image | Tested on Windows |
-| 112 | Progress bar with time left, since a picture takes minutes on a Pi | Should work |
-| 113 | Preview while drawing | Should work |
-| 114 | Sizes | Should work |
-| 115 | Styles | Should work |
-| 116 | Prompt helper | Should work |
-| 117 | Negative prompt | Should work |
-| 118 | Seed number | Should work |
-| 119 | 4 variations | Should work |
-| 120 | Remix | Should work |
-| 121 | Upscale | Should work |
-| 122 | Background remover | Should work |
-| 123 | Image to image | Should work |
+| 112 | Progress bar with time left, since a picture takes minutes on a Pi | Tested on Windows |
+| 113 | Preview while drawing | Tested on Windows |
+| 114 | Sizes | Tested on Windows |
+| 115 | Styles | Tested on Windows |
+| 116 | Prompt helper | Tested on Windows |
+| 117 | Negative prompt | Tested on Windows |
+| 118 | Seed number | Tested on Windows |
+| 119 | 4 variations | Tested on Windows |
+| 120 | Remix | Tested on Windows |
+| 121 | Upscale | Tested on Windows |
+| 122 | Background remover | Tested on Windows |
+| 123 | Image to image | Tested on Windows |
 | 124 | Sketch pad | Should work |
 | 125 | Profile picture maker | Should work |
 | 126 | Chat title images | Should work |
-| 127 | Diagram maker | Should work |
+| 127 | Diagram maker | Tested on Windows |
 | 128 | Chart maker | Tested on Windows |
-| 129 | Thumbnail helper | Should work |
-| 130 | Text on pictures | Should work |
-| 131 | Gallery | Should work |
-| 132 | Favorites and folders in the gallery | Should work |
+| 129 | Thumbnail helper | Tested on Windows |
+| 130 | Text on pictures | Tested on Windows |
+| 131 | Gallery | Tested on Windows |
+| 132 | Favorites and folders in the gallery | Tested on Windows |
 | 133 | Download as PNG or JPG | Should work |
 | 134 | Share link for one picture, on your home network only | Off on purpose |
-| 135 | Image queue | Should work |
-| 136 | Night mode for pictures | Should work |
+| 135 | Image queue | Tested on Windows |
+| 136 | Night mode for pictures | Tested on Windows |
 | 137 | Heat-safe drawing | Needs a Pi |
 | 138 | "AI-made" label stamped in the corner by default | Tested on Windows |
-| 139 | Safety filter on the words | Should work |
+| 139 | Safety filter on the words | Tested on Windows |
 | 140 | Safety filter on the picture | Tested on Windows |
 | 141 | No real people | Tested on Windows |
-| 142 | Picture describer check | Should work |
-| 143 | Style presets you save ("my channel style") | Should work |
-| 144 | Color palette picker | Should work |
+| 142 | Picture describer check | Tested on Windows |
+| 143 | Style presets you save ("my channel style") | Tested on Windows |
+| 144 | Color palette picker | Tested on Windows |
 | 145 | Aspect-ratio guides for YouTube, Shorts and posts | Should work |
-| 146 | Image history in chat | Should work |
-| 147 | "Make a picture of this answer": one tap turns an answer into an illustration | Should work |
-| 148 | Icon maker | Should work |
-| 149 | Image time and settings info saved with each picture | Should work |
+| 146 | Image history in chat | Tested on Windows |
+| 147 | "Make a picture of this answer": one tap turns an answer into an illustration | Tested on Windows |
+| 148 | Icon maker | Tested on Windows |
+| 149 | Image time and settings info saved with each picture | Tested on Windows |
 | 150 | Picture practice | Should work |
 
 ## D. Reading images and files (151180)
@@ -709,10 +709,10 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 613 | Search on/off switch per chat (answer from memory only, or look things up) | Should work |
 | 614 | "Sources" panel listing everything it read for a chat | Should work |
 | 615 | Thinking switch in the message box | Should work |
-| 616 | Thinking budget | Should work |
+| 616 | Thinking budget | Tested on Windows |
 | 617 | Live "Thinking…" timer with a one-line title of what it's working on | Should work |
 | 618 | Thinking between tool steps (interleaved thinking) | Should work |
-| 619 | Thinking summary for long thinking, so you don't have to read it all | Should work |
+| 619 | Thinking summary for long thinking, so you don't have to read it all | Tested on Windows |
 | 620 | Edit any earlier message, not just the last one, and branch from there | Should work |
 | 621 | Retry with the other model (Fast or Smart) from the answer menu | Should work |
 | 622 | Long chats never run out of room | Should work |
@@ -720,7 +720,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 624 | Select text in an answer and ask about just that part (quote reply) | Should work |
 | 625 | Long pasted text becomes a "Pasted text" card instead of flooding the box | Should work |
 | 626 | Clickable clarifying questions | Should work |
-| 627 | Copy as Markdown or as plain text | Should work |
+| 627 | Copy as Markdown or as plain text | Tested on Windows |
 | 628 | Chat settings drawer | Should work |
 | 629 | Daily usage meter | Tested on Windows |
 | 630 | Prompt improver | Should work |
@@ -743,7 +743,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 647 | Skill creator | Should work |
 | 648 | Built-in skills for Word, Excel, slides and PDF | Should work |
 | 649 | Skills page to switch them on and off | Should work |
-| 650 | Agent mode | Should work |
+| 650 | Agent mode | Tested on Windows |
 | 651 | To-do list shown live while it works | Should work |
 | 652 | Plan mode | Should work |
 | 653 | Permission prompts before it changes a file or runs code | Should work |
@@ -756,7 +756,7 @@ Made by `pc/feature_status.py`. Descriptions come from the Pi's own feature plan
 | 660 | Helpers (subagents): a big job is split into smaller jobs that run one after another | Should work |
 | 661 | Background tasks with a notification when they're done | Should work |
 | 662 | Scheduled tasks | Should work |
-| 663 | Quick-ask popup | Should work |
+| 663 | Quick-ask popup | Tested on Windows |
 | 664 | Share to Pi AI from other phone apps (text, links and photos) | Off on purpose |
 | 665 | Screenshot button on laptops | Should work |
 | 666 | Browser helper | Should work |
