@@ -447,9 +447,11 @@ def install():
     import coding
     import home
     import school
+    import science
     import studio
     plug(answer)
     plug(school.answer)
     plug(studio.answer)
     plug(home.answer)
     plug(coding.answer)
+    plug(science.answer)

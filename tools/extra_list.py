@@ -8,7 +8,7 @@ def words(x):
     return words(x.left) + words(x.right) if isinstance(x, ast.BinOp) and isinstance(x.op, ast.Add) else "(what you pasted)" if isinstance(x, ast.Name) else ""
 
 
-GROUPS = [("Workshop: electronics and robots (exact)", "test_workshop.py"), ("School (exact)", "test_school.py"), ("Making videos: numbers and checks (exact)", "test_studio.py"), ("Everyday life (exact)", "test_home.py"), ("Things it keeps for you (locked with your sign-in)", "test_keep.py"), ("Programming (exact)", "test_coding.py")]
+GROUPS = [("Workshop: electronics and robots (exact)", "test_workshop.py"), ("School (exact)", "test_school.py"), ("Making videos: numbers and checks (exact)", "test_studio.py"), ("Everyday life (exact)", "test_home.py"), ("Things it keeps for you (locked with your sign-in)", "test_keep.py"), ("Programming (exact)", "test_coding.py"), ("Science (exact)", "test_science.py")]
 out, done = [], 0
 for title, file in GROUPS:
     tree = ast.parse(open(os.path.join(here, "pc", "tests", file), encoding="utf-8").read())

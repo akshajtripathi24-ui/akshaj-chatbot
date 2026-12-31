@@ -2,7 +2,7 @@
 
 These come on top of the 700 from my Pi Self-Learning AI. A feature is only on this list when a test proves it, on Windows too. "Exact" means Python works it out, so the AI can't get it wrong.
 
-**Done: 190 of 500**
+**Done: 240 of 500**
 
 ## Workshop: electronics and robots (exact)
 | # | Feature | Try asking |
@@ -190,6 +190,60 @@ These come on top of the 700 from my Pi Self-Learning AI. A feature is only on t
 | 188 | px, rem, em and pt | 24px to rem |
 | 189 | Shrinking CSS | Minify this CSS: a { color: red; margin: 0 auto; } /* x */ b::after { content: "a : b"; } |
 | 190 | Tidy SQL | Format this SQL: select a, count(*) from b where c = 'from x' and d > 1 order by a |
+
+## Science (exact)
+| # | Feature | Try asking |
+|---|---|---|
+| 191 | Moles and molecules | How many moles are in 36 g of water? |
+| 192 | pH and [H+] | What is [H+] at pH 4? |
+| 193 | Molarity | What is the molarity of 5 g NaCl in 250 mL? |
+| 194 | Percent composition | Percent composition of CO2 |
+| 195 | Empirical formula | Empirical formula of 40% C, 6.7% H, 53.3% O |
+| 196 | Gas laws | A gas at 2 atm and 5 L goes to 1 atm, what volume? |
+| 197 | Heat to warm something | How much heat to warm 500 g of water by 20 C? |
+| 198 | Mixing hot and cold water | Mix 200 mL of water at 80 C with 100 mL of water at 20 C, final temperature |
+| 199 | What runs out first | Limiting reactant: 10 g H2 and 10 g O2 in 2H2 + O2 = 2H2O |
+| 200 | How old is it? | How old is a sample with 25% carbon-14 left? |
+| 201 | Electron configurations | Electron configuration of iron |
+| 202 | Protons, neutrons and electrons | Protons neutrons electrons in carbon-14 |
+| 203 | Ionic or covalent | Is NaCl ionic or covalent? |
+| 204 | Flame colors | What metal gives a green flame test color? |
+| 205 | Oxidation numbers | Oxidation number of S in H2SO4 |
+| 206 | Hardy-Weinberg | Hardy-Weinberg with q2 = 0.04 |
+| 207 | Chi-square test | chi-square 9:3:3:1 observed 315, 101, 108, 32 |
+| 208 | Microscopes | What is the magnification of a 10x eyepiece and 40x objective? |
+| 209 | Bacteria that double | 100 bacteria double every 20 minutes, how many after 3 hours? |
+| 210 | DNA primers | GC content of ATGCGC |
+| 211 | Falling | How far does a ball fall in 2 seconds? |
+| 212 | Throwing | Range of a projectile at 20 m/s and 45 degrees |
+| 213 | Momentum and crashes | Momentum of 2 kg at 5 m/s |
+| 214 | Springs | Spring force k=200 x=0.1 |
+| 215 | Pendulums | Pendulum period 1 m |
+| 216 | Wavelength and frequency | Wavelength of 440 Hz sound |
+| 217 | Light particles | Energy of a 500 nm photon |
+| 218 | Lenses and mirrors | Lens with focal length 10 cm, object at 30 cm |
+| 219 | Doppler effect | Doppler shift 440 Hz at 30 m/s |
+| 220 | Density, and will it float | Density of 50 g and 20 mL |
+| 221 | Pressure underwater | Pressure at 10 m underwater |
+| 222 | What the water can hold up | Buoyant force on 2 L in water |
+| 223 | Decibels | 90 dB and 90 dB together |
+| 224 | How far is the lightning? | Thunder comes 5 seconds after lightning, how far? |
+| 225 | Ramps and friction | 5 kg on a 30 degree ramp with friction 0.2 |
+| 226 | Energy from height | Potential energy of 2 kg at 10 m high |
+| 227 | Your weight on other worlds | What do I weigh on Mars if I weigh 100 lb? |
+| 228 | Your age on other planets | How old am I on Mars if I am 14? |
+| 229 | Gravity and escape speed | Escape velocity of Earth |
+| 230 | How long light takes | How long does light take from the Sun to Mars? |
+| 231 | Satellites | Orbital period at 400 km |
+| 232 | Earthquakes | Earthquake magnitude 7 vs 5 |
+| 233 | Dew point | Dew point at 25 C and 60% humidity |
+| 234 | Boiling and air pressure up high | What is boiling point of water at 2000 m? |
+| 235 | The color of light | Color of 550 nm light |
+| 236 | Space distances | 4.2 light years in km |
+| 237 | t-test | t-test 5, 6, 7, 6 and 8, 9, 9, 10 |
+| 238 | Line of best fit | Line of best fit for (1,2), (2,4), (3,7) |
+| 239 | Measurement errors | (5.0 +/- 0.1) * (2.0 +/- 0.2) |
+| 240 | Serial dilutions | Serial dilution 1:10, 4 steps from 1 M |
 
 ## Making videos: the Video page
 | # | Feature | What it does |
