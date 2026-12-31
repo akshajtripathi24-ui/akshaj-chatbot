@@ -26,6 +26,15 @@ def plain(question, text, most=2):
     return " ".join(rows[i] for i in best)
 
 
+def in_file(answer, text):
+    """Is this answer really in the file? Its numbers are (that was checked before), and here most of its words have to be too."""
+    import chat
+    said = chat.content_words(re.sub(r"```.*?```", " ", answer, flags=re.S))
+    numbers = re.findall(r"\d+(?:[.,]\d+)*", re.sub(r"(?m)^\s*\d+[.)]\s|\[\d+\]", " ", answer))
+    shared = len(said & chat.content_words(text))
+    return shared >= (1 if numbers else 3) and shared >= (0.4 if numbers else 0.6) * len(said)
+
+
 A, B = r"(?:the\s+)?([^,?]{2,40}?)", r"(?:the\s+)?([^,?]{2,40}?)"
 PAIRS = [re.compile(p, re.I) for p in (
     r"^\s*(?:which|who|what)\b[^?]{2,60}?[,:]\s*" + A + r",?\s+or\s+" + B + r"\s*\??\s*$",

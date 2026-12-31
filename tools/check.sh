@@ -1,43 +1,27 @@
 #!/bin/bash
-# The full bug check. It stops at the first thing that fails: bash tools/check.sh <python>
-set -eo pipefail
+# The full bug check: bash tools/check.sh <python>
+# Each test gets its own copy of the app, and three run at the same time. The one that times answers, and the ones with a real browser, come after them.
 cd "$(dirname "$0")/.."
-PY="${1:-python3}"
-# The two slow ones run beside the rest
-LOGS="$(mktemp -d)"
-"$PY" -W ignore -X utf8 pc/tests/test_video.py > "$LOGS/video" 2>&1 & VIDEO=$!
-if command -v kicad-cli > /dev/null; then "$PY" -W ignore -X utf8 pc/tests/make_board.py > "$LOGS/boards" 2>&1 & BOARDS=$!; fi
-npm test 2>&1 | grep -E "^not ok|^# (pass|fail)"
-node tests/browser/website.mjs | grep -vE "^ok|^$"
-"$PY" -W ignore pc/tests/test_pc.py 2>&1 | grep -E "FAIL|ERROR|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_features.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_connect_chat.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_workshop.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_school.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_studio.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_home.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_keep.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_coding.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_science.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_puzzles.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_writing.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_making.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_weblab.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_tunes.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_training.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_platform.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_accuracy.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_makers.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_pictures.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_convert.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_everyday.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_accounts.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-"$PY" -W ignore -X utf8 pc/tests/test_personal.py 2>&1 | grep -E "FAIL|Error|^Ran|^OK"
-node tests/browser/chatpage.mjs "$PY" | grep -vE "^ok|^$"
-node tests/browser/pc.mjs "$PY" | grep -vE "^ok|^$"
-for job in "$VIDEO video" ${BOARDS:+"$BOARDS boards"}; do
-  set -- $job
-  if wait "$1"; then echo "$2: $(grep -E "^Ran" "$LOGS/$2")"; else grep -E "FAIL|Error|^Ran" "$LOGS/$2"; exit 1; fi
-done
-rm -rf "$LOGS" pc/brain/data; find pc -name __pycache__ -prune -exec rm -rf {} +
-echo "Everything passed."
+PY="$(command -v "${1:-python3}")"; ROOT="$PWD"; LOGS="$(mktemp -d)"; export PY ROOT LOGS
+
+one() {                                                          # one <name>: runs it, says how it went, and keeps the log if it failed
+  local start=$SECONDS ok=0 log="$LOGS/$1.log"
+  case "$1" in
+    npm) npm test > "$log" 2>&1 || ok=1 ;;
+    website | chatpage | pc) node "tests/browser/$1.mjs" "$PY" > "$log" 2>&1 || ok=1 ;;
+    *) mkdir "$LOGS/$1" && cp -r pc "$LOGS/$1/pc" && (cd "$LOGS/$1" && "$PY" -W ignore -X utf8 "pc/tests/$1.py") > "$log" 2>&1 || ok=1; rm -rf "${LOGS:?}/$1" ;;
+  esac
+  local said; said="$(grep -E "^Ran |^# pass|passed, " "$log" | tail -1)"
+  [ -n "$said" ] || ok=1                                         # (a test that says nothing didn't run)
+  if [ $ok = 0 ]; then echo "ok   $1: $said ($((SECONDS - start)) s)"; else echo "FAIL $1"; grep -E "^not ok|FAIL|Error|^Ran|, in test" "$log" | cut -c1-400 | head -30; touch "$LOGS/failed"; fi
+}
+export -f one
+rm -rf pc/brain/data; find pc -name __pycache__ -prune -exec rm -rf {} +
+FIRST="test_video $(command -v kicad-cli > /dev/null && echo make_board) test_features test_makers test_assistant test_pictures test_platform npm website"        # (the slow ones start first)
+for f in pc/tests/test_*.py; do n="$(basename "$f" .py)"; case " $FIRST test_everyday " in *" $n "*) ;; *) FIRST="$FIRST $n" ;; esac; done
+printf '%s\n' $FIRST | xargs -P 3 -I{} bash -c 'one {}'
+one test_everyday
+one chatpage; one pc                                            # (they share the pretend AI's address)
+rm -rf pc/brain/data; find pc -name __pycache__ -prune -exec rm -rf {} +
+if [ -e "$LOGS/failed" ]; then echo "Something failed. Logs: $LOGS"; exit 1; fi
+rm -rf "$LOGS"; echo "Everything passed."

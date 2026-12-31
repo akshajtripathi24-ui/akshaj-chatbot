@@ -93,7 +93,7 @@ class PcTest(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         if os.name == "nt": subprocess.run(["taskkill", "/F", "/T", "/PID", str(cls.app.pid)], capture_output=True)
-        else: subprocess.run(["pkill", "-f", "app.py --no-open"])
+        else: cls.app.kill(); cls.app.wait()
         cls.fake.shutdown(); cls.log.seek(0); text = cls.log.read(); print("---- the app's log\n" + text[-3000:])
         if cls.old is None: os.remove(cls.config)
         else: open(cls.config, "w").write(cls.old)

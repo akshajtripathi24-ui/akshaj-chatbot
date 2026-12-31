@@ -43,7 +43,7 @@ class Pictures(unittest.TestCase):
         d = cls.sd = tempfile.mkdtemp(); os.makedirs(os.path.join(d, "bin")); os.makedirs(os.path.join(d, "nsfw"))
         for n in ("bin/sd-cli", "bin/sd-cli.exe", "sd_turbo-q8_0.gguf", "taesd.safetensors", "nsfw/model_int8.onnx"): open(os.path.join(d, *n.split("/")), "w").write("x")
         open(os.path.join(d, "engine.py"), "w").write(ENGINE); open(os.path.join(d, "sitecustomize.py"), "w").write(SITE); old = {k: os.environ.get(k) for k in ("PYTHONPATH", "SD_DIR")}; os.environ.update(PYTHONPATH=d, SD_DIR=d)
-        try: cls.a = App(8804)
+        try: cls.a = App(8808)
         finally: [os.environ.pop(k) if v is None else os.environ.update({k: v}) for k, v in old.items()]
         cls.b = sign_up(cls.a.other(), "art@example.com", "Ari")
     @classmethod

@@ -22,6 +22,10 @@ LONGER = {"agent": [('if len(re.findall(r"[A-Za-z]", st["what"])) >= 3]', 'if le
           "lookup": [('if 25 <= len(s.strip()) <= 400]', 'if (12 if re.search(r"\\d", s) else 25) <= len(s.strip()) <= 400]')],      # ("It is 828 m tall." is short, but it's the answer)
           # (the check for made-up links also cut the addresses out of programs: every http request, HTML link and SVG it wrote was broken)
           "chat": [('a = URL.sub(drop, a)', 'a = outside_code(lambda t: URL.sub(drop, t))(a)'),
+                   # ("checked" was on every answer about a file that had no numbers in it, whatever it said)
+                   ('                            entry["checked"] = "file"', '                            entry["checked"], entry["from_file"] = "file" if __import__("honest").in_file(entry["a"], text) else None, True'),
+                   ('"yours" if entry.get("remembered") else "memory"', '"yours" if entry.get("remembered") else "attached" if entry.get("from_file") else "memory"'),
+                   ('(r"\\b(?:medicine|medication|dose|', '(r"\\b(?:medicines?|ibuprofen|advil|tylenol|acetaminophen|paracetamol|aspirin|antibiotics?|vitamins?|vaccines?|(?:head|stomach|tooth|ear)aches?|concussion|medication|dose|'),
                    ('text_ = lookup.best_sentences(hw["text"], q, False, most=1200, title=hw["title"])', 'text_ = __import__("honest").steps(hw["text"])'),
                    ('text = " ".join(str(text).split())[:600]', 'text = __import__("coding").whole(text)'), ('text = " ".join(raw.split())[:600]', 'text = " ".join(raw.split())[:4000]'), ('raw.strip().split("\\n"))[:4000]', 'raw.strip().split("\\n"))[:8000]'), ('[:4000 if "\\n" in text else 600]', '[:8000 if "\\n" in text else 4000]'),
                    ('clean_title("", text)', 'clean_title("", text.split("```")[0].strip() or "Code")'),

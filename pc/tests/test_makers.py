@@ -21,7 +21,7 @@ def picture(color="red", kind="PNG", size=(320, 200)):
 
 class Makers(unittest.TestCase):
     @classmethod
-    def setUpClass(cls): cls.a = App(8803); cls.b = sign_up(cls.a.other(), "maker@example.com", "Mae")
+    def setUpClass(cls): cls.a = App(8807); cls.b = sign_up(cls.a.other(), "maker@example.com", "Mae")
     @classmethod
     def tearDownClass(cls): cls.a.close()
     def setUp(self): [x.clear() for x in (Model.seen, Model.options, Model.sent)]
