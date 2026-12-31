@@ -82,6 +82,8 @@ jobs:
           if ($LASTEXITCODE) { exit 1 }
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_assistant.py"
           if ($LASTEXITCODE) { exit 1 }
+          & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_brains.py"
+          if ($LASTEXITCODE) { exit 1 }
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_video.py"
           if ($LASTEXITCODE) { exit 1 }
           & "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" -X utf8 "$env:LOCALAPPDATA\AkshajChatbot\pc\tests\test_everyday.py"
@@ -98,6 +100,8 @@ jobs:
           npm install --no-save playwright
           npx playwright install chromium
           node tests/browser/chatpage.mjs "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" "$env:LOCALAPPDATA\AkshajChatbot\pc"
+          if ($LASTEXITCODE) { exit 1 }
+          node tests/browser/pages.mjs "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" "$env:LOCALAPPDATA\AkshajChatbot\pc"
           if ($LASTEXITCODE) { exit 1 }
           node tests/browser/pc.mjs "$env:LOCALAPPDATA\AkshajChatbot\venv\Scripts\python.exe" "$env:LOCALAPPDATA\AkshajChatbot\pc"
           if ($LASTEXITCODE) { exit 1 }

@@ -8,8 +8,8 @@ What's being built, in order. Each work session takes the next open item, builds
   0. `bash tools/check.sh <python>` runs 1 to 4 and stops at the first failure. Only push when it says "Everything passed."
   1. `npm test`
   2. `node tests/browser/website.mjs`: clicks through the whole website
-  3. `python pc/tests/test_pc.py`, `test_features.py`, `test_connect_chat.py`, `test_convert.py`, `test_workshop.py`, `test_school.py`, `test_studio.py`, `test_home.py`, `test_keep.py`, `test_coding.py`, `test_science.py`, `test_puzzles.py`, `test_writing.py`, `test_making.py`, `test_weblab.py`, `test_tunes.py`, `test_training.py`, `test_platform.py`, `test_accuracy.py`, `test_makers.py`, `test_pictures.py`, `test_assistant.py`, `test_video.py`, `test_everyday.py`, `test_accounts.py` and `test_personal.py`
-  4. `node tests/browser/chatpage.mjs <python>` (the chat page) and `node tests/browser/pc.mjs <python>`: makes an account and opens every page, on a computer and a phone
+  3. `python pc/tests/test_pc.py`, `test_features.py`, `test_connect_chat.py`, `test_convert.py`, `test_workshop.py`, `test_school.py`, `test_studio.py`, `test_home.py`, `test_keep.py`, `test_coding.py`, `test_science.py`, `test_puzzles.py`, `test_writing.py`, `test_making.py`, `test_weblab.py`, `test_tunes.py`, `test_training.py`, `test_platform.py`, `test_accuracy.py`, `test_makers.py`, `test_pictures.py`, `test_assistant.py`, `test_brains.py`, `test_video.py`, `test_everyday.py`, `test_accounts.py` and `test_personal.py`
+  4. `node tests/browser/chatpage.mjs <python>` (the chat page), `node tests/browser/pages.mjs <python>` (all the other pages) and `node tests/browser/pc.mjs <python>`: makes an account and opens every page, on a computer and a phone
   5. Look at screenshots of what changed, and add a check for the new feature and for every bug found.
 - The GitHub tests (Windows too) must pass after it. If they fail, fix that first.
 - Keep the look clean: line icons, no emojis, plain words.

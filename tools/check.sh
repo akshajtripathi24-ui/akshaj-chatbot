@@ -8,7 +8,7 @@ one() {                                                          # one <name>: r
   local start=$SECONDS ok=0 log="$LOGS/$1.log"
   case "$1" in
     npm) npm test > "$log" 2>&1 || ok=1 ;;
-    website | chatpage | pc) node "tests/browser/$1.mjs" "$PY" > "$log" 2>&1 || ok=1 ;;
+    website | chatpage | pages | pc) node "tests/browser/$1.mjs" "$PY" > "$log" 2>&1 || ok=1 ;;
     *) mkdir "$LOGS/$1" && cp -r pc "$LOGS/$1/pc" && (cd "$LOGS/$1" && "$PY" -W ignore -X utf8 "pc/tests/$1.py") > "$log" 2>&1 || ok=1; rm -rf "${LOGS:?}/$1" ;;
   esac
   local said; said="$(grep -E "^Ran |^# pass|passed, " "$log" | tail -1)"
@@ -21,7 +21,7 @@ FIRST="test_video $(command -v kicad-cli > /dev/null && echo make_board) test_fe
 for f in pc/tests/test_*.py; do n="$(basename "$f" .py)"; case " $FIRST test_everyday " in *" $n "*) ;; *) FIRST="$FIRST $n" ;; esac; done
 printf '%s\n' $FIRST | xargs -P 3 -I{} bash -c 'one {}'
 one test_everyday
-one chatpage; one pc                                            # (they share the pretend AI's address)
+one chatpage; one pages; one pc                                            # (they share the pretend AI's address)
 rm -rf pc/brain/data; find pc -name __pycache__ -prune -exec rm -rf {} +
 if [ -e "$LOGS/failed" ]; then echo "Something failed. Logs: $LOGS"; exit 1; fi
 rm -rf "$LOGS"; echo "Everything passed."

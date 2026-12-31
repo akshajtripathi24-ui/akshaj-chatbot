@@ -132,9 +132,20 @@
     yes.onclick = async () => { const text = box.value.trim(); if (!text || text === m.you) return d.close(); yes.disabled = true; try { await post("/api/chat/edit", { chat: id, text, index: k }); d.close(); openChat(id); } catch (x) { p.textContent = x.message; yes.disabled = false; } };
     box.onkeydown = (x) => { if (x.key === "Enter" && (x.ctrlKey || x.metaKey)) yes.click(); }; if (m.you.includes("```")) box.className = "code"; d.showModal(); box.focus(); box.setSelectionRange(0, 0); box.scrollTop = 0;
   }, true);
+  // The app was closed: say what to do, and go on by itself when it's back. (The page used to open without its looks, and say nothing.)
+  let waiting = false;
+  const gone = async () => {
+    if (waiting) return; waiting = true;
+    try { await real("/api/status"); waiting = false; return; } catch { /* really gone */ }
+    const box = document.createElement("div"); box.id = "skin-gone"; box.setAttribute("role", "alert"); box.innerHTML = "<b>Akshaj Chatbot isn't running</b><span>Open it with the shortcut on your desktop. This page goes on by itself.</span>"; document.body.append(box);
+    for (;;) { await new Promise((k) => setTimeout(k, 2000)); try { if ((await real("/api/status")).ok) break; } catch { /* still closed */ } }
+    if ($("chatin")?.value.trim()) { box.remove(); waiting = false; } else location.reload();
+  };
+  real("/api/status").catch(gone);
   // This computer can't send emails until that's set up, so the page shows the sign-in code (see CODES in app.py).
   window.fetch = async (...a) => {
-    const r = await real(...a), u = String(a[0]?.url || a[0]).split("?")[0];
+    const u = String(a[0]?.url || a[0]).split("?")[0]; let r;
+    try { r = await real(...a); } catch (e) { if (!/^https?:/.test(u) || u.startsWith(location.origin)) gone(); throw e; }
     if (r.ok && /\/api\/(auth|me)\//.test(u) && !/(guest|logout|device)$/.test(u)) { const { code } = await (await real("/pc/code")).json(); if (code) window.skinCode = code; }
     return r;
   };

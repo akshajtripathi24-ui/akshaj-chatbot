@@ -127,3 +127,27 @@ def install():
             self._save(chat_)
         return True
     C._sources_job = _sources_job
+
+    # A look inside a file that was just made. It was kept "for download but not read", so the preview was always empty.
+    import files as filelib
+    get, seen = filelib.Files.get, {}
+
+    def look(self, owner, fid):
+        got = get(self, owner, fid)
+        if not got or got[0].get("kind") != "made" or got[1]:
+            return got
+        if (owner, fid) not in seen:
+            data, parts = self.raw(owner, fid), []
+            try:
+                if data and got[0]["name"].lower().endswith(".zip"):
+                    import zipfile
+                    parts = [("", "\n".join("%s (%s bytes)" % (i.filename, format(i.file_size, ",")) for i in zipfile.ZipFile(io.BytesIO(data)).infolist()[:200]))]
+                elif data:
+                    parts = filelib.extract(got[0]["name"], data)["parts"]
+            except Exception:                                    # (a 3D model or a sound has no text)
+                parts = []
+            if len(seen) > 50:
+                seen.clear()
+            seen[(owner, fid)] = parts
+        return got[0], seen[(owner, fid)]
+    filelib.Files.get = look

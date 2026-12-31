@@ -1,6 +1,6 @@
 """Really designs circuit boards with KiCad, and checks the files a factory would get."""
 import os, sys, tempfile, time, unittest, zipfile
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path[:0] = [os.path.dirname(os.path.dirname(os.path.abspath(__file__))), os.path.dirname(os.path.abspath(__file__))]
 import app
 app.install()
 import kicad, pcb, pcbextra
@@ -39,5 +39,15 @@ class Boards(unittest.TestCase):
     def test_a_mistake_is_explained(self):
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d, self.assertRaises(ValueError): b = pcb.from_request(ASK[0]); b["parts"][0] = {**b["parts"][0], "kind": "header", "pins": 999}; pcb.make(b, d)
 
+
+    def test_in_a_chat(self):
+        """Asks for a board, changes it by asking, and reads every file it gives you."""
+        from test_everyday import App; a = App(8812); f = lambda i: a.raw("/api/file?id=" + i)
+        try:
+            r = a.ask("Design a PCB with 3 LEDs"); b, t = r["madepcb"], r["a"]; self.assertEqual((b["ready"], b["errors"], b["version"]), (True, 0, 1)); self.assertIn("330", t); self.assertIn("IPC-2221", t); self.assertIn("who knows electronics", t); self.assertIn("before you pay", t); self.assertIn("real footprint", t)
+            self.assertEqual(f(b["zip"])[:2], b"PK"); self.assertIn(b"<svg", f(b["preview"])[:300]); import csv, io, openpyxl; raw = f(b["bom"]); rows = [[str(c or "") for c in x] for x in openpyxl.load_workbook(io.BytesIO(raw)).active.iter_rows(values_only=True)] if raw[:2] == b"PK" else list(csv.reader(io.StringIO(raw.decode("utf-8-sig")))); text = str(rows); self.assertIn("330", text); self.assertIn("LED", text.upper()); self.assertTrue(b["bb_steps"] and "leg" in b["bb_steps"][0]); self.assertTrue(b["breadboard"])
+            c = pcbextra.cost(b["size"], b["desc"]); self.assertGreater(c["total"][1], c["total"][0]); self.assertIn("not a quote", c["note"]); chat = a.chat; r = a.ask("add another LED", chat=chat); self.assertEqual((r["madepcb"]["spec"]["n"], r["madepcb"]["version"], r["madepcb"]["ready"]), (4, 2, True)); r = a.ask("make the LEDs green", chat=chat); self.assertIn("2.2 V", r["a"]); self.assertEqual(r["madepcb"]["version"], 3)
+            self.assertIn("up to 24 V", a.ask("make it run on 230 V", chat=chat)["a"]); r = a.ask("Design a PCB for a 230V mains lamp"); self.assertFalse(r.get("madepcb")); self.assertIn("low-voltage", r["a"]); r = a.ask("Design a PCB for a smartphone"); self.assertFalse(r.get("madepcb")); self.assertIn("I can design these boards", r["a"])
+        finally: a.close()
 
 unittest.main(verbosity=1)

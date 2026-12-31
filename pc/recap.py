@@ -130,3 +130,12 @@ def install():
             note += ("\nThe student gave a thumbs up to how an earlier answer was written. Match its length, tone and layout, but don't repeat it and don't use its facts: \"%s\"" % (text[:300] + ("..." if len(text) > 300 else "")))
         return note
     C._msg_style = _msg_style
+    # "Make a 5 question quiz about volcanoes" after a web page is a new page, not a change to the old one
+    change = C._artifact_edit
+    new = re.compile(r"^\s*(?:please\s+|now\s+|can\s+you\s+|could\s+you\s+)*(?:make|create|build|write|design|give\s+me|generate)\s+(?:me\s+)?(?:an?|another|some|\d+|one|two|three)\s+(?:[\w-]+\s+){0,4}?"
+                     r"(?:web\s?pages?|pages?|web\s?sites?|sites?|quiz(?:zes)?|games?|apps?|calculators?|flash\s?cards?|worksheets?|dashboards?|clocks?|countdowns?|stor(?:y|ies))\b(?!\s+(?:background|title|colou?r|button|header|footer)s?\b)", re.I)
+    same = re.compile(r"\b(?:to|on|in|into|for|of)\s+(?:it|this|that|the)\b(?!\s+\w+\s+(?:of|about))|\bversion\b", re.I)
+
+    def _artifact_edit(self, chat_, msg, q, history):
+        return False if new.match(q or "") and not same.search(q) else change(self, chat_, msg, q, history)
+    C._artifact_edit = _artifact_edit

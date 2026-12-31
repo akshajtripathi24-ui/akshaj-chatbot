@@ -29,7 +29,21 @@ Answer:"""
 JUDGED = re.compile(r'This text is from the article ".*?":\n(?P<text>.*?)\n\nQuestion: (?P<q>.*?)\nProposed answer: (?P<a>.*?)\n\nDoes the text say', re.S)
 
 
+def two_different(make):
+    """Every sixth pair of equations in math course 5 was the same one twice (x+y=6, x+y=6), which has endless answers. It needs 97% to go on, so it never could."""
+    def again(r):
+        while True:
+            made = make(r)
+            one, two = made[0].split(" ")[0].split(",")
+            if one != two:
+                return made
+    return again
+
+
 def install():
+    import advmath
+    if advmath.LEVELS5[0]["make"] is advmath._system:
+        advmath.LEVELS5[0]["make"] = two_different(advmath._system)
     import selftrain
     T = next(c for c in vars(selftrain).values() if isinstance(c, type) and hasattr(c, "pick_topic"))
     selftrain.TEACHER = TEACHER
